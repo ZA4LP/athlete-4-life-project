@@ -76,6 +76,10 @@ h1,h2,h3,p{margin:0}
 .ct-tile>span:nth-of-type(2){font-size:16px!important;line-height:1.35!important;text-wrap:balance}
 @media (max-width:1000px){.ct-tile{padding:20px 16px 18px!important}.ct-grid{grid-template-columns:1fr}.ct-tile,.ct-tile:nth-child(n+4){grid-column:auto}}
 </style>
+<style id="hero-sub-fixes">
+.ss{display:inline-block}
+@media (min-width:880px){.hero-text{padding-left:clamp(40px,5vw,72px)!important}}
+</style>
 </head>
 <body>
 <div id="dc-root"><div class="sc-host" data-sc-name="Athlete for Life"><nav data-dc-tpl="6" style="position: sticky; top: 0px; z-index: 40; background: rgba(235, 235, 232, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(42, 42, 46, 0.16);">
@@ -86,13 +90,13 @@ h1,h2,h3,p{margin:0}
   <div data-dc-tpl="12" style="max-width: 1180px; margin: 0px auto; display: flex; flex-wrap: wrap; align-items: stretch;">
     <div data-dc-tpl="13" style="flex: 1 1 440px; position: relative; min-height: clamp(300px, 48svh, 640px); filter: grayscale(1) contrast(1.15);">
       <img src="images/broad-jump.jpg" alt="Athlete mid broad jump at a combine-style testing day" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
-      <div data-dc-tpl="15" style="position: absolute; left: 0px; right: 0px; bottom: 0px; height: 46px; pointer-events: none; background: repeating-linear-gradient(90deg, rgb(42, 42, 46) 0px, rgb(42, 42, 46) 2px, transparent 2px, transparent 100%) 0px 0px / 80px 22px repeat-x, repeating-linear-gradient(90deg, rgb(42, 42, 46) 0px, rgb(42, 42, 46) 1px, transparent 1px, transparent 100%) 0px 0px / 16px 10px rgb(222, 222, 218); border-top: 2px solid rgb(42, 42, 46);"></div>
-      <div data-dc-tpl="16" style="position: absolute; left: 0px; right: 0px; bottom: 4px; display: flex; justify-content: space-between; padding: 0px 6px; pointer-events: none; font-family: Oswald, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.1em; color: rgb(42, 42, 46);">
-        <span data-dc-tpl="17">0</span><span data-dc-tpl="18">1M</span><span data-dc-tpl="19">2M</span><span data-dc-tpl="20">3M</span>
+      <div data-dc-tpl="15" style="position: absolute; left: 0px; right: 0px; bottom: 0px; height: 46px; pointer-events: none; background: repeating-linear-gradient(90deg, rgb(42, 42, 46) 0px, rgb(42, 42, 46) 2px, transparent 2px, transparent 100%) 0px 0px / 33.3333% 22px repeat-x, repeating-linear-gradient(90deg, rgb(42, 42, 46) 0px, rgb(42, 42, 46) 1px, transparent 1px, transparent 100%) 0px 0px / 6.6667% 10px repeat-x, rgb(222, 222, 218); border-top: 2px solid rgb(42, 42, 46); border-right: 2px solid rgb(42, 42, 46); box-sizing: border-box;"></div>
+      <div data-dc-tpl="16" style="position: absolute; left: 0px; right: 0px; bottom: 4px; height: 16px; pointer-events: none; font-family: Oswald, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.1em; color: rgb(42, 42, 46);">
+        <span data-dc-tpl="17" style="position:absolute;left:6px;bottom:0">0</span><span data-dc-tpl="18" style="position:absolute;left:calc(33.3333% + 6px);bottom:0">1M</span><span data-dc-tpl="19" style="position:absolute;left:calc(66.6667% + 6px);bottom:0">2M</span><span data-dc-tpl="20" style="position:absolute;right:8px;bottom:0">3M</span>
       </div>
       <div data-dc-tpl="21" style="position: absolute; top: 16px; left: 16px; pointer-events: none; background: rgb(42, 42, 46); color: rgb(255, 255, 255); font-family: Oswald, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; padding: 7px 10px 6px;">Comeback Test · Testing Day</div>
     </div>
-    <div data-dc-tpl="22" style="flex: 1 1 420px; padding: clamp(28px, 5vw, 64px) 20px clamp(36px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: 20px;">
+    <div data-dc-tpl="22" class="hero-text" style="flex: 1 1 420px; padding: clamp(28px, 5vw, 64px) 20px clamp(36px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: 20px;">
       <h1 data-dc-tpl="23" style="font-family: Oswald, sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(42px, 7vw, 84px); line-height: 0.98; letter-spacing: 0.01em; color: rgb(42, 42, 46); text-wrap: balance;">Still training.<br data-dc-tpl="24">Still not feeling like an <span data-dc-tpl="25" style="color: rgb(79, 38, 131);">athlete</span>.</h1>
       <p data-dc-tpl="26" style="font-size: clamp(18px, 2vw, 21px); color: rgb(60, 60, 64); max-width: 34em; text-wrap: pretty;">1:1 coaching that tests where you actually are, builds the program around your numbers, and retests until the proof shows up.</p>
       <div data-dc-tpl="27" style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start;">
@@ -105,7 +109,7 @@ h1,h2,h3,p{margin:0}
     <div data-dc-tpl="32" style="display: flex; flex-direction: column; gap: 14px; max-width: 760px;">
       <span data-dc-tpl="33" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: rgb(79, 38, 131);">The Comeback Test</span>
       <h2 data-dc-tpl="34" style="font-family: Oswald, sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(34px, 5.4vw, 60px); line-height: 1; text-wrap: balance;">We find out where you’re <span data-dc-tpl="35" style="color: rgb(79, 38, 131);">actually</span> at.</h2>
-      <p data-dc-tpl="36" style="font-size: clamp(17px, 2vw, 20px); color: rgb(60, 60, 64); text-wrap: pretty;">Not where you assume you are. Not where you used to be. Where you are right now, because that’s the only honest place to build from.</p>
+      <p data-dc-tpl="36" style="font-size: clamp(17px, 2vw, 20px); color: rgb(60, 60, 64); text-wrap: pretty;"><span class="ss">Not where you assume you are.</span> <span class="ss">Not where you used to be.</span> <span class="ss">Where you are right now, because that’s the only honest place to build from.</span></p>
     </div>
 
     <div data-dc-tpl="37" class="ct-grid">
@@ -225,7 +229,7 @@ h1,h2,h3,p{margin:0}
     <div data-dc-tpl="111" style="display: flex; flex-direction: column; gap: 14px; max-width: 760px;">
       <span data-dc-tpl="112" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: rgb(79, 38, 131);">Proven, not promised</span>
       <h2 data-dc-tpl="113" style="font-family: Oswald, sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(34px, 5.4vw, 60px); line-height: 1; color: rgb(42, 42, 46);">I took my <span data-dc-tpl="114" style="color: rgb(79, 38, 131);">own</span> test</h2>
-      <p data-dc-tpl="115" style="font-size: clamp(17px, 2vw, 20px); color: rgb(60, 60, 64); text-wrap: pretty;">A half marathon I used to run in the 1:40s turned into one I had to walk parts of. So before I asked anyone else to test, I tested myself.</p>
+      <p data-dc-tpl="115" style="font-size: clamp(17px, 2vw, 20px); color: rgb(60, 60, 64); text-wrap: pretty;"><span class="ss">A half marathon I used to run in the 1:40s turned into one I had to walk parts of.</span> <span class="ss">So before I asked anyone else to test, I tested myself.</span></p>
     </div>
 
     <div data-dc-tpl="116" style="display: flex; flex-wrap: wrap; gap: 16px;">
@@ -276,7 +280,7 @@ h1,h2,h3,p{margin:0}
     <div data-dc-tpl="136" style="display: flex; flex-direction: column; gap: 14px; max-width: 760px;">
       <span data-dc-tpl="137" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: rgb(79, 38, 131);">Ways In</span>
       <h2 data-dc-tpl="138" style="font-family: Oswald, sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(34px, 5.4vw, 60px); line-height: 1;">Start with the <span data-dc-tpl="139" style="color: rgb(79, 38, 131);">test</span></h2>
-      <p data-dc-tpl="140" style="font-size: clamp(17px, 2vw, 20px); color: rgb(60, 60, 64); text-wrap: pretty;">Every athlete starts the same way: with a number. Everything after it is built on what it shows.</p>
+      <p data-dc-tpl="140" style="font-size: clamp(17px, 2vw, 20px); color: rgb(60, 60, 64); text-wrap: pretty;"><span class="ss">Every athlete starts the same way: with a number.</span> <span class="ss">Everything after it is built on what it shows.</span></p>
     </div>
 
     <div data-dc-tpl="141" style="display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0px -20px; padding: 4px 20px 12px; scrollbar-width: none;">
