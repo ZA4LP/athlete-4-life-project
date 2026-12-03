@@ -67,7 +67,16 @@ a{color:#4f2683}
 a:hover{color:#3e1d68}
 ::selection{background:#4f2683;color:#fff}
 h1,h2,h3,p{margin:0}
-</style></head>
+</style><style id="ct-tiles">
+.ct-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.ct-tile{grid-column:span 2;padding:22px 20px 20px!important;gap:12px!important;min-height:0!important}
+.ct-tile:nth-child(n+4){grid-column:span 3}
+.ct-tile svg{width:44px!important;height:44px!important;flex:none}
+.ct-tile>span:nth-of-type(1){font-size:clamp(15px,4.2vw,22px)!important;line-height:1.1!important;white-space:nowrap}
+.ct-tile>span:nth-of-type(2){font-size:16px!important;line-height:1.35!important;text-wrap:balance}
+@media (max-width:1000px){.ct-tile{padding:20px 16px 18px!important}.ct-grid{grid-template-columns:1fr}.ct-tile,.ct-tile:nth-child(n+4){grid-column:auto}}
+</style>
+</head>
 <body>
 <div id="dc-root"><div class="sc-host" data-sc-name="Athlete for Life"><nav data-dc-tpl="6" style="position: sticky; top: 0px; z-index: 40; background: rgba(235, 235, 232, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(42, 42, 46, 0.16);">
   <div data-dc-tpl="7" style="max-width: 1180px; margin: 0px auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
@@ -99,33 +108,33 @@ h1,h2,h3,p{margin:0}
       <p data-dc-tpl="36" style="font-size: clamp(17px, 2vw, 20px); color: rgb(60, 60, 64); text-wrap: pretty;">Not where you assume you are. Not where you used to be. Where you are right now, because that’s the only honest place to build from.</p>
     </div>
 
-    <div data-dc-tpl="37" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 10px;">
-      <div data-dc-tpl="38" style="background: rgb(235, 235, 232); border: 1px solid rgba(42, 42, 46, 0.14); padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; min-height: 128px;">
+    <div data-dc-tpl="37" class="ct-grid">
+      <div data-dc-tpl="38" class="ct-tile" style="background: rgb(235, 235, 232); border: 1px solid rgba(42, 42, 46, 0.14); display: flex; flex-direction: column;">
         <svg data-dc-tpl="39" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#4f2683" stroke-width="2.5" stroke-linecap="square"><path data-dc-tpl="40" d="M4 26 L12 14 L18 20 L27 6"></path><path data-dc-tpl="41" d="M20 6 H27 V13"></path></svg>
         <span data-dc-tpl="42" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 16px; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.1;">Agility</span>
         <span data-dc-tpl="43" style="font-size: 14px; color: rgb(85, 85, 90); line-height: 1.35;">Cut, stop, react.</span>
       </div>
-      <div data-dc-tpl="44" style="background: rgb(235, 235, 232); border: 1px solid rgba(42, 42, 46, 0.14); padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; min-height: 128px;">
+      <div data-dc-tpl="44" class="ct-tile" style="background: rgb(235, 235, 232); border: 1px solid rgba(42, 42, 46, 0.14); display: flex; flex-direction: column;">
         <svg data-dc-tpl="45" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#4f2683" stroke-width="2.5" stroke-linecap="square"><path data-dc-tpl="46" d="M16 26 V6"></path><path data-dc-tpl="47" d="M9 13 L16 6 L23 13"></path><path data-dc-tpl="48" d="M5 28 H27"></path></svg>
         <span data-dc-tpl="49" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 16px; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.1;">Power</span>
         <span data-dc-tpl="50" style="font-size: 14px; color: rgb(85, 85, 90); line-height: 1.35;">Strength + speed.</span>
       </div>
-      <div data-dc-tpl="60" style="background: rgb(235, 235, 232); border: 1px solid rgba(42, 42, 46, 0.14); padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; min-height: 128px;">
-        <svg data-dc-tpl="61" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#4f2683" stroke-width="2.5" stroke-linecap="square"><path data-dc-tpl="62" d="M6 4 L13 14"></path><circle data-dc-tpl="63" cx="16" cy="17" r="4"></circle><path data-dc-tpl="64" d="M19 20 L26 28"></path></svg>
-        <span data-dc-tpl="65" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 16px; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.1;">Isometric and joint resilience</span>
-        <span data-dc-tpl="66" style="font-size: 14px; color: rgb(85, 85, 90); line-height: 1.35;">Holds that show how your joints handle load.</span>
+      <div data-dc-tpl="67" class="ct-tile" style="background: rgb(235, 235, 232); border: 1px solid rgba(42, 42, 46, 0.14); display: flex; flex-direction: column;">
+        <svg data-dc-tpl="68" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#4f2683" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"><path data-dc-tpl="69" d="M3 17 H10 L13 9 L18 25 L21 17 H29"></path></svg>
+        <span data-dc-tpl="70" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 16px; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.1;">Aerobic capacity</span>
+        <span data-dc-tpl="71" style="font-size: 14px; color: rgb(85, 85, 90); line-height: 1.35;">How high, and how long.</span>
       </div>
-      <div data-dc-tpl="51" style="background: rgb(235, 235, 232); border: 1px solid rgba(42, 42, 46, 0.14); padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; min-height: 128px;">
+<div data-dc-tpl="51" class="ct-tile" style="background: rgb(235, 235, 232); border: 1px solid rgba(42, 42, 46, 0.14); display: flex; flex-direction: column;">
         <svg data-dc-tpl="52" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#4f2683" stroke-width="2.5" stroke-linecap="square"><path data-dc-tpl="53" d="M4 16 H28"></path><path data-dc-tpl="54" d="M7 10 V22"></path><path data-dc-tpl="55" d="M25 10 V22"></path><path data-dc-tpl="56" d="M11 12 V20"></path><path data-dc-tpl="57" d="M21 12 V20"></path></svg>
         <span data-dc-tpl="58" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 16px; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.1;">Strength</span>
         <span data-dc-tpl="59" style="font-size: 14px; color: rgb(85, 85, 90); line-height: 1.35;">Squat, hinge, push, pull. Your real numbers.</span>
       </div>
-      <div data-dc-tpl="67" style="background: rgb(235, 235, 232); border: 1px solid rgba(42, 42, 46, 0.14); padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; min-height: 128px;">
-        <svg data-dc-tpl="68" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#4f2683" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"><path data-dc-tpl="69" d="M3 17 H10 L13 9 L18 25 L21 17 H29"></path></svg>
-        <span data-dc-tpl="70" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 16px; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.1;">Aerobic capacity</span>
-        <span data-dc-tpl="71" style="font-size: 14px; color: rgb(85, 85, 90); line-height: 1.35;">Repeat efforts, not slow miles.</span>
+      <div data-dc-tpl="60" class="ct-tile" style="background: rgb(235, 235, 232); border: 1px solid rgba(42, 42, 46, 0.14); display: flex; flex-direction: column;">
+        <svg data-dc-tpl="61" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#4f2683" stroke-width="2.5" stroke-linecap="square"><path data-dc-tpl="62" d="M6 4 L13 14"></path><circle data-dc-tpl="63" cx="16" cy="17" r="4"></circle><path data-dc-tpl="64" d="M19 20 L26 28"></path></svg>
+        <span data-dc-tpl="65" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 16px; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.1;">Isometric and joint resilience</span>
+        <span data-dc-tpl="66" style="font-size: 14px; color: rgb(85, 85, 90); line-height: 1.35;">Holds that show how your joints handle load.</span>
       </div>
-    </div>
+          </div>
 
     <div data-dc-tpl="72" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: stretch;">
       <div data-dc-tpl="73" style="display: flex; flex-direction: column; gap: 8px; min-width: 0px;"><div data-dc-tpl="74" style="flex: 1 1 0%; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; min-height: 340px;"><div data-dc-tpl="75" style="position: relative; min-height: 170px; filter: grayscale(1) contrast(1.15);"><img src="images/agility.jpg" alt="Athlete in an agility ladder drill" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div><div data-dc-tpl="77" style="position: relative; min-height: 170px; filter: grayscale(1) contrast(1.15);"><img src="images/woman-sprint.jpg" alt="Athlete sprinting on a track" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></div><div data-dc-tpl="79" style="position: relative; min-height: 170px; filter: grayscale(1) contrast(1.15);"><div data-dc-tpl="80" role="img" aria-label="Athlete under a barbell squat" style="position: absolute; inset: 0px; background: url(&quot;images/squat.jpg&quot;) 78% 50% / cover no-repeat;"></div></div><div data-dc-tpl="81" style="position: relative; min-height: 170px; filter: grayscale(1) contrast(1.15);"><div data-dc-tpl="82" role="img" aria-label="Athlete accelerating through a cone drill" style="position: absolute; inset: 0px; background: url(&quot;images/img7.jpg&quot;) 66% 30% / cover no-repeat;"></div></div></div><span data-dc-tpl="83" style="font-size: 13px; color: rgb(85, 85, 90);">Testing day photos. Video coming soon.</span></div>
