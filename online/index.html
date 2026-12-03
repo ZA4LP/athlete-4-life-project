@@ -22,7 +22,7 @@
   nav{position:sticky;top:0;z-index:40;background:rgba(235,235,232,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
   nav img{height:44px;width:auto;display:block}
-  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;background:var(--purple);color:#fff;text-decoration:none;font-family:Oswald,sans-serif;font-weight:600;font-size:18px;letter-spacing:.08em;text-transform:uppercase;text-align:center}
+  .btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;background:var(--purple);color:#fff;text-decoration:none;font-family:Oswald,sans-serif;font-weight:600;font-size:18px;letter-spacing:.08em;text-transform:uppercase;text-align:center}
   .btn.sm{min-height:52px;padding:0 18px;font-size:14px;white-space:nowrap}
   .btn.ghost{background:transparent;color:var(--purple);border:2px solid var(--purple)}
   section{padding:clamp(56px,8vw,96px) 0}
@@ -72,22 +72,24 @@
   footer a{font-family:Oswald,sans-serif;font-weight:600;font-size:15px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
   footer .name{font-family:Oswald,sans-serif;font-weight:600;font-size:15px;letter-spacing:.18em;text-transform:uppercase}
   footer .loc{font-size:15px;color:var(--muted)}
-  .split{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,56px);align-items:stretch}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:stretch}
   .split .photo{position:relative;min-height:340px;overflow:hidden;filter:grayscale(1) contrast(1.15)}
   .split .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .hero .split{grid-template-columns:1.1fr .9fr}
+  .hero .split .photo{min-height:460px}
   .hero .split .txt{display:flex;flex-direction:column;gap:22px;align-items:flex-start;justify-content:center}
-  .hero .split .photo{min-height:440px}
+  .split .photo.land{aspect-ratio:1080/570;min-height:0;align-self:center}
   .hero .wrap{display:block}
   .need-split .grid{grid-template-columns:1fr}
   .closing .split .txt{display:flex;flex-direction:column;gap:22px;align-items:flex-start;justify-content:center}
   .closing .wrap{display:block}
   .closing h2{max-width:none}
   .g5 .card{padding:26px 22px}
-  .g5 .card h3.t{font-size:24px}
+  .g5 .card h3.t{font-size:20px;white-space:nowrap}
   .g5 .card p{font-size:17px}
   .wide{max-width:none!important}
   .card p,ul.plain li{font-size:17px}
-  @media (max-width:900px){.split{grid-template-columns:1fr}.hero .split .photo,.split .photo{min-height:260px}}
+  @media (max-width:900px){.split,.hero .split{grid-template-columns:1fr}.btn{white-space:normal}.split .photo,.hero .split .photo{min-height:260px}.split .photo.land{min-height:0}}
   @media (max-width:560px){nav .btn.sm{padding:0 10px;font-size:12px;white-space:normal;line-height:1.15;max-width:230px;min-height:48px}}
 
 .loc-toggle{display:flex;flex-wrap:wrap;gap:12px;width:100%}
@@ -112,7 +114,7 @@
     <a class="btn" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener">Book Your Online Comeback Test · $49</a>
     <p class="note">Credited in full toward your first month if you enroll within two weeks.</p>
   </div>
-  <div class="photo"><img src="/images/woman-sprint.jpg" alt="Athlete mid-sprint on an open field" style="object-position:50% 30%"></div>
+  <div class="photo"><img src="/images/online-hero-woman.jpg" alt="Athlete box jumping while a coach watches" style="object-position:20% 50%"></div>
   </div></div>
 </section>
 
@@ -128,7 +130,7 @@
       <div class="card"><span class="num">2</span><h3 class="t">I review it</h3><p>I go through your video and build your Limiter Report from your own numbers.</p></div>
       <div class="card"><span class="num">3</span><h3 class="t">Report call</h3><p>We talk through what the report shows and what is holding you back.</p></div>
       <div class="card"><span class="num">4</span><h3 class="t">Your program</h3><p>A 16-week program built from your numbers, in two 8-week blocks.</p></div>
-      <div class="card"><span class="num">5</span><h3 class="t">Check-ins and retests</h3><p>Weekly check-ins, with retests at Week 8 and Week 16 to show the change.</p></div>
+      <div class="card"><span class="num">5</span><h3 class="t">Check-ins</h3><p>Weekly check-ins, with retests at Week 8 and Week 16 to show the change.</p></div>
     </div>
   </div>
 </section>
@@ -147,7 +149,7 @@
       <div class="card"><span class="tag p">Tier 3</span><h3 class="t">Full gym</h3><p>A full gym with a trap bar or barbell.</p></div>
     </div>
     </div>
-    <div class="photo" style="min-height:420px"><img src="/images/coach-kettlebell.jpg" alt="Coach demonstrating a kettlebell movement"></div>
+    <div class="photo land"><img src="/images/online-needs-jump.jpg" alt="Athlete mid box jump" ></div>
     </div>
   </div>
 </section>
