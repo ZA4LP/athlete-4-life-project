@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Coaching | Athlete for Life Project</title>
+<meta name="description" content="Online athletic coaching. Film your Comeback Test at home, get a Limiter Report, then a 16-week program built from your numbers and retested at weeks 8 and 16.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.athlete4lifeproject.com/online/">
+<link rel="icon" type="image/svg+xml" href="/logo-a4l-avatar.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:rgb(235,235,232);--bg2:rgb(222,222,218);--ink:rgb(42,42,46);--body:rgb(60,60,64);--muted:rgb(85,85,90);--purple:rgb(79,38,131);--line:rgba(42,42,46,.16)}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:Barlow,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.5}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  .osw{font-family:Oswald,sans-serif;text-transform:uppercase}
+  nav{position:sticky;top:0;z-index:40;background:rgba(235,235,232,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
+  nav img{height:44px;width:auto;display:block}
+  .btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;background:var(--purple);color:#fff;text-decoration:none;font-family:Oswald,sans-serif;font-weight:600;font-size:18px;letter-spacing:.08em;text-transform:uppercase;text-align:center}
+  .btn.sm{min-height:52px;padding:0 18px;font-size:14px;white-space:nowrap}
+  .btn.ghost{background:transparent;color:var(--purple);border:2px solid var(--purple)}
+  section{padding:clamp(56px,8vw,96px) 0}
+  section.alt{background:var(--bg2)}
+  .loc-toggle{margin-bottom:clamp(28px,4vw,44px)}
+  .eyebrow{font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(16px,1.6vw,19px);letter-spacing:.2em;text-transform:uppercase;color:var(--purple)}
+  h1,h2,h3{font-family:Oswald,sans-serif;text-transform:uppercase;margin:0;color:var(--ink)}
+  h1{font-weight:700;font-size:clamp(40px,7vw,80px);line-height:.98;letter-spacing:.01em;text-wrap:balance}
+  h2{font-weight:700;font-size:clamp(34px,5.4vw,60px);line-height:1;text-wrap:balance}
+  h3{font-weight:700;font-size:28px;line-height:1}
+  .purple{color:var(--purple)}
+  .head{display:flex;flex-direction:column;gap:14px;max-width:760px}
+  .sub{font-size:clamp(17px,2vw,20px);color:var(--body);margin:0;text-wrap:pretty}
+  .ss{display:inline-block}
+  .grid{display:grid;gap:14px;margin-top:clamp(28px,4vw,44px)}
+  .g5{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .card{background:var(--bg);border:1px solid var(--line);padding:22px 20px;display:flex;flex-direction:column;gap:12px}
+  section.alt .card{background:var(--bg)}
+  .num{font-family:Oswald,sans-serif;font-weight:700;font-size:44px;line-height:1;color:var(--purple)}
+  .card h3.t{font-size:22px;letter-spacing:.02em}
+  .card p{margin:0;color:var(--body);font-size:16px}
+  ul.plain{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  ul.plain li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--body);font-size:16px}
+  .price{font-family:Oswald,sans-serif;font-weight:700;font-size:48px;line-height:1}
+  .price small{font-size:18px;font-weight:600}
+  .priceLine{font-size:15px;color:var(--muted)}
+  .tag{font-family:Oswald,sans-serif;font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .tag.p{color:var(--purple)}
+  .spots{font-family:Oswald,sans-serif;font-weight:700;font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:var(--purple);padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .hero{padding-top:clamp(48px,7vw,88px);padding-bottom:clamp(48px,7vw,88px)}
+  .hero .wrap{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+  .hero .note{font-size:15px;color:var(--muted);margin:0}
+  details{border-top:1px solid var(--line);padding:16px 0}
+  details:last-of-type{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer;font-family:Oswald,sans-serif;font-weight:600;font-size:20px;letter-spacing:.03em;text-transform:uppercase;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--purple);font-size:26px;line-height:1}
+  details[open] summary::after{content:"\2212"}
+  details p{margin:12px 0 0;color:var(--body);max-width:60em;font-size:17px}
+  .closing{border-top:1px solid var(--line);background:var(--bg)}
+  .closing h2{font-size:clamp(34px,6vw,70px);max-width:16ch}
+  
+  footer{background:var(--bg2);border-top:1px solid var(--line);padding:36px 0 48px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+  footer a{font-family:Oswald,sans-serif;font-weight:600;font-size:15px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+  footer .name{font-family:Oswald,sans-serif;font-weight:600;font-size:15px;letter-spacing:.18em;text-transform:uppercase}
+  footer .loc{font-size:15px;color:var(--muted)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:stretch}
+  .split .photo{position:relative;min-height:340px;overflow:hidden;filter:grayscale(1) contrast(1.15)}
+  .split .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .hero .split{grid-template-columns:1.1fr .9fr}
+  
+  .hero .split .txt{display:flex;flex-direction:column;gap:22px;align-items:flex-start;justify-content:center}
+  .split .photo.land{aspect-ratio:1080/570;min-height:0;align-self:center}
+  .hero .wrap{display:block}
+  .need-split .grid{grid-template-columns:1fr}
+  .closing .split .txt{display:flex;flex-direction:column;gap:22px;align-items:flex-start;justify-content:center}
+  .closing .wrap{display:block}
+  .closing h2{max-width:none}
+  .g5 .card{padding:26px 22px}
+  .g5 .card h3.t{font-size:20px;white-space:nowrap}
+  .g5 .card p{font-size:17px}
+  .wide{max-width:none!important}
+  .card p,ul.plain li{font-size:17px}
+  @media (max-width:900px){.split,.hero .split{grid-template-columns:1fr}.btn{white-space:normal}.split .photo,.hero .split .photo{min-height:260px}.split .photo.land{min-height:0}}
+  @media (max-width:560px){nav .btn.sm{padding:0 10px;font-size:12px;white-space:normal;line-height:1.15;max-width:230px;min-height:48px}}
+
+.loc-toggle{display:flex;flex-wrap:wrap;gap:12px;width:100%}
+.loc-toggle a{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 24px;flex:1 1 200px;max-width:280px;text-decoration:none;font-family:Oswald,sans-serif;font-weight:600;font-size:18px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;box-sizing:border-box;border:2px solid rgb(79,38,131);background:transparent;color:rgb(79,38,131)}
+.loc-toggle a[aria-current="page"]{background:rgb(79,38,131);color:#fff}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="/" aria-label="A4L Project home"><img src="/logo-a4l.svg" alt="A4L Project"></a>
+    <a class="btn sm" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener">Book Your Online Comeback Test</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap"><div class="split"><div class="txt">
+    <span class="eyebrow">Online coaching</span>
+    <h1>Not local? You can still train <span class="purple">with me</span>.</h1>
+    <p class="sub" style="max-width:34em"><span class="ss">Same Comeback Test.</span> <span class="ss">Same method.</span> <span class="ss">Your phone and a patch of grass.</span></p>
+    <a class="btn" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener">Book Your Online Comeback Test · $49</a>
+    <p class="note">Credited in full toward your first month if you enroll within two weeks.</p>
+  </div>
+  <div class="photo" style="aspect-ratio:1080/1350;min-height:0;align-self:center"><img src="/images/online-hero-box-jump.jpg" alt="Athlete mid box jump"></div>
+  </div></div>
+</section>
+
+<section class="alt" id="how">
+  <div class="wrap">
+    <div class="loc-toggle" role="navigation" aria-label="Choose in-person or online coaching"><a href="/">I’m near Cary</a><a href="/online/" aria-current="page">I’m not local</a></div>
+    <div class="head">
+      <span class="eyebrow">How it works</span>
+      <h2>Five steps, <span class="purple">start</span> to finish.</h2>
+    </div>
+    <div class="grid g5">
+      <div class="card"><span class="num">1</span><h3 class="t">Film the test</h3><p>Record the Comeback Test battery on your phone, using the how-to I send when you book.</p></div>
+      <div class="card"><span class="num">2</span><h3 class="t">I review it</h3><p>I go through your video and build your Limiter Report from your own numbers.</p></div>
+      <div class="card"><span class="num">3</span><h3 class="t">Report call</h3><p>We talk through what the report shows and what is holding you back.</p></div>
+      <div class="card"><span class="num">4</span><h3 class="t">Your program</h3><p>A 16-week program built from your numbers, in two 8-week blocks.</p></div>
+      <div class="card"><span class="num">5</span><h3 class="t">Check-ins</h3><p>Weekly check-ins, with retests at Week 8 and Week 16 to show the change.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="need" class="need-split">
+  <div class="wrap">
+    <div class="split"><div>
+    <div class="head">
+      <span class="eyebrow">What you need</span>
+      <h2>What you need at <span class="purple">home</span>.</h2>
+      <p class="sub"><span class="ss">A phone, a stable surface to prop it on, and about 20 yards of space.</span> <span class="ss">A park or field works.</span> <span class="ss">No gym required.</span></p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><span class="tag p">Tier 1</span><h3 class="t">Bodyweight</h3><p>Bodyweight, a park or field, and a phone on a stable surface.</p></div>
+      <div class="card"><span class="tag p">Tier 2</span><h3 class="t">Light equipment</h3><p>Dumbbells or a kettlebell, bands, a box or sturdy step, and a medicine ball or wall.</p></div>
+      <div class="card"><span class="tag p">Tier 3</span><h3 class="t">Full gym</h3><p>A full gym with a trap bar or barbell.</p></div>
+    </div>
+    </div>
+    <div class="photo" style="aspect-ratio:1080/1230;min-height:0;align-self:center"><img src="/images/online-needs-lunge.jpg" alt="Athlete doing a dumbbell reverse lunge"></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="week">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">A week</span>
+      <h2>What a week looks <span class="purple">like</span>.</h2>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3 class="t">Two check-ins</h3><p>Short in-app check-ins so I know how training is going.</p></div>
+      <div class="card"><h3 class="t">Video review</h3><p>You film key sets, and I send back one cue at a time.</p></div>
+      <div class="card"><h3 class="t">Weekly accountability<br><span style="white-space:nowrap">check-in</span></h3><p>A weekly progress check-in to review the week.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Honest limits</span>
+      <h2>What online <span class="purple">can’t</span> do.</h2>
+    </div>
+    <ul class="plain wide" style="margin-top:clamp(28px,4vw,44px)">
+      <li>Reactive agility is coached, not scored, online. In-person testing in Cary scores it.</li>
+      <li>Video-timed sprints are less precise, so your headline number is your own change over time.</li>
+      <li>Strength numbers you report are treated as estimates in your Limiter Report.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt" id="pricing">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Pricing</span>
+      <h2>Athletic Re-Entry, <span class="purple">online</span>.</h2>
+      <p class="sub"><span class="ss">Every athlete starts with the Online Comeback Test, $49.</span> <span class="ss">It is credited in full toward your first month if you enroll within two weeks.</span></p>
+    </div>
+    <div class="grid g2" style="align-items:stretch">
+      <div class="card" style="border-top:4px solid var(--ink)">
+        <span class="tag">Online · 16 Weeks</span>
+        <h3>Athletic Re-Entry</h3>
+        <div><div class="price">$299<small>/month</small></div><div class="priceLine">or $1,100 paid in full</div></div>
+        <ul class="plain">
+          <li>16 weeks, two 8-week blocks, a test at the end of each</li>
+          <li>Fully individualized programming</li>
+          <li>Weekly accountability and progress check-ins, nutrition guidance</li>
+        </ul>
+        <a class="btn" style="margin-top:auto" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener">Book Your Online Comeback Test</a>
+      </div>
+      <div class="card" style="border-top:4px solid var(--purple)">
+        <span class="tag p">Online · First Five In</span>
+        <h3>Founding Rate</h3>
+        <div><div class="price">$225<small>/month</small></div><div class="priceLine"><span class="ss">locked for as long as you’re a client</span> <span class="ss">or $828 paid in full</span></div></div>
+        <div class="spots">5 spots left</div>
+        <p>Everything in online Athletic Re-Entry, in exchange for your before/after test data.</p>
+        <a class="btn" style="margin-top:auto" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener">Book Your Online Comeback Test</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Proof</span>
+      <h2>I took my <span class="purple">own</span> test.</h2>
+      <p class="sub"><span class="ss">Before I asked anyone else to test, I tested myself.</span></p>
+      <a class="btn ghost" style="align-self:flex-start;margin-top:6px" href="/#proof">See my results</a>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Straight <span class="purple">answers</span>.</h2>
+    </div>
+    <div style="margin-top:clamp(28px,4vw,44px)">
+      <details><summary>What do I need at home?</summary><p>A phone, a stable surface to prop it on, and about 20 yards of space. Your equipment tier decides the rest: bodyweight, light equipment like dumbbells and bands, or a full gym.</p></details>
+      <details><summary>Do I need a gym?</summary><p>No. Your program is built for the equipment you have, and your report says honestly what could and couldn’t be measured.</p></details>
+      <details><summary>How does the online Comeback Test work?</summary><p>You book, and I send a short filming how-to. You film the battery on your phone, I review it, and we go over your Limiter Report on a call.</p></details>
+      <details><summary>What if my video isn’t usable?</summary><p>You re-film once, free.</p></details>
+      <details><summary>Can you coach my form on video?</summary><p>Yes, for lifts, jumps and landings, one cue at a time. Reactive agility is the exception, because it can’t be judged from your own video.</p></details>
+      <details><summary>What if something hurts?</summary><p>In Week 1 you learn simple green, amber and red pain rules. Red means stop and get it checked by a doctor or physical therapist. This is coaching, not medical advice.</p></details>
+      <details><summary>Is this for women athletes?</summary><p>Yes. The athlete in you never left, and that is true for every woman who played soccer, lacrosse, track, tennis, swimming or any other sport and wants to feel like that athlete again. Nothing here is built for one gender. It starts with the Comeback Test, which measures agility, power, joint resilience, aerobic capacity and strength. Your program is built from your numbers and your goal, and every exercise has to earn its place. At Week 8 and Week 16 you retest, so you can see the change in numbers, not just a feeling.</p></details>
+      <details><summary>Do you coach kids online?</summary><p>Not yet. Youth training is in person in Cary.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap"><div class="split"><div class="txt">
+    <h2>The athlete in you never left. You just have to let them <span class="purple">out</span> again.</h2>
+    <p class="sub"><span class="ss">It starts with one honest number.</span></p>
+    <a class="btn" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener">Book Your Online Comeback Test</a>
+    <p class="note" style="font-size:15px;color:var(--muted);margin:0">$49 online · credited in full toward your first month</p>
+  </div>
+  <div class="photo" style="aspect-ratio:1080/1230;min-height:0;align-self:center"><img src="/images/online-closing-pullup.jpg" alt="Athlete hanging from a pull-up bar"></div>
+  </div></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span class="name">Athlete for Life Project</span>
+      <span class="loc">Zac Beachler · Cary, Illinois · Online &amp; in-person coaching</span>
+    </div>
+    <a href="/">Home</a>
+    <a href="https://www.instagram.com/athleteforlifeproject" target="_blank" rel="noopener">@athleteforlifeproject</a>
+  </div>
+</footer>
+
+</body>
+</html>
