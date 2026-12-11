@@ -1,0 +1,27 @@
+# Athlete for Life Project
+# Search engines and AI assistants are welcome to read and cite this site.
+
+User-agent: *
+Allow: /
+Disallow: /uploads/
+Disallow: /Athlete%20for%20Life%20Project/
+Disallow: /Athlete%20for%20Life.dc.html
+
+# AI search and assistant crawlers (listed so the intent is explicit)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+Disallow: /uploads/
+Disallow: /Athlete%20for%20Life%20Project/
+Disallow: /Athlete%20for%20Life.dc.html
+
+Sitemap: https://www.athlete4lifeproject.com/sitemap.xml
