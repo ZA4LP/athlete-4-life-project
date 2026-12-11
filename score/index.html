@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's Your Athlete Score? 2-Minute Self-Check | Athlete for Life Project</title>
+<meta name="description" content="Ten quick questions across agility, power, strength, aerobic capacity and joint resilience. Get your Athlete Score and your likely limiter in about two minutes. Free.">
+<link rel="canonical" href="https://www.athlete4lifeproject.com/score/">
+<link rel="icon" type="image/svg+xml" href="/logo-a4l-avatar.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Athlete for Life Project">
+<meta property="og:title" content="What's Your Athlete Score?">
+<meta property="og:description" content="Ten questions. Two minutes. Find your likely limiter before you ever step into a test.">
+<meta property="og:url" content="https://www.athlete4lifeproject.com/score/">
+<meta property="og:image" content="https://www.athlete4lifeproject.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--purple:#4f2683;--purple-dark:#3e1d68;--ink:#2a2a2e;--bg:#ebebe8;--card:#fff;--line:rgba(42,42,46,.16)}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Barlow","Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--purple)}
+h1,h2,h3,p{margin:0}
+.oswald{font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+nav{position:sticky;top:0;z-index:10;background:rgba(235,235,232,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{max-width:760px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between}
+nav img{height:40px;display:block}
+nav a.home{font-family:Oswald,sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+main{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+.card{background:var(--card);border:1px solid var(--line);padding:28px 24px}
+.eyebrow{font-family:Oswald,sans-serif;font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--purple)}
+h1{font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(34px,7vw,56px);line-height:1.02;text-transform:uppercase;margin:10px 0 14px}
+h1 em{font-style:normal;color:var(--purple)}
+h2{font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(24px,5vw,32px);line-height:1.15;text-transform:uppercase;margin-bottom:18px}
+.lead{font-size:19px;margin-bottom:22px}
+ul.ticks{list-style:none;padding:0;margin:0 0 26px}
+ul.ticks li{padding-left:26px;position:relative;margin:6px 0}
+ul.ticks li:before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;background:var(--purple)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border:2px solid var(--purple);background:var(--purple);color:#fff;font-family:Oswald,sans-serif;font-weight:600;font-size:17px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:0}
+.btn:hover{background:var(--purple-dark);border-color:var(--purple-dark);color:#fff}
+.btn.ghost{background:transparent;color:var(--purple)}
+.btn.ghost:hover{background:var(--purple);color:#fff}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.small{font-size:15px;color:rgba(42,42,46,.75)}
+.progress{height:8px;background:#dcdcd8;margin:0 0 22px}
+.progress span{display:block;height:100%;width:0;background:var(--purple);transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;margin-bottom:8px}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;padding:16px 18px;min-height:56px;background:#fff;border:2px solid var(--line);font:inherit;color:inherit;cursor:pointer;border-radius:0}
+.opt:hover,.opt:focus-visible{border-color:var(--purple);outline:none}
+.opt.sel{border-color:var(--purple);background:rgba(79,38,131,.07)}
+.back{background:none;border:none;color:var(--ink);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;padding:12px 0;margin-top:10px}
+label{display:block;font-weight:600;margin:16px 0 6px}
+input[type=text],input[type=email],input[type=tel]{width:100%;min-height:52px;padding:10px 14px;font:inherit;border:2px solid var(--line);border-radius:0;background:#fff}
+input:focus{outline:none;border-color:var(--purple)}
+.err{color:#9b1c1c;font-size:15px;margin-top:8px;min-height:1em}
+.hp{position:absolute;left:-9999px}
+.score-big{font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(72px,18vw,120px);line-height:1;color:var(--purple)}
+.tier{font-family:Oswald,sans-serif;font-weight:600;font-size:24px;text-transform:uppercase;letter-spacing:.06em;margin:4px 0 16px}
+.bars{display:grid;gap:12px;margin:22px 0}
+.bar .row{display:flex;justify-content:space-between;font-weight:600;font-size:16px}
+.bar .track{height:12px;background:#dcdcd8;margin-top:4px}
+.bar .fill{height:100%;background:var(--ink)}
+.bar.lim .fill{background:var(--purple)}
+.bar.lim .row span:first-child:after{content:"  · Likely limiter";color:var(--purple);font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.box{border-left:4px solid var(--purple);background:rgba(79,38,131,.06);padding:16px 18px;margin:20px 0}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.hidden{display:none!important}
+footer{text-align:center;font-size:14px;color:rgba(42,42,46,.7);padding:0 20px 40px}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a href="/" aria-label="Athlete for Life Project home"><img src="/logo-a4l.svg" alt="A4L Project"></a>
+  <a class="home" href="/">Home</a>
+</div></nav>
+
+<main>
+  <!-- 1. Intro -->
+  <section id="s-intro" class="card">
+    <p class="eyebrow">Free · 2 minutes · 10 questions</p>
+    <h1>What's your <em>Athlete Score</em>?</h1>
+    <p class="lead">You played. You still train, or you want to. This quick self-check shows how athletic you are right now and which quality is most likely holding you back.</p>
+    <ul class="ticks">
+      <li>Covers the same five qualities as the Comeback Test</li>
+      <li>Get your score out of 100 and your likely limiter</li>
+      <li>Plus one drill you can start on this week</li>
+    </ul>
+    <button class="btn" id="start">Get my score</button>
+    <p class="small" style="margin-top:14px">This is a self-check, not a medical screen. Answer for how you feel today.</p>
+  </section>
+
+  <!-- 2. Questions -->
+  <section id="s-quiz" class="card hidden" aria-live="polite">
+    <div class="qmeta small"><span id="qnum"></span><span id="qdomain" class="oswald" style="color:var(--purple);font-weight:600"></span></div>
+    <div class="progress"><span id="bar"></span></div>
+    <h2 id="qtext"></h2>
+    <div class="opts" id="opts"></div>
+    <button class="back" id="back">Back</button>
+  </section>
+
+  <!-- 3. Contact capture -->
+  <section id="s-contact" class="card hidden">
+    <p class="eyebrow">Your score is ready</p>
+    <h2>Where should I send your breakdown?</h2>
+    <p>I'll show your results on the next screen and send you a copy with your limiter drill. No spam. One email with your results, then a short follow-up from me.</p>
+    <form id="lead-form" novalidate>
+      <label for="f-name">First name</label>
+      <input id="f-name" name="name" type="text" autocomplete="given-name" required>
+      <label for="f-email">Email</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required>
+      <label for="f-phone">Phone <span class="small">(optional, if you'd rather text)</span></label>
+      <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+      <label for="f-sport">What did you play? <span class="small">(optional)</span></label>
+      <input id="f-sport" name="sport" type="text" placeholder="Basketball, soccer, baseball...">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+      <p class="err" id="form-err"></p>
+      <button class="btn" type="submit" id="submit">Show my score</button>
+    </form>
+  </section>
+
+  <!-- 4. Results -->
+  <section id="s-result" class="card hidden">
+    <p class="eyebrow" id="r-hello">Your Athlete Score</p>
+    <div class="score-big" id="r-score">0</div>
+    <p class="tier" id="r-tier"></p>
+    <p id="r-tier-copy"></p>
+    <div class="bars" id="r-bars"></div>
+    <div class="box">
+      <p class="oswald" style="font-weight:600;margin-bottom:6px">Your likely limiter: <span id="r-lim"></span></p>
+      <p id="r-lim-copy"></p>
+      <p style="margin-top:10px"><strong>Start here:</strong> <span id="r-drill"></span></p>
+    </div>
+    <h2 style="margin-top:28px">Now get the real number.</h2>
+    <p>A self-check is a guess. The Comeback Test measures all five qualities, finds your true limiter, and gives you a Limiter Report and a call with me to walk through it.</p>
+    <p style="margin:12px 0 6px"><strong>$49 online or $99 in person in Cary, IL.</strong> Credited in full toward your first month if you enroll within two weeks.</p>
+    <div class="cta-row">
+      <a class="btn" id="cta-book" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener">Book Your Comeback Test</a>
+      <a class="btn ghost" href="https://www.instagram.com/athleteforlifeproject" target="_blank" rel="noopener">DM me "READY"</a>
+    </div>
+    <p class="small" style="margin-top:14px">Self-check results are an estimate and not medical advice. If something hurts, stop and see a professional.</p>
+    <p style="margin-top:26px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em">The athlete in you never left. You just have to let them out again.</p>
+  </section>
+</main>
+<footer>Athlete for Life Project · Zac Beachler · Cary, Illinois · Online &amp; in-person coaching</footer>
+
+<script>
+/* ===== SETUP (one line) =====
+   Paste your free Web3Forms access key below. Every quiz lead is then emailed to you.
+   Get it at https://web3forms.com (enter your email, the key arrives in your inbox).
+   Leave it empty and the quiz still works; leads just are not sent anywhere. */
+var WEB3FORMS_KEY = "";
+var BOOKING_URL = "https://cal.com/athlete4lifeproject";
+
+var DOMAINS = {
+  agility:   {name:"Agility", copy:"Cutting, stopping and reacting are the first things to fade after you stop playing, and the last thing most gym programs train.", drill:"Lateral shuffles and planned 45-degree cuts at half speed, 4 sets of 4 each way, twice a week. Stay smooth before you go fast."},
+  power:     {name:"Power", copy:"Strength without speed shows up as feeling slow and heavy. Power comes back fast once you train it on purpose.", drill:"Pogo hops: 3 sets of 10, quick and quiet off the ground. Add a few max-effort broad jumps with full rest once those feel easy."},
+  strength:  {name:"Strength", copy:"Your base is the limit for everything above it. More strength makes speed, power and joint health easier to build.", drill:"Split squats, 3 sets of 8 each leg, 3 seconds down, twice a week. Add load when the last rep still looks clean."},
+  aerobic:   {name:"Aerobic capacity", copy:"Sport is repeat efforts: go hard, recover, go again. Your engine sets how many good efforts you get.", drill:"6 rounds of 30 seconds hard, 90 seconds easy on a bike or rower, twice a week. Add a round each week."},
+  resilience:{name:"Joint resilience", copy:"Aches and stiffness are usually a capacity problem, and isometric holds are one of the safest ways to build that capacity back.", drill:"Wall sit and calf raise holds, 3 rounds of 30 to 45 seconds each, most days. Work up to 60 seconds."}
+};
+
+var Q = [
+  {d:"agility", t:"Someone throws you into a pickup game today. What happens?", o:["I find a reason to sit it out","I play, but I hold back on every cut","I go for it and pay for it for days","I'm in, full go"]},
+  {d:"agility", t:"Could you sprint 10 yards, stop hard, and change direction right now?", o:["No way","Maybe, very carefully","Probably, but it wouldn't look pretty","Yes, no problem"]},
+  {d:"power", t:"When did you last jump as high as you could or sprint all-out?", o:["I honestly can't remember","More than a year ago","In the last few months","This month"]},
+  {d:"power", t:"How do you feel when you have to move fast, like catching a falling object or chasing your kid?", o:["Slow and stiff","A step behind","Mostly fine","Quick, like I used to be"]},
+  {d:"strength", t:"How often do you strength train with a plan?", o:["I don't right now","On and off","1 to 2 times a week, pretty consistent","3+ times a week, and my weights go up"]},
+  {d:"strength", t:"Stand up from a chair on one leg, 5 times each side. How does it go?", o:["Can't do it","Only with a hand for support","A few shaky reps","5 clean reps each side"]},
+  {d:"aerobic", t:"Could you run a mile without stopping today?", o:["No","Only with walking breaks","Yes, but I'd be gassed","Yes, comfortably"]},
+  {d:"aerobic", t:"After a hard effort, like two flights of stairs with groceries, how fast do you recover?", o:["It takes a while to catch my breath","I need a minute","I'm a little winded","I barely notice"]},
+  {d:"resilience", t:"How often do aches or stiffness change how you move?", o:["Most days","Every week","Now and then","Rarely"]},
+  {d:"resilience", t:"Could you hold a wall sit for 60 seconds?", o:["No","Less than 30 seconds","30 to 60, and it's a fight","Yes, with room to spare"]}
+];
+
+var TIERS = [
+  {min:80, name:"Starter", copy:"You're in good shape athletically. The next step is finding the one quality that's capping you and training it hard."},
+  {min:60, name:"In the rotation", copy:"Solid base, with a clear gap or two. This is the range where targeted training makes the fastest difference."},
+  {min:40, name:"On the bench", copy:"The athlete is still in there, but a few qualities have gone quiet. A plan built from real numbers brings them back in order."},
+  {min:0,  name:"Rebuilding", copy:"You're starting the comeback from the ground floor, which is the best place to build it right. Earn the right to train hard first, then build up."}
+];
+
+var answers = new Array(Q.length).fill(null), i = 0, result = null;
+var params = new URLSearchParams(location.search);
+var source = params.get("src") || params.get("utm_source") || (document.referrer ? new URL(document.referrer).hostname : "direct");
+
+function $(id){return document.getElementById(id)}
+function show(id){["s-intro","s-quiz","s-contact","s-result"].forEach(function(s){$(s).classList.toggle("hidden", s!==id)}); window.scrollTo(0,0)}
+function track(name, data){try{ if(window.va) window.va("event",{name:name,data:data}); }catch(e){}}
+
+function render(){
+  var q = Q[i];
+  $("qnum").textContent = "Question " + (i+1) + " of " + Q.length;
+  $("qdomain").textContent = DOMAINS[q.d].name;
+  $("bar").style.width = (i/Q.length*100) + "%";
+  $("qtext").textContent = q.t;
+  var box = $("opts"); box.innerHTML = "";
+  q.o.forEach(function(txt, v){
+    var b = document.createElement("button");
+    b.className = "opt" + (answers[i]===v ? " sel" : "");
+    b.type = "button"; b.textContent = txt;
+    b.onclick = function(){ answers[i]=v; next(); };
+    box.appendChild(b);
+  });
+  $("back").style.visibility = i===0 ? "hidden" : "visible";
+}
+function next(){ if(i < Q.length-1){ i++; render(); } else { score(); show("s-contact"); $("f-name").focus(); } }
+
+function score(){
+  var by = {}; Object.keys(DOMAINS).forEach(function(k){by[k]=0});
+  Q.forEach(function(q,n){ by[q.d] += answers[n]; });
+  var total = answers.reduce(function(a,b){return a+b},0);
+  var pct = Math.round(total/(Q.length*3)*100);
+  var lim = Object.keys(by).reduce(function(a,b){return by[b] < by[a] ? b : a});
+  var tier = TIERS.find(function(t){return pct>=t.min});
+  result = {score:pct, by:by, limiter:lim, tier:tier.name, tierCopy:tier.copy};
+}
+
+function showResult(name){
+  $("r-hello").textContent = name ? name + ", your Athlete Score" : "Your Athlete Score";
+  $("r-tier").textContent = result.tier; $("r-tier-copy").textContent = result.tierCopy;
+  var bars = $("r-bars"); bars.innerHTML = "";
+  Object.keys(DOMAINS).forEach(function(k){
+    var p = Math.round(result.by[k]/6*100);
+    var d = document.createElement("div"); d.className = "bar" + (k===result.limiter ? " lim" : "");
+    d.innerHTML = '<div class="row"><span>'+DOMAINS[k].name+'</span><span>'+p+'</span></div><div class="track"><div class="fill" style="width:'+p+'%"></div></div>';
+    bars.appendChild(d);
+  });
+  var L = DOMAINS[result.limiter];
+  $("r-lim").textContent = L.name; $("r-lim-copy").textContent = L.copy; $("r-drill").textContent = L.drill;
+  show("s-result");
+  var n = 0, el = $("r-score"), t = setInterval(function(){ n = Math.min(result.score, n+3); el.textContent = n; if(n>=result.score) clearInterval(t); }, 20);
+}
+
+$("start").onclick = function(){ show("s-quiz"); render(); track("Score Quiz Start",{src:source}); };
+$("back").onclick = function(){ if(i>0){ i--; render(); } };
+
+$("lead-form").onsubmit = function(e){
+  e.preventDefault();
+  var name = $("f-name").value.trim(), email = $("f-email").value.trim(), phone = $("f-phone").value.trim(), sport = $("f-sport").value.trim();
+  if(!name){ $("form-err").textContent = "Add your first name."; return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ $("form-err").textContent = "That email doesn't look right."; return; }
+  if(this.botcheck.checked) return;
+  $("form-err").textContent = ""; $("submit").disabled = true; $("submit").textContent = "One sec...";
+
+  var book = BOOKING_URL + "?name=" + encodeURIComponent(name) + "&email=" + encodeURIComponent(email);
+  $("cta-book").href = book;
+
+  var payload = {
+    access_key: WEB3FORMS_KEY,
+    subject: "New Athlete Score lead: " + name + " (" + result.score + ", limiter " + DOMAINS[result.limiter].name + ")",
+    from_name: "A4L Athlete Score quiz",
+    name: name, email: email, phone: phone || "-", sport: sport || "-",
+    athlete_score: result.score, tier: result.tier, limiter: DOMAINS[result.limiter].name,
+    agility: result.by.agility, power: result.by.power, strength: result.by.strength, aerobic: result.by.aerobic, resilience: result.by.resilience,
+    source: source, date: new Date().toISOString().slice(0,10),
+    next_step: "Add to lead tracker. Reply within 24h with their limiter + Comeback Test link."
+  };
+  track("Score Quiz Lead",{score:result.score, limiter:result.limiter, src:source});
+
+  var done = function(){ showResult(name); };
+  if(!WEB3FORMS_KEY){ done(); return; }
+  fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(payload)})
+    .then(done, done);
+};
+</script>
+</body>
+</html>
