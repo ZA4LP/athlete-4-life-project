@@ -106,7 +106,7 @@ footer{text-align:center;font-size:14px;color:rgba(42,42,46,.7);padding:0 20px 4
   <section id="s-contact" class="card hidden">
     <p class="eyebrow">Your score is ready</p>
     <h2>Where should I send your breakdown?</h2>
-    <p>I'll show your results on the next screen and send you a copy with your limiter drill. No spam. One email with your results, then a short follow-up from me.</p>
+    <p>I'll show your results on the next screen and email you a copy with your limiter drill, plus a few short emails on getting athletic again. No spam. Unsubscribe anytime.</p>
     <form id="lead-form" novalidate>
       <label for="f-name">First name</label>
       <input id="f-name" name="name" type="text" autocomplete="given-name" required>
@@ -116,6 +116,10 @@ footer{text-align:center;font-size:14px;color:rgba(42,42,46,.7);padding:0 20px 4
       <input id="f-phone" name="phone" type="tel" autocomplete="tel">
       <label for="f-sport">What did you play? <span class="small">(optional)</span></label>
       <input id="f-sport" name="sport" type="text" placeholder="Basketball, soccer, baseball...">
+      <label for="f-age">Your age <span class="small">(optional, so the tips fit you)</span></label>
+      <select id="f-age" name="age" style="width:100%;min-height:52px;padding:10px 14px;font:inherit;border:2px solid var(--line);border-radius:0;background:#fff">
+        <option value="">Choose one</option><option>Under 35</option><option>35-44</option><option>45-54</option><option>55+</option>
+      </select>
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
       <p class="err" id="form-err"></p>
       <button class="btn" type="submit" id="submit">Show my score</button>
@@ -240,7 +244,7 @@ $("back").onclick = function(){ if(i>0){ i--; render(); } };
 
 $("lead-form").onsubmit = function(e){
   e.preventDefault();
-  var name = $("f-name").value.trim(), email = $("f-email").value.trim(), phone = $("f-phone").value.trim(), sport = $("f-sport").value.trim();
+  var name = $("f-name").value.trim(), email = $("f-email").value.trim(), phone = $("f-phone").value.trim(), sport = $("f-sport").value.trim(), age = $("f-age").value;
   if(!name){ $("form-err").textContent = "Add your first name."; return; }
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ $("form-err").textContent = "That email doesn't look right."; return; }
   if(this.botcheck.checked) return;
@@ -253,13 +257,19 @@ $("lead-form").onsubmit = function(e){
     access_key: WEB3FORMS_KEY,
     subject: "New Athlete Score lead: " + name + " (" + result.score + ", limiter " + DOMAINS[result.limiter].name + ")",
     from_name: "A4L Athlete Score quiz",
-    name: name, email: email, phone: phone || "-", sport: sport || "-",
+    name: name, email: email, phone: phone || "-", sport: sport || "-", age: age || "-",
     athlete_score: result.score, tier: result.tier, limiter: DOMAINS[result.limiter].name,
     agility: result.by.agility, power: result.by.power, strength: result.by.strength, aerobic: result.by.aerobic, resilience: result.by.resilience,
     source: source, date: new Date().toISOString().slice(0,10),
     next_step: "Add to lead tracker. Reply within 24h with their limiter + Comeback Test link."
   };
   track("Score Quiz Lead",{score:result.score, limiter:result.limiter, src:source});
+
+  // Add to the email list (Sender.net) through the site's own /api/subscribe. Never blocks the result.
+  try{
+    fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,
+      body:JSON.stringify({name:name,email:email,phone:phone,sport:sport,age:age,score:result.score,limiter:DOMAINS[result.limiter].name,source:source})}).catch(function(){});
+  }catch(e){}
 
   var done = function(){ showResult(name); };
   if(!WEB3FORMS_KEY){ done(); return; }
