@@ -35,6 +35,12 @@
   }
 
   document.addEventListener('click', function (e) {
+    // Home page location switch (buttons, not links): online is the default view.
+    var btn = e.target && e.target.closest ? e.target.closest('.loc-toggle button[data-loc]') : null;
+    if (btn) {
+      track('Location Choice', { page: page, choice: btn.getAttribute('data-loc') === 'online' ? 'online' : 'local' });
+      return;
+    }
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
     var href = a.getAttribute('href') || '';
