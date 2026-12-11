@@ -4,9 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>55+ Athletes | Athlete for Life Project</title>
-<meta name="description" content="Coaching for athletes 55 and up in Cary, Illinois. A Comeback Test built for your stage, then training in the gym, at your home, or live on Zoom.">
-<meta name="robots" content="noindex"><!-- DRAFT: remove once 55+ prices are set -->
+<meta name="description" content="Coaching for athletes 55 and up in Cary, Illinois. A Comeback Test built for your stage, then small-group, private, in-home or online training. Small group from $279/month.">
 <link rel="canonical" href="https://www.athlete4lifeproject.com/55-plus/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Service",
+ "@id": "https://www.athlete4lifeproject.com/55-plus/#service",
+ "name": "Athlete for Life 55+ coaching",
+ "description": "Strength, balance and athletic coaching for adults 55 and up. Starts with a 55+ Comeback Test (grip, sit to stand, balance, walking speed, carry or step-up), with retests at week 8 and week 16.",
+ "provider": {"@id": "https://www.athlete4lifeproject.com/#business"},
+ "serviceType": "Athletic coaching for adults 55+",
+ "audience": {"@type": "PeopleAudience", "suggestedMinAge": 55},
+ "areaServed": {"@type": "City", "name": "Cary, IL"},
+ "offers": [
+  {"@type": "Offer", "name": "55+ Comeback Test, in person or at home", "price": "99", "priceCurrency": "USD", "url": "https://cal.com/athlete4lifeproject"},
+  {"@type": "Offer", "name": "55+ Comeback Test, on Zoom", "price": "49", "priceCurrency": "USD", "url": "https://cal.com/athlete4lifeproject"},
+  {"@type": "Offer", "name": "55+ Small Group, 3 to 6 athletes, 2 sessions per week", "price": "279", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "279", "priceCurrency": "USD", "unitText": "month"}},
+  {"@type": "Offer", "name": "55+ Private at the gym, 2 sessions per week", "price": "579", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "579", "priceCurrency": "USD", "unitText": "month"}},
+  {"@type": "Offer", "name": "55+ Private in your home, 2 sessions per week, travel included", "price": "749", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "749", "priceCurrency": "USD", "unitText": "month"}},
+  {"@type": "Offer", "name": "55+ Online, app program plus weekly 20-minute Zoom check-in", "price": "299", "priceCurrency": "USD", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "299", "priceCurrency": "USD", "unitText": "month"}}
+ ]
+}
+</script>
 <link rel="icon" type="image/svg+xml" href="/logo-a4l-avatar.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -95,10 +115,12 @@
 .loc-toggle{display:flex;flex-wrap:wrap;gap:12px;width:100%}
 .loc-toggle a{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 24px;flex:1 1 200px;max-width:280px;text-decoration:none;font-family:Oswald,sans-serif;font-weight:600;font-size:18px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;box-sizing:border-box;border:2px solid rgb(79,38,131);background:transparent;color:rgb(79,38,131)}
 .loc-toggle a[aria-current="page"]{background:rgb(79,38,131);color:#fff}
-  /* DRAFT: price placeholders. Remove .tbd spans once Zac sets 55+ prices. */
-  .tbd{background:#fff3b0;color:var(--ink);padding:0 6px;font-weight:700}
-  .price .tbd{font-size:32px}
 </style>
+<!-- Vercel Web Analytics + Speed Insights + A4L action tracking -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); }; window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<script defer src="/a4l-track.js"></script>
 </head>
 <body>
 
@@ -115,9 +137,9 @@
     <h1>Once an athlete, <span class="purple">always</span> an athlete.</h1>
     <p class="sub" style="max-width:34em"><span class="ss">The goals change with each stage of life.</span> <span class="ss">The training still starts with a test, a plan built from your numbers, and a coach who checks in.</span></p>
     <a class="btn" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener">Book Your 55+ Comeback Test</a>
-    <p class="note">Train in Cary, at your home, or live on Zoom.</p>
+    <p class="note">Train in a small group, one on one, at your home, or online.</p>
   </div>
-  <div class="photo" style="aspect-ratio:1080/1350;min-height:0;align-self:center"><!-- DRAFT: swap for a photo of a 55+ athlete --><img src="/images/coach-kettlebell.jpg" alt="Coach demonstrating a kettlebell lift"></div>
+  <div class="photo" style="aspect-ratio:1080/1350;min-height:0;align-self:center"><!-- TODO: swap for a photo of a 55+ athlete --><img src="/images/coach-kettlebell.jpg" alt="Coach demonstrating a kettlebell lift"></div>
   </div></div>
 </section>
 
@@ -159,16 +181,16 @@
 
 <section class="alt" id="where">
   <div class="wrap">
-    <div class="loc-toggle" role="navigation" aria-label="Other coaching options"><a href="/">I’m near Cary</a><a href="/online/">I’m not local</a><a href="/55-plus/" aria-current="page">I’m 55+</a></div>
+    <div class="loc-toggle" role="navigation" aria-label="Other coaching options"><a href="/online/">I’m not local</a><a href="/#in-person">I’m near Cary</a><a href="/55-plus/" aria-current="page">I’m 55+</a></div>
     <div class="head">
       <span class="eyebrow">Where we train</span>
-      <h2>Three ways to <span class="purple">train</span>.</h2>
+      <h2>Three places to <span class="purple">train</span>.</h2>
       <p class="sub"><span class="ss">Pick the one that fits your life.</span> <span class="ss">You can switch later.</span></p>
     </div>
     <div class="grid g3">
-      <div class="card"><span class="tag p">In the gym</span><h3 class="t">Cary, Illinois</h3><p>Coached sessions in person, with full equipment. The most hands-on option.</p></div>
+      <div class="card"><span class="tag p">In Cary</span><h3 class="t">At the gym</h3><p>Coached sessions in person, in a small group or one on one, with full equipment.</p></div>
       <div class="card"><span class="tag p">At your home</span><h3 class="t">I come to you</h3><p>I bring the equipment to your home, anywhere within about a 20 to 30 minute drive of Cary. Good for anyone who would rather skip the gym.</p></div>
-      <div class="card"><span class="tag p">Live on Zoom</span><h3 class="t">From anywhere</h3><p>Live coached sessions by video with bands, dumbbells or a chair. I recommend your first test in person when possible.</p></div>
+      <div class="card"><span class="tag p">Online</span><h3 class="t">From anywhere</h3><p>Your program in the app, plus a 20-minute Zoom check-in each week. Live coached Zoom sessions are available at the private rate.</p></div>
     </div>
   </div>
 </section>
@@ -178,45 +200,54 @@
     <div class="head">
       <span class="eyebrow">Pricing</span>
       <h2>Athlete for Life, <span class="purple">55+</span>.</h2>
-      <p class="sub"><span class="ss">Every athlete starts with the Comeback Test.</span> <span class="ss">It is credited in full toward your first month if you enroll within two weeks.</span></p>
+      <p class="sub"><span class="ss">Every athlete starts with the 55+ Comeback Test: $99 in person or at your home, $49 on Zoom.</span> <span class="ss">It is credited in full toward your first month if you enroll within two weeks.</span></p>
     </div>
-    <!-- DRAFT: every .tbd value is a placeholder for Zac to set. -->
-    <div class="grid g3" style="align-items:stretch">
+    <div class="grid" style="align-items:stretch;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
       <div class="card" style="border-top:4px solid var(--purple)">
         <span class="tag p">Small group · 3 to 6 athletes</span>
-        <h3>55+ Group</h3>
-        <div><div class="price"><span class="tbd">$[___]</span><small>/month</small></div><div class="priceLine">2 sessions per week, in Cary</div></div>
+        <h3>55+ Small Group</h3>
+        <div><div class="price">$279<small>/month</small></div><div class="priceLine">2 sessions per week, in Cary</div></div>
         <ul class="plain">
           <li>Train with people at your stage</li>
           <li>Each athlete’s plan built from their own test</li>
           <li>Retests at Week 8 and Week 16</li>
         </ul>
-        <a class="btn" style="margin-top:auto" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener">Book Your Comeback Test</a>
+        <a class="btn" style="margin-top:auto" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener">Book Your Test</a>
       </div>
       <div class="card" style="border-top:4px solid var(--ink)">
-        <span class="tag">Private 1:1 · 16 Weeks</span>
+        <span class="tag">Private 1:1 · At the gym</span>
         <h3>55+ Private</h3>
-        <div><div class="price"><span class="tbd">$[___]</span><small>/month</small></div><div class="priceLine">In Cary or live on Zoom</div></div>
+        <div><div class="price">$579<small>/month</small></div><div class="priceLine">2 sessions per week, in Cary</div></div>
         <ul class="plain">
           <li>Fully individualized programming</li>
           <li>Weekly progress check-in</li>
           <li>Retests at Week 8 and Week 16</li>
         </ul>
-        <a class="btn" style="margin-top:auto" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener">Book Your Comeback Test</a>
+        <a class="btn" style="margin-top:auto" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener">Book Your Test</a>
       </div>
       <div class="card" style="border-top:4px solid var(--ink)">
-        <span class="tag">At your home</span>
-        <h3>In-Home Coaching</h3>
-        <div><div class="price"><span class="tbd">+$[__]</span><small>/visit</small></div><div class="priceLine">Travel fee added to Private 1:1</div></div>
+        <span class="tag">Private 1:1 · At your home</span>
+        <h3>55+ In-Home</h3>
+        <div><div class="price">$749<small>/month</small></div><div class="priceLine">2 sessions per week, travel included</div></div>
         <ul class="plain">
           <li>I bring the equipment</li>
-          <li>Within a 20 to 30 minute drive of Cary</li>
-          <li>Same test, same plan, same retests</li>
+          <li>Within about a 20 to 30 minute drive of Cary</li>
+          <li>Retests at Week 8 and Week 16</li>
         </ul>
-        <a class="btn" style="margin-top:auto" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener">Book Your Comeback Test</a>
+        <a class="btn" style="margin-top:auto" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener">Book Your Test</a>
+      </div>
+      <div class="card" style="border-top:4px solid var(--ink)">
+        <span class="tag">Online · From anywhere</span>
+        <h3>55+ Online</h3>
+        <div><div class="price">$299<small>/month</small></div><div class="priceLine">Program in the app</div></div>
+        <ul class="plain">
+          <li>One 20-minute Zoom check-in each week</li>
+          <li>Retests at Week 8 and Week 16</li>
+          <li>Live Zoom sessions available at the private rate</li>
+        </ul>
+        <a class="btn" style="margin-top:auto" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener">Book Your Test</a>
       </div>
     </div>
-    <p class="note" style="margin-top:18px;font-size:15px;color:var(--muted)">55+ Comeback Test: $99 in person in Cary · <span class="tbd">$[__]</span> at your home.</p>
   </div>
 </section>
 
@@ -229,8 +260,8 @@
     <div style="margin-top:clamp(28px,4vw,44px)">
       <details><summary>I haven’t trained in years. Is that okay?</summary><p>Yes. That is who the test is for. We find your starting point and build from there, one step at a time.</p></details>
       <details><summary>I have arthritis or a joint replacement. Can I still train?</summary><p>Usually, yes. Tell me about it before your test. If your doctor or physical therapist has given you limits, we follow them. This is coaching, not medical advice, so check with your doctor before you start a new exercise program.</p></details>
-      <details><summary>Will you really come to my house?</summary><p>Yes, anywhere within about a 20 to 30 minute drive of Cary. I bring the equipment. You need a clear space about the size of a parking spot.</p></details>
-      <details><summary>What do I need for Zoom sessions?</summary><p>A phone, tablet or laptop you can prop up, a sturdy chair, and a little floor space. Bands or a pair of dumbbells help, and I will tell you what to get.</p></details>
+      <details><summary>Will you really come to my house?</summary><p>Yes, anywhere within about a 20 to 30 minute drive of Cary. I bring the equipment, and travel is included in the $749 monthly price. You need a clear space about the size of a parking spot.</p></details>
+      <details><summary>How does 55+ Online work?</summary><p>Your program lives in the app, and we meet for a 20-minute Zoom check-in each week. You need a phone, tablet or laptop, a sturdy chair and a little floor space. Bands or a pair of dumbbells help, and I will tell you what to get. If you want every session coached live on Zoom, that is priced as private, $579 a month.</p></details>
       <details><summary>Can I train with my spouse or a friend?</summary><p>Yes. The 55+ Group is built for that, and each person still gets a plan from their own test.</p></details>
       <details><summary>What if something hurts?</summary><p>In Week 1 you learn simple green, amber and red pain rules. Red means stop and get it checked by a doctor or physical therapist.</p></details>
     </div>
@@ -242,9 +273,9 @@
     <h2>The athlete in you never left. You just have to let them <span class="purple">out</span> again.</h2>
     <p class="sub"><span class="ss">It starts with one honest number.</span></p>
     <a class="btn" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener">Book Your 55+ Comeback Test</a>
-    <p class="note" style="font-size:15px;color:var(--muted);margin:0">Credited in full toward your first month</p>
+    <p class="note" style="font-size:15px;color:var(--muted);margin:0">$99 in person or at home · $49 on Zoom · credited in full toward your first month</p>
   </div>
-  <div class="photo" style="aspect-ratio:1080/1230;min-height:0;align-self:center"><!-- DRAFT: swap for a photo of a 55+ athlete --><img src="/images/squat.jpg" alt="Athlete doing a squat"></div>
+  <div class="photo" style="aspect-ratio:1080/1230;min-height:0;align-self:center"><!-- TODO: swap for a photo of a 55+ athlete --><img src="/images/squat.jpg" alt="Athlete doing a squat"></div>
   </div></div>
 </section>
 
