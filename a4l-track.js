@@ -9,14 +9,14 @@
  *  - "Location Choice"     -> "I'm near Cary" / "I'm not local"     {page, choice}
  *  - "Section Viewed"      -> key sections seen (once per visit)    {page, section}
  *
- * page    = "home", "online" or "55plus"
+ * page    = "home" or "online"
  * section = id of the page section the click happened in (e.g. "offers", "pricing"), or "nav"/"footer"/"hero".
  */
 (function () {
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 
   var path = location.pathname;
-  var page = path.indexOf('/online') === 0 ? 'online' : path.indexOf('/55-plus') === 0 ? '55plus' : 'home';
+  var page = path.indexOf('/online') === 0 ? 'online' : 'home';
 
   function track(name, data) {
     try { window.va('event', { name: name, data: data }); } catch (e) { /* never break the page */ }
@@ -61,8 +61,7 @@
   // Key sections: count once per page load when the section reaches the middle of the screen.
   var KEY = {
     home: ['test', 'journey', 'proof', 'offers', 'start'],
-    online: ['how', 'pricing', 'proof', 'faq'],
-    '55plus': ['goals', 'test', 'where', 'pricing', 'faq']
+    online: ['how', 'pricing', 'proof', 'faq']
   }[page];
 
   if (!('IntersectionObserver' in window)) return;
