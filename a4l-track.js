@@ -8,14 +8,14 @@
  *  - "Location Choice"     -> "I'm near Cary" / "I'm not local"     {page, choice}
  *  - "Section Viewed"      -> key sections seen (once per visit)    {page, section}
  *
- * page    = "home" or "online"
+ * page    = "home", "online" or "55plus"
  * section = id of the page section the click happened in (e.g. "offers", "pricing"), or "nav"/"footer"/"hero".
  */
 (function () {
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 
   var path = location.pathname;
-  var page = path.indexOf('/online') === 0 ? 'online' : 'home';
+  var page = path.indexOf('/online') === 0 ? 'online' : path.indexOf('/55-plus') === 0 ? '55plus' : 'home';
 
   function track(name, data) {
     try { window.va('event', { name: name, data: data }); } catch (e) { /* never break the page */ }
@@ -49,8 +49,8 @@
       track('Book Comeback Test', { page: page, section: sectionOf(a), label: clean(a.textContent) });
     } else if (href.indexOf('instagram.com') !== -1) {
       track('Instagram Click', { page: page, section: sectionOf(a) });
-    } else if (a.closest('.loc-toggle') || /I.m (near Cary|not local)/i.test(a.textContent || '')) {
-      var choice = href.indexOf('/online') === 0 ? 'online' : 'local';
+    } else if (a.closest('.loc-toggle') || /I.m (near Cary|not local|55\+)/i.test(a.textContent || '')) {
+      var choice = href.indexOf('/online') === 0 ? 'online' : href.indexOf('/55-plus') === 0 ? '55plus' : 'local';
       track('Location Choice', { page: page, choice: choice });
     }
   }, true);
@@ -58,7 +58,8 @@
   // Key sections: count once per page load when the section reaches the middle of the screen.
   var KEY = {
     home: ['test', 'journey', 'proof', 'offers', 'start'],
-    online: ['how', 'pricing', 'proof', 'faq']
+    online: ['how', 'pricing', 'proof', 'faq'],
+    '55plus': ['goals', 'test', 'where', 'pricing', 'faq']
   }[page];
 
   if (!('IntersectionObserver' in window)) return;
