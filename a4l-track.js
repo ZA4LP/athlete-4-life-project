@@ -4,6 +4,7 @@
  *
  * Events sent:
  *  - "Book Comeback Test"  -> any click on a cal.com booking link   {page, section, label}
+ *  - "Score Quiz Click"    -> any click on a /score/ link            {page, section, src}
  *  - "Instagram Click"     -> any click on an instagram.com link    {page, section}
  *  - "Location Choice"     -> "I'm near Cary" / "I'm not local"     {page, choice}
  *  - "Section Viewed"      -> key sections seen (once per visit)    {page, section}
@@ -47,6 +48,8 @@
 
     if (href.indexOf('cal.com') !== -1) {
       track('Book Comeback Test', { page: page, section: sectionOf(a), label: clean(a.textContent) });
+    } else if (href.indexOf('/score/') === 0) {
+      track('Score Quiz Click', { page: page, section: sectionOf(a), src: (href.split('src=')[1] || '') });
     } else if (href.indexOf('instagram.com') !== -1) {
       track('Instagram Click', { page: page, section: sectionOf(a) });
     } else if (a.closest('.loc-toggle') || /I.m (near Cary|not local|55\+)/i.test(a.textContent || '')) {
