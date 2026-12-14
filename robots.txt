@@ -1,4 +1,4 @@
-# Athlete for Life Project
+# Athlete 4 Life Project
 # Search engines and AI assistants are welcome to read and cite this site.
 
 User-agent: *
