@@ -299,7 +299,7 @@ $("lead-form").onsubmit = function(e){
   fetch("/api/send-results",{method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl?ctrl.signal:undefined,
     body:JSON.stringify({name:name, email:email, score:result.score, limiter:DOMAINS[result.limiter].name, botcheck:this.botcheck.checked})})
     .then(function(r){ return r.json().catch(function(){ return {ok:false, error:"http " + r.status}; }); })
-    .then(function(j){ clearTimeout(timer); if(j && j.ok) track("Results Email Sent",{src:source}); step("/funnel/results-emailed"); sendLead(!!(j && j.ok), (j && (j.skipped || j.error)) || "unknown"); },
+    .then(function(j){ clearTimeout(timer); if(j && j.ok){ track("Results Email Sent",{src:source}); step("/funnel/results-emailed"); } sendLead(!!(j && j.ok), (j && (j.skipped || j.error)) || "unknown"); },
           function(){ clearTimeout(timer); sendLead(false, "timeout or network"); });
 };
 </script>
