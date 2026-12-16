@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-:root{--purple:#4f2683;--purple-dark:#3e1d68;--ink:#2a2a2e;--bg:#ebebe8;--card:#fff;--line:rgba(42,42,46,.16)}
+:root{--purple:#7304C3;--purple-dark:#5A0399;--ink:#2a2a2e;--bg:#ebebe8;--card:#fff;--line:rgba(42,42,46,.16)}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:"Barlow","Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:var(--purple)}
@@ -51,7 +51,7 @@ ul.ticks li:before{content:"";position:absolute;left:0;top:.5em;width:12px;heigh
 .opts{display:grid;gap:10px}
 .opt{display:block;width:100%;text-align:left;padding:16px 18px;min-height:56px;background:#fff;border:2px solid var(--line);font:inherit;color:inherit;cursor:pointer;border-radius:0}
 .opt:hover,.opt:focus-visible{border-color:var(--purple);outline:none}
-.opt.sel{border-color:var(--purple);background:rgba(79,38,131,.07)}
+.opt.sel{border-color:var(--purple);background:rgba(115,4,195,.07)}
 .back{background:none;border:none;color:var(--ink);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;padding:12px 0;margin-top:10px}
 label{display:block;font-weight:600;margin:16px 0 6px}
 input[type=text],input[type=email],input[type=tel]{width:100%;min-height:52px;padding:10px 14px;font:inherit;border:2px solid var(--line);border-radius:0;background:#fff}
@@ -66,7 +66,7 @@ input:focus{outline:none;border-color:var(--purple)}
 .bar .fill{height:100%;background:var(--ink)}
 .bar.lim .fill{background:var(--purple)}
 .bar.lim .row span:first-child:after{content:"  · Likely limiter";color:var(--purple);font-family:Oswald,sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-.box{border-left:4px solid var(--purple);background:rgba(79,38,131,.06);padding:16px 18px;margin:20px 0}
+.box{border-left:4px solid var(--purple);background:rgba(115,4,195,.06);padding:16px 18px;margin:20px 0}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
 .hidden{display:none!important}
 .consent{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px;margin:18px 0 0;cursor:pointer}
@@ -74,7 +74,7 @@ input:focus{outline:none;border-color:var(--purple)}
 .guide{border:2px solid var(--ink);background:#fff;padding:18px;margin:22px 0}
 footer{text-align:center;font-size:14px;color:rgba(42,42,46,.7);padding:0 20px 40px}
 </style>
-<style id="a4l-brand-font">@font-face{font-family:"Spot Light";src:url("/fonts/spotlight.woff2") format("woff2");font-display:swap}.a4l-brand-name{font-family:"Spot Light",Oswald,sans-serif!important;font-weight:400!important;font-synthesis:none;letter-spacing:.01em!important}.a4l-brand-name{letter-spacing:.06em!important}.a4l-four{color:#4F2683}.a4l-navrow{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:14px}.a4l-navrow>:last-child{justify-self:end}.a4l-navlink{display:block!important;line-height:0!important;justify-self:start}.a4l-navlink img{height:34px!important;width:auto}.a4l-namelink{text-decoration:none;text-align:center;justify-self:center}.a4l-navname{display:block;font-size:26px;line-height:1.05;white-space:nowrap;color:#2A2A2E}@media(max-width:900px){.a4l-navname{font-size:19px}}@media(max-width:640px){.a4l-navrow{grid-template-columns:auto 1fr auto;column-gap:10px}.a4l-navlink img{height:26px!important}.a4l-navname{font-size:14px;white-space:normal;line-height:1.1}nav .scp0,nav .btn.sm{white-space:normal!important;font-size:12px!important;line-height:1.15!important;padding:0 10px!important;max-width:128px!important;min-height:48px!important;text-align:center;flex-shrink:0}}@media(max-width:380px){.a4l-navname{font-size:12px}.a4l-navlink img{height:22px!important}nav .scp0,nav .btn.sm{max-width:112px!important;font-size:11px!important;padding:0 8px!important}}</style><link rel="preload" href="/fonts/spotlight.woff2" as="font" type="font/woff2" crossorigin></head>
+<style id="a4l-brand-font">@font-face{font-family:"Spot Light";src:url("/fonts/spotlight.woff2") format("woff2");font-display:swap}.a4l-brand-name{font-family:"Spot Light",Oswald,sans-serif!important;font-weight:400!important;font-synthesis:none;letter-spacing:.01em!important}.a4l-brand-name{letter-spacing:.06em!important}.a4l-four{color:#7304C3}.a4l-navrow{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:14px}.a4l-navrow>:last-child{justify-self:end}.a4l-navlink{display:block!important;line-height:0!important;justify-self:start}.a4l-navlink img{height:34px!important;width:auto}.a4l-namelink{text-decoration:none;text-align:center;justify-self:center}.a4l-navname{display:block;font-size:26px;line-height:1.05;white-space:nowrap;color:#2A2A2E}@media(max-width:900px){.a4l-navname{font-size:19px}}@media(max-width:640px){.a4l-navrow{grid-template-columns:auto 1fr auto;column-gap:10px}.a4l-navlink img{height:26px!important}.a4l-navname{font-size:14px;white-space:normal;line-height:1.1}nav .scp0,nav .btn.sm{white-space:normal!important;font-size:12px!important;line-height:1.15!important;padding:0 10px!important;max-width:128px!important;min-height:48px!important;text-align:center;flex-shrink:0}}@media(max-width:380px){.a4l-navname{font-size:12px}.a4l-navlink img{height:22px!important}nav .scp0,nav .btn.sm{max-width:112px!important;font-size:11px!important;padding:0 8px!important}}</style><link rel="preload" href="/fonts/spotlight.woff2" as="font" type="font/woff2" crossorigin></head>
 <body>
 <nav><div class="in a4l-navrow">
   <a href="/" aria-label="Athlete 4 Life Project home" class="a4l-navlink"><img src="/logo-a4l.svg" alt="Athlete 4 Life Project"></a><a href="/" class="a4l-namelink" aria-hidden="true" tabindex="-1"><span class="a4l-brand-name a4l-navname">Athlete <span class="a4l-four">4</span> Life Project</span>
