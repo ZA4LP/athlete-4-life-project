@@ -69,6 +69,9 @@ input:focus{outline:none;border-color:var(--purple)}
 .box{border-left:4px solid var(--purple);background:rgba(79,38,131,.06);padding:16px 18px;margin:20px 0}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
 .hidden{display:none!important}
+.consent{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px;margin:18px 0 0;cursor:pointer}
+.consent input{width:22px;height:22px;min-width:22px;margin:2px 0 0;accent-color:var(--purple)}
+.guide{border:2px solid var(--ink);background:#fff;padding:18px;margin:22px 0}
 footer{text-align:center;font-size:14px;color:rgba(42,42,46,.7);padding:0 20px 40px}
 </style>
 <style id="a4l-brand-font">@font-face{font-family:"Spot Light";src:url("/fonts/spotlight.woff2") format("woff2");font-display:swap}.a4l-brand-name{font-family:"Spot Light",Oswald,sans-serif!important;font-weight:400!important;font-synthesis:none;letter-spacing:.01em!important}.a4l-brand-name{letter-spacing:.06em!important}.a4l-four{color:#4F2683}.a4l-navrow{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:14px}.a4l-navrow>:last-child{justify-self:end}.a4l-navlink{display:block!important;line-height:0!important;justify-self:start}.a4l-navlink img{height:34px!important;width:auto}.a4l-namelink{text-decoration:none;text-align:center;justify-self:center}.a4l-navname{display:block;font-size:26px;line-height:1.05;white-space:nowrap;color:#2A2A2E}@media(max-width:900px){.a4l-navname{font-size:19px}}@media(max-width:640px){.a4l-navrow{grid-template-columns:auto 1fr auto;column-gap:10px}.a4l-navlink img{height:26px!important}.a4l-navname{font-size:14px;white-space:normal;line-height:1.1}nav .scp0,nav .btn.sm{white-space:normal!important;font-size:12px!important;line-height:1.15!important;padding:0 10px!important;max-width:128px!important;min-height:48px!important;text-align:center;flex-shrink:0}}@media(max-width:380px){.a4l-navname{font-size:12px}.a4l-navlink img{height:22px!important}nav .scp0,nav .btn.sm{max-width:112px!important;font-size:11px!important;padding:0 8px!important}}</style><link rel="preload" href="/fonts/spotlight.woff2" as="font" type="font/woff2" crossorigin></head>
@@ -106,7 +109,7 @@ footer{text-align:center;font-size:14px;color:rgba(42,42,46,.7);padding:0 20px 4
   <section id="s-contact" class="card hidden">
     <p class="eyebrow">Your score is ready</p>
     <h2>Where should I send your breakdown?</h2>
-    <p>I'll show your results on the next screen and send you a copy with your limiter drill. No spam. One email with your results, then a short follow-up from me.</p>
+    <p>Your results show on the next screen, with the free Starter Comeback Guide to download right away. I'll also email you a copy of your results and the guide.</p>
     <form id="lead-form" novalidate>
       <label for="f-name">First name</label>
       <input id="f-name" name="name" type="text" autocomplete="given-name" required>
@@ -116,6 +119,8 @@ footer{text-align:center;font-size:14px;color:rgba(42,42,46,.7);padding:0 20px 4
       <input id="f-phone" name="phone" type="tel" autocomplete="tel">
       <label for="f-sport">What did you play? <span class="small">(optional)</span></label>
       <input id="f-sport" name="sport" type="text" placeholder="Basketball, soccer, baseball...">
+      <label class="consent" for="f-optin"><input id="f-optin" name="marketing_optin" type="checkbox"> <span>Optional: also send me Zac's short email series on training like an athlete again. You can unsubscribe anytime.</span></label>
+      <p class="small" style="margin-top:12px">Your results and guide arrive either way. Your details go only to Zac and are never sold.</p>
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
       <p class="err" id="form-err"></p>
       <button class="btn" type="submit" id="submit">Show my score</button>
@@ -134,13 +139,19 @@ footer{text-align:center;font-size:14px;color:rgba(42,42,46,.7);padding:0 20px 4
       <p id="r-lim-copy"></p>
       <p style="margin-top:10px"><strong>Start here:</strong> <span id="r-drill"></span></p>
     </div>
+    <div class="guide">
+      <p class="oswald" style="font-weight:600;margin-bottom:6px">Your free Starter Comeback Guide</p>
+      <p>Why athleticism fades, how to train it back, and your first workout. 5 pages.</p>
+      <p style="margin-top:12px"><a class="btn ghost" id="guide-dl" href="/guides/starter-comeback-guide.pdf" target="_blank" rel="noopener" download>Download the Starter Guide (PDF)</a></p>
+    </div>
     <h2 style="margin-top:28px">Now get the real number.</h2>
-    <p>A self-check is a guess. The Comeback Test measures all five qualities, finds your true limiter, and gives you a Limiter Report and a call with me to walk through it.</p>
+    <p>A self-check is an estimate. The Comeback Test measures all five domains, finds your true limiter, and gives you a Limiter Report and a call with me to walk through it.</p>
     <p style="margin:12px 0 6px"><strong>$49 online or $99 in person in Cary, IL and the surrounding suburbs.</strong> Credited in full toward your first month if you enroll within two weeks.</p>
     <div class="cta-row">
-      <a class="btn" id="cta-book" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener">Book Your Comeback Test</a>
+      <a class="btn" id="cta-book" href="https://cal.com/athlete4lifeproject/comeback-test-online" target="_blank" rel="noopener">Book Your Online Comeback Test</a>
       <a class="btn ghost" href="https://www.instagram.com/athlete4lifeproject" target="_blank" rel="noopener">DM me "READY"</a>
     </div>
+    <p class="small" style="margin-top:10px">In Cary, IL or nearby? <a id="cta-book-all" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener">See all booking options</a>.</p>
     <p class="small" style="margin-top:14px">Self-check results are an estimate and not medical advice. If something hurts, stop and see a professional.</p>
     <p style="margin-top:26px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em">The athlete in you never left. You just have to let them out again.</p>
   </section>
@@ -153,14 +164,14 @@ footer{text-align:center;font-size:14px;color:rgba(42,42,46,.7);padding:0 20px 4
    Get it at https://web3forms.com (enter your email, the key arrives in your inbox).
    Leave it empty and the quiz still works; leads just are not sent anywhere. */
 var WEB3FORMS_KEY = "24f11d71-1d7a-44bb-81dc-35209d206785";
-var BOOKING_URL = "https://cal.com/athlete4lifeproject";
+var BOOKING_URL = "https://cal.com/athlete4lifeproject/comeback-test-online";
 
 var DOMAINS = {
-  agility:   {name:"Agility", copy:"Cutting, stopping and reacting are the first things to fade after you stop playing, and the last thing most gym programs train.", drill:"Lateral shuffles and planned 45-degree cuts at half speed, 4 sets of 4 each way, twice a week. Stay smooth before you go fast."},
+  agility:   {name:"Speed & Agility", copy:"Cutting, stopping and reacting are the first things to fade after you stop playing, and the last thing most gym programs train.", drill:"Lateral shuffles and planned 45-degree cuts at half speed, 4 sets of 4 each way, twice a week. Stay smooth before you go fast."},
   power:     {name:"Power", copy:"Strength without speed shows up as feeling slow and heavy. Power comes back fast once you train it on purpose.", drill:"Pogo hops: 3 sets of 10, quick and quiet off the ground. Add a few max-effort broad jumps with full rest once those feel easy."},
   strength:  {name:"Strength", copy:"Your base is the limit for everything above it. More strength makes speed, power and joint health easier to build.", drill:"Split squats, 3 sets of 8 each leg, 3 seconds down, twice a week. Add load when the last rep still looks clean."},
-  aerobic:   {name:"Aerobic capacity", copy:"Sport is repeat efforts: go hard, recover, go again. Your engine sets how many good efforts you get.", drill:"6 rounds of 30 seconds hard, 90 seconds easy on a bike or rower, twice a week. Add a round each week."},
-  resilience:{name:"Joint resilience", copy:"Aches and stiffness are usually a capacity problem, and isometric holds are one of the safest ways to build that capacity back.", drill:"Wall sit and calf raise holds, 3 rounds of 30 to 45 seconds each, most days. Work up to 60 seconds."}
+  aerobic:   {name:"Conditioning", copy:"Sport is repeat efforts: go hard, recover, go again. Your engine sets how many good efforts you get.", drill:"6 rounds of 30 seconds hard, 90 seconds easy on a bike or rower, twice a week. Add a round each week."},
+  resilience:{name:"Movement Capacity", copy:"Aches, stiffness and shaky positions are usually a capacity problem. Building control and holding strong positions is one of the safest ways to get it back.", drill:"Wall sit and calf raise holds, 3 rounds of 30 to 45 seconds each, most days. Work up to 60 seconds."}
 };
 
 var Q = [
@@ -235,6 +246,7 @@ function showResult(name){
   var n = 0, el = $("r-score"), t = setInterval(function(){ n = Math.min(result.score, n+3); el.textContent = n; if(n>=result.score) clearInterval(t); }, 20);
 }
 
+$("guide-dl").onclick = function(){ track("Starter Guide Download",{src:source}); };
 $("start").onclick = function(){ show("s-quiz"); render(); track("Score Quiz Start",{src:source}); };
 $("back").onclick = function(){ if(i>0){ i--; render(); } };
 
@@ -246,6 +258,7 @@ $("lead-form").onsubmit = function(e){
   if(this.botcheck.checked) return;
   $("form-err").textContent = ""; $("submit").disabled = true; $("submit").textContent = "One sec...";
 
+  var optin = $("f-optin").checked;
   var book = BOOKING_URL + "?name=" + encodeURIComponent(name) + "&email=" + encodeURIComponent(email);
   $("cta-book").href = book;
 
@@ -256,10 +269,12 @@ $("lead-form").onsubmit = function(e){
     name: name, email: email, phone: phone || "-", sport: sport || "-",
     athlete_score: result.score, tier: result.tier, limiter: DOMAINS[result.limiter].name,
     agility: result.by.agility, power: result.by.power, strength: result.by.strength, aerobic: result.by.aerobic, resilience: result.by.resilience,
+    results_email: "Send results + Starter Guide (transactional, always)",
+    marketing_optin: optin ? "YES - may add to nurture list" : "NO - results and guide only, do not add to nurture",
     source: source, date: new Date().toISOString().slice(0,10),
-    next_step: "Add to lead tracker. Reply within 24h with their limiter + Comeback Test link."
+    next_step: "Add to lead tracker. Send results + Starter Guide within 24h. Only add to the email series if marketing_optin is YES."
   };
-  track("Score Quiz Lead",{score:result.score, limiter:result.limiter, src:source});
+  track("Score Quiz Lead",{score:result.score, limiter:result.limiter, src:source, optin:optin});
 
   var done = function(){ showResult(name); };
   if(!WEB3FORMS_KEY){ done(); return; }

@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/55-plus", "destination": "/", "permanent": false },
+    { "source": "/55-plus/", "destination": "/", "permanent": false }
+  ]
+}
