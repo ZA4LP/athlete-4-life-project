@@ -6,6 +6,8 @@ Allow: /
 Disallow: /uploads/
 Disallow: /Athlete%20for%20Life%20Project/
 Disallow: /Athlete%20for%20Life.dc.html
+Disallow: /booked/
+Disallow: /welcome/
 
 # AI search and assistant crawlers (listed so the intent is explicit)
 User-agent: OAI-SearchBot
@@ -23,5 +25,7 @@ Allow: /
 Disallow: /uploads/
 Disallow: /Athlete%20for%20Life%20Project/
 Disallow: /Athlete%20for%20Life.dc.html
+Disallow: /booked/
+Disallow: /welcome/
 
 Sitemap: https://www.athlete4lifeproject.com/sitemap.xml

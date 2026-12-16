@@ -527,15 +527,67 @@ h1,h2,h3,p{margin:0}
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script defer src="/a4l-track.js"></script>
-<style id="a4l-brand-font">@font-face{font-family:"Spot Light";src:url("/fonts/spotlight.woff2") format("woff2");font-display:swap}.a4l-brand-name{font-family:"Spot Light",Oswald,sans-serif!important;font-weight:400!important;font-synthesis:none;letter-spacing:.01em!important}.a4l-brand-name{letter-spacing:.06em!important}.a4l-four{color:#7304C3}.a4l-navrow{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:14px}.a4l-navrow>:last-child{justify-self:end}.a4l-navlink{display:block!important;line-height:0!important;justify-self:start}.a4l-navlink img{height:34px!important;width:auto}.a4l-namelink{text-decoration:none;text-align:center;justify-self:center}.a4l-navname{display:block;font-size:26px;line-height:1.05;white-space:nowrap;color:#2A2A2E}@media(max-width:900px){.a4l-navname{font-size:19px}}@media(max-width:640px){.a4l-navrow{grid-template-columns:auto 1fr auto;column-gap:10px}.a4l-navlink img{height:26px!important}.a4l-navname{font-size:14px;white-space:normal;line-height:1.1}nav .scp0,nav .btn.sm{white-space:normal!important;font-size:12px!important;line-height:1.15!important;padding:0 10px!important;max-width:128px!important;min-height:48px!important;text-align:center;flex-shrink:0}}@media(max-width:380px){.a4l-navname{font-size:12px}.a4l-navlink img{height:22px!important}nav .scp0,nav .btn.sm{max-width:112px!important;font-size:11px!important;padding:0 8px!important}}</style><link rel="preload" href="/fonts/spotlight.woff2" as="font" type="font/woff2" crossorigin></head>
+<style id="a4l-brand-font">@font-face{font-family:"Spot Light";src:url("/fonts/spotlight.woff2") format("woff2");font-display:swap}.a4l-brand-name{font-family:"Spot Light",Oswald,sans-serif!important;font-weight:400!important;font-synthesis:none;letter-spacing:.01em!important}.a4l-brand-name{letter-spacing:.06em!important}.a4l-four{color:#7304C3}.a4l-navrow{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:14px}.a4l-navrow>:last-child{justify-self:end}.a4l-navlink{display:block!important;line-height:0!important;justify-self:start}.a4l-navlink img{height:34px!important;width:auto}.a4l-namelink{text-decoration:none;text-align:center;justify-self:center}.a4l-navname{display:block;font-size:26px;line-height:1.05;white-space:nowrap;color:#2A2A2E}@media(max-width:900px){.a4l-navname{font-size:19px}}@media(max-width:640px){.a4l-navrow{grid-template-columns:auto 1fr auto;column-gap:10px}.a4l-navlink img{height:26px!important}.a4l-navname{font-size:14px;white-space:normal;line-height:1.1}nav .scp0,nav .btn.sm{white-space:normal!important;font-size:12px!important;line-height:1.15!important;padding:0 10px!important;max-width:128px!important;min-height:48px!important;text-align:center;flex-shrink:0}}@media(max-width:380px){.a4l-navname{font-size:12px}.a4l-navlink img{height:22px!important}nav .scp0,nav .btn.sm{max-width:112px!important;font-size:11px!important;padding:0 8px!important}}</style><link rel="preload" href="/fonts/spotlight.woff2" as="font" type="font/woff2" crossorigin><script id="a4l-hero-variant">
+/* Homepage CTA test. Default = "score" (free Athlete Score is the primary action, booking secondary).
+   Preview the old order with ?hero=book. Set A4L_SPLIT to 0.5 to split traffic 50/50 later. */
+(function(){var A4L_SPLIT=0,v,k='a4l_hero_v';try{var q=new URLSearchParams(location.search).get('hero');
+if(q==='book'||q==='score'){v=q;}else{v=localStorage.getItem(k);if(v!=='book'&&v!=='score'){v=(A4L_SPLIT&&Math.random()<A4L_SPLIT)?'book':'score';}}
+localStorage.setItem(k,v);}catch(e){v=v||'score';}
+window.A4L_HERO=v;document.documentElement.classList.add('hv-'+v);})();
+</script>
+<style id="a4l-conversion">
+.cta-p,.cta-s{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 24px;width:100%;max-width:380px;box-sizing:border-box;text-decoration:none;font-family:Oswald,sans-serif;font-weight:600;font-size:18px;letter-spacing:.08em;text-transform:uppercase;text-align:center;line-height:1.1}
+.cta-p{background:#7304C3;color:#fff;border:2px solid #7304C3}
+.cta-s{background:transparent;color:#7304C3;border:2px solid #7304C3}
+.cta-p:hover{background:#5A0399;border-color:#5A0399}.cta-s:hover{background:rgba(115,4,195,.08)}
+.cta-note{font-size:15px;color:#55555a;margin:0}
+.hero-ctas{display:flex;flex-direction:column;gap:10px;align-items:flex-start;width:100%}
+.hero-ctas .pair{display:flex;flex-direction:column;gap:6px;width:100%;max-width:380px}
+html.hv-book .hero-ctas{flex-direction:column-reverse}
+html.hv-book .hero-ctas .cta-score{background:transparent;color:#7304C3}
+html.hv-book .hero-ctas .cta-book{background:#7304C3;color:#fff}
+html.hv-book .nav-score{display:none!important}html.hv-score .nav-book{display:none!important}
+.a4l-sec-eyebrow{font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(16px,1.6vw,19px);letter-spacing:.2em;text-transform:uppercase;color:#7304C3}
+.a4l-sec-h2{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(34px,5.4vw,60px);line-height:1;color:#2a2a2e;text-wrap:balance;margin:0}
+.id-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;max-width:760px}
+.id-list li{font-size:clamp(18px,2vw,21px);color:#26262a;padding:16px 0 16px 28px;border-top:1px solid rgba(42,42,46,.16);position:relative}
+.id-list li:before{content:"";position:absolute;left:0;top:26px;width:12px;height:3px;background:#7304C3}
+.diff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.diff-card{background:#fff;border-top:4px solid #7304C3;padding:24px 22px;display:flex;flex-direction:column;gap:10px}
+.diff-card h3{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:22px;line-height:1.1;color:#2a2a2e;margin:0}
+.diff-card p{font-size:17px;color:#3c3c40;margin:0}
+.dual{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.dual-card{padding:28px 24px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.dual-card h3{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(26px,3vw,34px);line-height:1.05;margin:0}
+.dual-card p{font-size:17px;margin:0}
+.dual-card.free{background:#2a2a2e;color:#fff}.dual-card.free h3{color:#fff}.dual-card.free p{color:#cfcfcb}
+.dual-card.free .cta-p{background:#fff;color:#7304C3;border-color:#fff}
+.dual-card.book{background:#fff;border:2px solid #7304C3}.dual-card.book h3{color:#2a2a2e}.dual-card.book p{color:#3c3c40}
+.dual-tag{font-family:Oswald,sans-serif;font-weight:600;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.dual-card.free .dual-tag{color:#BA8CFF}.dual-card.book .dual-tag{color:#7304C3}
+.proof-note{font-size:14px;color:#55555a;max-width:60em;margin:0}
+#a4l-bar{transform:translateY(110%)}#a4l-bar.on{transform:none}
+#a4l-bar .bar-row{display:flex;gap:10px;align-items:center;max-width:1180px;margin:0 auto}
+#a4l-bar a{flex:1 1 0;min-height:50px;font-size:14px;padding:0 10px;max-width:none}
+@media(min-width:900px){#a4l-bar{display:none}}
+@media(max-width:640px){
+ .hero-media{min-height:clamp(190px,27svh,260px)!important}
+ .hero-media img{object-position:58% 32%!important}
+ .hero-text{gap:14px!important;padding-top:20px!important;padding-bottom:28px!important}
+ .hero-text h1{font-size:clamp(36px,10.5vw,44px)!important}
+ .hero-text .hero-sub{font-size:17px!important}
+ .cta-p,.cta-s{min-height:52px;font-size:16px}
+}
+</style>
+</head>
 <body>
 <div id="dc-root"><div class="sc-host" data-sc-name="Athlete for Life"><nav data-dc-tpl="6" style="position: sticky; top: 0px; z-index: 40; background: rgba(235, 235, 232, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(42, 42, 46, 0.16);">
   <div data-dc-tpl="7" class="a4l-navrow" style="max-width: 1180px; margin: 0px auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
     <a data-dc-tpl="8" href="#top" aria-label="Athlete 4 Life Project" class="a4l-navlink" style="display: block; line-height: 0;"><img data-dc-tpl="9" src="logo-a4l.svg" alt="Athlete 4 Life Project" style="height: 44px; width: auto; display: block;"></a><a href="#top" class="a4l-namelink" aria-hidden="true" tabindex="-1"><span class="a4l-brand-name a4l-navname">Athlete <span class="a4l-four">4</span> Life Project</span>
-    <a data-dc-tpl="10" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener" class="scp0" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0px 18px; background: rgb(115, 4, 195); color: rgb(255, 255, 255); text-decoration: none; font-family: Oswald, sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;">Book Your Comeback Test</a>
+    <a href="/score/?src=home-nav" class="scp0 nav-score" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0px 18px; background: rgb(115, 4, 195); color: rgb(255, 255, 255); text-decoration: none; font-family: Oswald, sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;">Free Athlete Score</a><a data-dc-tpl="10" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener" class="scp0 nav-book" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0px 18px; background: rgb(115, 4, 195); color: rgb(255, 255, 255); text-decoration: none; font-family: Oswald, sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;">Book Your Comeback Test</a>
   </div></nav><header data-dc-tpl="11" id="top" data-screen-label="01 Hero" style="background: rgb(235, 235, 232);">
   <div data-dc-tpl="12" style="max-width: 1180px; margin: 0px auto; display: flex; flex-wrap: wrap; align-items: stretch;">
-    <div data-dc-tpl="13" style="flex: 1 1 440px; position: relative; min-height: clamp(300px, 48svh, 640px); filter: grayscale(1) contrast(1.15);">
+    <div data-dc-tpl="13" class="hero-media" style="flex: 1 1 440px; position: relative; min-height: clamp(300px, 48svh, 640px); filter: grayscale(1) contrast(1.15);">
       <img src="images/broad-jump.jpg" alt="Athlete mid broad jump at a combine-style testing day" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
       <div data-dc-tpl="15" style="position: absolute; left: 0px; right: 0px; bottom: 0px; height: 46px; pointer-events: none; background: repeating-linear-gradient(90deg, rgb(42, 42, 46) 0px, rgb(42, 42, 46) 2px, transparent 2px, transparent 100%) 0px 0px / 33.3333% 22px repeat-x, repeating-linear-gradient(90deg, rgb(42, 42, 46) 0px, rgb(42, 42, 46) 1px, transparent 1px, transparent 100%) 0px 0px / 6.6667% 10px repeat-x, rgb(222, 222, 218); border-top: 2px solid rgb(42, 42, 46); border-right: 2px solid rgb(42, 42, 46); box-sizing: border-box;"></div>
       <div data-dc-tpl="16" style="position: absolute; left: 0px; right: 0px; bottom: 4px; height: 16px; pointer-events: none; font-family: Oswald, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.1em; color: rgb(42, 42, 46);">
@@ -545,16 +597,135 @@ h1,h2,h3,p{margin:0}
     </div>
     <div data-dc-tpl="22" class="hero-text" style="flex: 1 1 420px; padding: clamp(28px, 5vw, 64px) 20px clamp(36px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; gap: 20px;">
       <h1 data-dc-tpl="23" style="font-family: Oswald, sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(42px, 7vw, 84px); line-height: 0.98; letter-spacing: 0.01em; color: rgb(42, 42, 46); text-wrap: balance;">Still training.<br data-dc-tpl="24">Still not feeling like an <span data-dc-tpl="25" style="color: rgb(115, 4, 195);">athlete</span>.</h1>
-      <p data-dc-tpl="26" style="font-size: clamp(18px, 2vw, 21px); color: rgb(60, 60, 64); max-width: 34em; text-wrap: pretty;">1:1 coaching, online or in person, that tests where you actually are, builds the program around your numbers, and retests until the proof shows up.</p>
-      <div data-dc-tpl="27" style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start;">
-        <a data-dc-tpl="28" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener" class="scp0" style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0px 28px; width: 100%; max-width: 380px; background: rgb(115, 4, 195); color: rgb(255, 255, 255); text-decoration: none; font-family: Oswald, sans-serif; font-weight: 600; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase;">Book Your Comeback Test</a>
-        <p data-dc-tpl="29" style="font-size: 15px; color: rgb(85, 85, 90);">$49 online or $99 in person · credited in full toward your first month</p>
-        <a href="/score/?src=home-hero" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(115, 4, 195); text-decoration: underline; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center;">Not ready? Take the free 2-minute Athlete Score</a>
+      <p data-dc-tpl="26" class="hero-sub" style="font-size: clamp(18px, 2vw, 21px); color: rgb(60, 60, 64); max-width: 34em; text-wrap: pretty;">1:1 coaching, online or in person, that tests where you actually are, builds the program around your numbers, and retests until the proof shows up.</p>
+      <div data-dc-tpl="27" class="hero-ctas">
+        <div class="pair"><a href="/score/?src=home-hero" class="cta-p cta-score">Get My Free Athlete Score</a>
+        <p class="cta-note">Free · 2 minutes · your score, your likely limiter and one drill to start</p></div>
+        <div class="pair"><a href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener" class="cta-s cta-book">Book Your Comeback Test</a>
+        <p class="cta-note">Ready now? $49 online or $99 in person · credited toward your first month</p></div>
       </div>
     </div>
-  </div></header><section data-dc-tpl="30" id="test" data-screen-label="02 Comeback Test" style="background: rgb(222, 222, 218); color: rgb(42, 42, 46); padding: clamp(56px, 8vw, 96px) 0px;">
+  </div></header><section id="identity" data-screen-label="02 Identity" style="background:#f4f4f2;padding:clamp(56px,8vw,96px) 0;">
+  <div style="max-width:1180px;margin:0 auto;padding:0 20px;display:flex;flex-direction:column;gap:clamp(28px,4vw,44px);">
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:780px;">
+      <span class="a4l-sec-eyebrow">Sound familiar?</span>
+      <h2 class="a4l-sec-h2">You got fit again. You still don&rsquo;t feel <span style="color:#7304C3;">athletic</span>.</h2>
+      <p style="font-size:clamp(17px,2vw,20px);color:#3c3c40;margin:0;">You lift, run or take classes. You&rsquo;re in decent shape. But somewhere along the way, the athlete you used to be went quiet.</p>
+    </div>
+    <ul class="id-list">
+      <li>You haven&rsquo;t sprinted in years, and you&rsquo;re not sure your hamstrings would let you.</li>
+      <li>You haven&rsquo;t cut hard, jumped or reacted fast without wondering what might tweak.</li>
+      <li>You miss the team: teammates who knew your name and a coach who knew what you could do.</li>
+      <li>Your workouts keep you in shape. Nobody is coaching you back toward feeling like an athlete.</li>
+    </ul>
+    <p style="font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(24px,3.2vw,34px);line-height:1.15;color:#2a2a2e;max-width:30ch;margin:0;">Fit is the engine. Athletic is the whole vehicle: the steering, the brakes and the <span style="color:#7304C3;">driver</span>.</p>
+  </div>
+</section>
+<section id="about" data-screen-label="03 Founder" style="background:#f4f4f2;padding:clamp(56px,8vw,96px) 0;">
+  <div style="max-width:1180px;margin:0 auto;padding:0 20px;display:flex;flex-direction:column;gap:clamp(28px,4vw,44px);">
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:760px;">
+      <span style="font-family:Oswald,sans-serif;font-weight:600;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:rgb(115, 4, 195);">Meet your coach</span>
+      <h2 style="font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(34px,5.4vw,60px);line-height:1;color:#2a2a2e;">I&rsquo;ve been exactly where <span style="color:rgb(115, 4, 195);">you</span> are</h2>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,56px);align-items:flex-start;">
+      <div style="flex:2 1 460px;min-width:0;display:flex;flex-direction:column;gap:18px;">
+        <p style="font-size:19px;color:#26262a;">I&rsquo;m <strong>Zac Beachler</strong>, founder of Athlete 4 Life Project. I&rsquo;ve coached for more than 15 years: PE classes, club and college programs, and sports performance rooms. I built a junior college program from scratch.</p>
+        <p style="font-size:19px;color:#26262a;">Then I became a stay-at-home dad of three boys, and my training took a back seat. A half marathon I used to run in the 1:40s turned into one I had to walk parts of.</p>
+        <p style="font-size:19px;color:#26262a;">I bought programs online and got fit again. But I hadn&rsquo;t sprinted, cut hard or competed at anything in years, and nobody was there to push me to level up. <strong>Even a coach can only push himself so far.</strong> So I built the coaching I couldn&rsquo;t find.</p>
+      </div>
+      <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:22px;">
+        <aside style="background:#2a2a2e;color:#f4f4f2;padding:30px 28px;"><h3 style="font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:22px;color:#fff;margin-bottom:14px;">Credentials</h3><ul style="list-style:none;margin:0;padding:0;"><li style="padding:11px 0;font-size:16.5px;color:#d9d9d6;">Illinois Professional Educator License: Physical Education &amp; Health</li><li style="padding:11px 0;border-top:1px solid rgba(255,255,255,.14);font-size:16.5px;color:#d9d9d6;">ACE Certified Sports Performance Specialist</li><li style="padding:11px 0;border-top:1px solid rgba(255,255,255,.14);font-size:16.5px;color:#d9d9d6;">ISSA Certified Personal Trainer</li><li style="padding:11px 0;border-top:1px solid rgba(255,255,255,.14);font-size:16.5px;color:#d9d9d6;">Graduate-level study in Sports Leadership</li><li style="padding:11px 0;border-top:1px solid rgba(255,255,255,.14);font-size:16.5px;color:#d9d9d6;">15+ years across PE, club and collegiate coaching, youth development, and sports performance</li></ul></aside>
+        <div style="background:#e9e9e6;border-left:5px solid #7304C3;padding:24px 26px;"><p style="font-size:19px;color:#2a2a2e;">&ldquo;I will be there for you. I&rsquo;ll hold you accountable for the good and the bad, with a program built specifically around you, from a coach who has personally lived the identity loss he&rsquo;s coaching you out of.&rdquo;</p><p style="margin-top:14px;font-family:Oswald,sans-serif;font-weight:600;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-size:13px;letter-spacing:.16em;color:#55555a;">The Promise · Zac Beachler</p></div>
+      </div>
+    </div>
+  </div></section>
+<section id="different" data-screen-label="04 Different" style="background:rgb(222,222,218);padding:clamp(56px,8vw,96px) 0;">
+  <div style="max-width:1180px;margin:0 auto;padding:0 20px;display:flex;flex-direction:column;gap:clamp(28px,4vw,44px);">
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:780px;">
+      <span class="a4l-sec-eyebrow">What makes A4L different</span>
+      <h2 class="a4l-sec-h2">Built to make you <span style="color:#7304C3;">athletic</span> again.</h2>
+      <p style="font-size:clamp(17px,2vw,20px);color:#3c3c40;margin:0;">You get a coach, a test and a plan built from your own numbers.</p>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-card"><span class="dual-tag" style="color:#7304C3;">01 · Test first</span><h3>Built from your numbers</h3><p>Everyone starts with the Comeback Test across five athletic domains. Your program is written from what it shows.</p></div>
+      <div class="diff-card"><span class="dual-tag" style="color:#7304C3;">02 · Athletic qualities</span><h3>Speed, power, agility and reaction</h3><p>Trained on purpose, along with the strength and joint resilience to do them safely. Movement quality comes first.</p></div>
+      <div class="diff-card"><span class="dual-tag" style="color:#7304C3;">03 · A real coach</span><h3>Someone is watching</h3><p>Online, every logged workout is reviewed within 48 hours, with a follow-up if you miss a session and a 20-minute call every two weeks. In person, I coach every session.</p></div>
+      <div class="diff-card"><span class="dual-tag" style="color:#7304C3;">04 · Retests</span><h3>Proof, on a schedule</h3><p>You retest at week 8 and week 16, so you can see whether the program is working.</p></div>
+    </div>
+  </div>
+</section>
+<section data-dc-tpl="109" id="proof" data-screen-label="05 Proof" style="background: rgb(235, 235, 232); padding: clamp(56px, 8vw, 96px) 0px;">
+  <div data-dc-tpl="110" style="max-width: 1180px; margin: 0px auto; padding: 0px 20px; display: flex; flex-direction: column; gap: clamp(28px, 4vw, 44px);">
+    <div data-dc-tpl="111" style="display: flex; flex-direction: column; gap: 14px; max-width: 760px;">
+      <span data-dc-tpl="112" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: clamp(16px, 1.6vw, 19px); letter-spacing: 0.2em; text-transform: uppercase; color: rgb(115, 4, 195);">My own test results</span>
+      <h2 data-dc-tpl="113" style="font-family: Oswald, sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(34px, 5.4vw, 60px); line-height: 1; color: rgb(42, 42, 46);">I took my <span data-dc-tpl="114" style="color: rgb(115, 4, 195);">own</span> test</h2>
+      <p data-dc-tpl="115" style="font-size: clamp(17px, 2vw, 20px); color: rgb(60, 60, 64); text-wrap: pretty;"><span class="ss">Before I asked anyone else to take the Comeback Test, I took it myself. Here are my numbers.</span></p>
+    </div>
+
+    <div data-dc-tpl="116" style="display: flex; flex-wrap: wrap; gap: 16px;">
+      <div data-dc-tpl="117" style="flex: 1 1 280px; position: relative; min-height: 340px; filter: grayscale(1) contrast(1.1);">
+        <img src="images/coach-kettlebell.jpg" alt="Coach cueing an athlete on a kettlebell hinge" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+      </div>
+      <div data-dc-tpl="119" style="background: rgb(222, 222, 218); border: 1px solid rgba(42, 42, 46, 0.16); padding: 20px; display: flex; flex-direction: column; gap: 14px; flex: 2 1 400px; min-width: 0px;">
+        <div data-dc-tpl="120" style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;">
+          <span data-dc-tpl="121" style="font-family: Oswald, sans-serif; font-weight: 700; font-size: 22px; text-transform: uppercase; color: rgb(42, 42, 46);">Zac Beachler</span>
+          <span data-dc-tpl="122" style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgb(85, 85, 90);">Founder · Comeback Test results</span>
+        </div>
+        <div data-dc-tpl="124" style="display: grid; grid-template-columns: minmax(0px, 1.6fr) repeat(3, minmax(0px, 1fr)); font-size: 15px;">
+          <span data-dc-tpl="125" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(85, 85, 90); padding: 0px 0px 8px;">Quality</span>
+          <span data-dc-tpl="126" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(85, 85, 90); padding: 0px 0px 8px; text-align: right;">Before</span>
+          <span data-dc-tpl="127" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(85, 85, 90); padding: 0px 0px 8px; text-align: right;">After</span>
+          <span data-dc-tpl="128" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(115, 4, 195); padding: 0px 0px 8px; text-align: right;">Change</span>
+          <span data-dc-tpl="130" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; color: rgb(42, 42, 46); font-weight: 500; display: flex; flex-direction: column; gap: 2px;"><span class="sc-interp">Speed &amp; Agility</span><span style="font-size: 13px; font-weight: 400; color: rgb(85, 85, 90);">pro agility</span></span>
+          <span data-dc-tpl="131" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(60, 60, 64);"><span class="sc-interp">5.4 s</span></span>
+          <span data-dc-tpl="132" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(42, 42, 46);"><span class="sc-interp">4.9 s</span></span>
+          <span data-dc-tpl="133" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(115, 4, 195); font-family: Oswald, sans-serif; font-weight: 600;"><span class="sc-interp">−0.5 s</span></span>
+          <span data-dc-tpl="130" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; color: rgb(42, 42, 46); font-weight: 500; display: flex; flex-direction: column; gap: 2px;"><span class="sc-interp">Power</span><span style="font-size: 13px; font-weight: 400; color: rgb(85, 85, 90);">broad jump</span></span>
+          <span data-dc-tpl="131" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(60, 60, 64);"><span class="sc-interp">7'2"</span></span>
+          <span data-dc-tpl="132" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(42, 42, 46);"><span class="sc-interp">8'0"</span></span>
+          <span data-dc-tpl="133" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(115, 4, 195); font-family: Oswald, sans-serif; font-weight: 600;"><span class="sc-interp">+10"</span></span>
+          <span data-dc-tpl="130" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; color: rgb(42, 42, 46); font-weight: 500; display: flex; flex-direction: column; gap: 2px;"><span class="sc-interp">Conditioning</span><span style="font-size: 13px; font-weight: 400; color: rgb(85, 85, 90);">mile</span></span>
+          <span data-dc-tpl="131" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(60, 60, 64);"><span class="sc-interp">8:05</span></span>
+          <span data-dc-tpl="132" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(42, 42, 46);"><span class="sc-interp">7:20</span></span>
+          <span data-dc-tpl="133" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(115, 4, 195); font-family: Oswald, sans-serif; font-weight: 600;"><span class="sc-interp">−45 s</span></span>
+          <span data-dc-tpl="130" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; color: rgb(42, 42, 46); font-weight: 500; display: flex; flex-direction: column; gap: 2px;"><span class="sc-interp">Strength</span><span style="font-size: 13px; font-weight: 400; color: rgb(85, 85, 90);">mid-thigh pull (isometric)</span></span>
+          <span data-dc-tpl="131" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(60, 60, 64);"><span class="sc-interp">310 lb</span></span>
+          <span data-dc-tpl="132" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(42, 42, 46);"><span class="sc-interp">385 lb</span></span>
+          <span data-dc-tpl="133" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(115, 4, 195); font-family: Oswald, sans-serif; font-weight: 600;"><span class="sc-interp">+24%</span></span>
+          <span data-dc-tpl="130" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; color: rgb(42, 42, 46); font-weight: 500; display: flex; flex-direction: column; gap: 2px;"><span class="sc-interp">Power</span><span style="font-size: 13px; font-weight: 400; color: rgb(85, 85, 90);">pogo hops (reactive)</span></span>
+          <span data-dc-tpl="131" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(60, 60, 64);"><span class="sc-interp">38</span></span>
+          <span data-dc-tpl="132" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(42, 42, 46);"><span class="sc-interp">44</span></span>
+          <span data-dc-tpl="133" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(115, 4, 195); font-family: Oswald, sans-serif; font-weight: 600;"><span class="sc-interp">+6</span></span>
+          
+        </div>
+      </div>
+    </div>
+
+    <p class="proof-note">These are my personal before-and-after results from my own retest, not a client result or a promise of yours. Client results will be shared here only once real athletes have tested and agreed to share them.</p>
+    <!-- MORE COMEBACK TEST RESULTS: hidden until real results come in.
+         To publish: remove the "hidden" attribute below, copy one .result-card per athlete,
+         and fill in real numbers (with the athlete's written OK on name vs. initials). -->
+    <div id="more-results" hidden style="display:flex;flex-direction:column;gap:18px;">
+      <h3 style="font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(26px,3.6vw,40px);line-height:1;color:rgb(42,42,46);">More athletes, <span style="color:rgb(115, 4, 195);">more numbers</span></h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
+        <div class="result-card" style="background:#fff;border-top:4px solid rgb(115, 4, 195);padding:20px;display:flex;flex-direction:column;gap:10px;">
+          <span style="font-family:Oswald,sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;">ATHLETE NAME OR INITIALS</span>
+          <span style="font-size:14px;color:rgb(85,85,90);">AGE · FORMER SPORT · ONLINE OR IN PERSON</span>
+          <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;font-size:15px;">
+            <span style="font-weight:600;padding-bottom:6px;">Quality</span><span style="font-weight:600;padding-bottom:6px;">Baseline</span><span style="font-weight:600;padding-bottom:6px;">Week 8</span>
+            <span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">Speed &amp; Agility</span><span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">—</span><span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">—</span>
+            <span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">Power</span><span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">—</span><span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">—</span>
+            <span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">Strength</span><span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">—</span><span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">—</span>
+            <span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">Movement Capacity</span><span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">—</span><span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">—</span>
+            <span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">Conditioning</span><span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">—</span><span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">—</span>
+          </div>
+          <p style="font-size:15px;color:rgb(60,60,64);">ONE-LINE QUOTE FROM THE ATHLETE.</p>
+        </div>
+      </div>
+    </div>
+  </div></section>
+<section data-dc-tpl="30" id="test" data-screen-label="06 Comeback Test" style="background: rgb(222, 222, 218); color: rgb(42, 42, 46); padding: clamp(56px, 8vw, 96px) 0px;">
   <div data-dc-tpl="31" style="max-width: 1180px; margin: 0px auto; padding: 0px 20px; display: flex; flex-direction: column; gap: clamp(28px, 4vw, 44px);">
-    <div class="loc-toggle" role="group" aria-label="Choose online or in-person coaching"><button type="button" data-loc="online" data-jump="offers" aria-pressed="true">I’m not local</button><button type="button" data-loc="inperson" data-jump="offers" aria-pressed="false">I’m local</button></div>
     <div data-dc-tpl="32" style="display: flex; flex-direction: column; gap: 14px; max-width: 760px;">
       <span data-dc-tpl="33" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: clamp(16px, 1.6vw, 19px); letter-spacing: 0.2em; text-transform: uppercase; color: rgb(115, 4, 195);">The Comeback Test</span>
       <h2 data-dc-tpl="34" style="font-family: Oswald, sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(34px, 5.4vw, 60px); line-height: 1; text-wrap: balance;">We find out where you’re <span data-dc-tpl="35" style="color: rgb(115, 4, 195);">actually</span> at.</h2>
@@ -674,7 +845,8 @@ h1,h2,h3,p{margin:0}
         <p data-dc-tpl="108" style="font-size: 13px; color: rgb(85, 85, 90); border-top: 1px solid rgba(42, 42, 46, 0.14); padding-top: 10px;">Illustration only. Your report is built from your own numbers.</p>
       </div>
     </div>
-  </div></section><section id="journey" data-screen-label="02b 16 Weeks" style="background:#2a2a2e;color:#fff;padding:clamp(56px,8vw,96px) 0;">
+  </div></section>
+<section id="journey" data-screen-label="07 Reclaim Method" style="background:#2a2a2e;color:#fff;padding:clamp(56px,8vw,96px) 0;">
   <div style="max-width:1180px;margin:0 auto;padding:0 20px;display:flex;flex-direction:column;gap:clamp(28px,4vw,44px);">
     <div style="display:flex;flex-direction:column;gap:14px;max-width:760px;">
       <span style="font-family:Oswald,sans-serif;font-weight:600;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#BA8CFF;">The Reclaim Method · 16 weeks</span>
@@ -688,97 +860,8 @@ h1,h2,h3,p{margin:0}
     </div>
     <p style="font-size:15px;color:#a7a7ab;max-width:720px;">This is the outline, not your program. Yours is built from your Comeback Test results: your numbers, your schedule and your equipment.</p>
     <a href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;width:100%;max-width:380px;background:#7304C3;color:#fff;text-decoration:none;font-family:Oswald,sans-serif;font-weight:600;font-size:18px;letter-spacing:.08em;text-transform:uppercase;">Book Your Comeback Test</a>
-  </div></section><section data-dc-tpl="109" id="proof" data-screen-label="03 Proof" style="background: rgb(235, 235, 232); padding: clamp(56px, 8vw, 96px) 0px;">
-  <div data-dc-tpl="110" style="max-width: 1180px; margin: 0px auto; padding: 0px 20px; display: flex; flex-direction: column; gap: clamp(28px, 4vw, 44px);">
-    <div data-dc-tpl="111" style="display: flex; flex-direction: column; gap: 14px; max-width: 760px;">
-      <span data-dc-tpl="112" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: clamp(16px, 1.6vw, 19px); letter-spacing: 0.2em; text-transform: uppercase; color: rgb(115, 4, 195);">Proven, not promised</span>
-      <h2 data-dc-tpl="113" style="font-family: Oswald, sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(34px, 5.4vw, 60px); line-height: 1; color: rgb(42, 42, 46);">I took my <span data-dc-tpl="114" style="color: rgb(115, 4, 195);">own</span> test</h2>
-      <p data-dc-tpl="115" style="font-size: clamp(17px, 2vw, 20px); color: rgb(60, 60, 64); text-wrap: pretty;"><span class="ss">A half marathon I used to run in the 1:40s turned into one I had to walk parts of.</span> <span class="ss">So before I asked anyone else to test, I tested myself.</span></p>
-    </div>
-
-    <div data-dc-tpl="116" style="display: flex; flex-wrap: wrap; gap: 16px;">
-      <div data-dc-tpl="117" style="flex: 1 1 280px; position: relative; min-height: 340px; filter: grayscale(1) contrast(1.1);">
-        <img src="images/coach-kettlebell.jpg" alt="Coach cueing an athlete on a kettlebell hinge" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
-      </div>
-      <div data-dc-tpl="119" style="background: rgb(222, 222, 218); border: 1px solid rgba(42, 42, 46, 0.16); padding: 20px; display: flex; flex-direction: column; gap: 14px; flex: 2 1 400px; min-width: 0px;">
-        <div data-dc-tpl="120" style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;">
-          <span data-dc-tpl="121" style="font-family: Oswald, sans-serif; font-weight: 700; font-size: 22px; text-transform: uppercase; color: rgb(42, 42, 46);">Zac Beachler</span>
-          <span data-dc-tpl="122" style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgb(85, 85, 90);">Founder · Comeback Test results</span>
-        </div>
-        <div data-dc-tpl="124" style="display: grid; grid-template-columns: minmax(0px, 1.6fr) repeat(3, minmax(0px, 1fr)); font-size: 15px;">
-          <span data-dc-tpl="125" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(85, 85, 90); padding: 0px 0px 8px;">Quality</span>
-          <span data-dc-tpl="126" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(85, 85, 90); padding: 0px 0px 8px; text-align: right;">Before</span>
-          <span data-dc-tpl="127" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(85, 85, 90); padding: 0px 0px 8px; text-align: right;">After</span>
-          <span data-dc-tpl="128" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(115, 4, 195); padding: 0px 0px 8px; text-align: right;">Change</span>
-          <span data-dc-tpl="130" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; color: rgb(42, 42, 46); font-weight: 500; display: flex; flex-direction: column; gap: 2px;"><span class="sc-interp">Speed &amp; Agility</span><span style="font-size: 13px; font-weight: 400; color: rgb(85, 85, 90);">pro agility</span></span>
-          <span data-dc-tpl="131" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(60, 60, 64);"><span class="sc-interp">5.4 s</span></span>
-          <span data-dc-tpl="132" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(42, 42, 46);"><span class="sc-interp">4.9 s</span></span>
-          <span data-dc-tpl="133" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(115, 4, 195); font-family: Oswald, sans-serif; font-weight: 600;"><span class="sc-interp">−0.5 s</span></span>
-          <span data-dc-tpl="130" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; color: rgb(42, 42, 46); font-weight: 500; display: flex; flex-direction: column; gap: 2px;"><span class="sc-interp">Power</span><span style="font-size: 13px; font-weight: 400; color: rgb(85, 85, 90);">broad jump</span></span>
-          <span data-dc-tpl="131" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(60, 60, 64);"><span class="sc-interp">7'2"</span></span>
-          <span data-dc-tpl="132" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(42, 42, 46);"><span class="sc-interp">8'0"</span></span>
-          <span data-dc-tpl="133" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(115, 4, 195); font-family: Oswald, sans-serif; font-weight: 600;"><span class="sc-interp">+10"</span></span>
-          <span data-dc-tpl="130" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; color: rgb(42, 42, 46); font-weight: 500; display: flex; flex-direction: column; gap: 2px;"><span class="sc-interp">Conditioning</span><span style="font-size: 13px; font-weight: 400; color: rgb(85, 85, 90);">mile</span></span>
-          <span data-dc-tpl="131" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(60, 60, 64);"><span class="sc-interp">8:05</span></span>
-          <span data-dc-tpl="132" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(42, 42, 46);"><span class="sc-interp">7:20</span></span>
-          <span data-dc-tpl="133" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(115, 4, 195); font-family: Oswald, sans-serif; font-weight: 600;"><span class="sc-interp">−45 s</span></span>
-          <span data-dc-tpl="130" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; color: rgb(42, 42, 46); font-weight: 500; display: flex; flex-direction: column; gap: 2px;"><span class="sc-interp">Strength</span><span style="font-size: 13px; font-weight: 400; color: rgb(85, 85, 90);">mid-thigh pull (isometric)</span></span>
-          <span data-dc-tpl="131" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(60, 60, 64);"><span class="sc-interp">310 lb</span></span>
-          <span data-dc-tpl="132" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(42, 42, 46);"><span class="sc-interp">385 lb</span></span>
-          <span data-dc-tpl="133" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(115, 4, 195); font-family: Oswald, sans-serif; font-weight: 600;"><span class="sc-interp">+24%</span></span>
-          <span data-dc-tpl="130" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; color: rgb(42, 42, 46); font-weight: 500; display: flex; flex-direction: column; gap: 2px;"><span class="sc-interp">Power</span><span style="font-size: 13px; font-weight: 400; color: rgb(85, 85, 90);">pogo hops (reactive)</span></span>
-          <span data-dc-tpl="131" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(60, 60, 64);"><span class="sc-interp">38</span></span>
-          <span data-dc-tpl="132" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(42, 42, 46);"><span class="sc-interp">44</span></span>
-          <span data-dc-tpl="133" style="border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 13px 0px; display: flex; align-items: center; justify-content: flex-end; font-variant-numeric: tabular-nums; color: rgb(115, 4, 195); font-family: Oswald, sans-serif; font-weight: 600;"><span class="sc-interp">+6</span></span>
-          
-        </div>
-      </div>
-    </div>
-
-    <!-- MORE COMEBACK TEST RESULTS: hidden until real results come in.
-         To publish: remove the "hidden" attribute below, copy one .result-card per athlete,
-         and fill in real numbers (with the athlete's written OK on name vs. initials). -->
-    <div id="more-results" hidden style="display:flex;flex-direction:column;gap:18px;">
-      <h3 style="font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(26px,3.6vw,40px);line-height:1;color:rgb(42,42,46);">More athletes, <span style="color:rgb(115, 4, 195);">more numbers</span></h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
-        <div class="result-card" style="background:#fff;border-top:4px solid rgb(115, 4, 195);padding:20px;display:flex;flex-direction:column;gap:10px;">
-          <span style="font-family:Oswald,sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;">ATHLETE NAME OR INITIALS</span>
-          <span style="font-size:14px;color:rgb(85,85,90);">AGE · FORMER SPORT · ONLINE OR IN PERSON</span>
-          <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;font-size:15px;">
-            <span style="font-weight:600;padding-bottom:6px;">Quality</span><span style="font-weight:600;padding-bottom:6px;">Baseline</span><span style="font-weight:600;padding-bottom:6px;">Week 8</span>
-            <span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">Speed &amp; Agility</span><span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">—</span><span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">—</span>
-            <span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">Power</span><span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">—</span><span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">—</span>
-            <span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">Strength</span><span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">—</span><span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">—</span>
-            <span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">Movement Capacity</span><span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">—</span><span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">—</span>
-            <span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">Conditioning</span><span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">—</span><span style="border-top:1px solid rgba(42,42,46,.16);padding:11px 0;font-variant-numeric:tabular-nums">—</span>
-          </div>
-          <p style="font-size:15px;color:rgb(60,60,64);">ONE-LINE QUOTE FROM THE ATHLETE.</p>
-        </div>
-      </div>
-    </div>
-  </div></section><section id="about" data-screen-label="03b About" style="background:#f4f4f2;padding:clamp(56px,8vw,96px) 0;">
-  <div style="max-width:1180px;margin:0 auto;padding:0 20px;display:flex;flex-direction:column;gap:clamp(28px,4vw,44px);">
-    <div style="display:flex;flex-direction:column;gap:14px;max-width:760px;">
-      <span style="font-family:Oswald,sans-serif;font-weight:600;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:rgb(115, 4, 195);">Meet your coach</span>
-      <h2 style="font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(34px,5.4vw,60px);line-height:1;color:#2a2a2e;">I&rsquo;ve been exactly where <span style="color:rgb(115, 4, 195);">you</span> are</h2>
-    </div>
-    <div style="display:flex;flex-wrap:wrap;gap:clamp(28px,4vw,56px);align-items:flex-start;">
-      <div style="flex:2 1 460px;min-width:0;display:flex;flex-direction:column;gap:18px;">
-        <p style="font-size:19px;color:#26262a;">I&rsquo;m <strong>Zac Beachler</strong>. I started Athlete 4 Life Project, and I&rsquo;ve coached for more than 15 years: PE classes, club and college programs, sports performance rooms. I coached my first youth soccer team as a senior in high school and built a junior college program from scratch.</p>
-        <p style="font-size:19px;color:#26262a;">Then I became a dad. First a stay-at-home dad, then a stay-at-home dad of three boys. I wouldn&rsquo;t trade a day of it. But my training took a back seat, and a half marathon I used to run in the 1:40s turned into one I had to walk parts of.</p>
-        <p style="font-size:19px;color:#26262a;">When I started training again, I bought programs online. I&rsquo;m a coach and a personal trainer, so I told myself I could handle it on my own. <strong>Even a coach can only push himself so far before something comes up.</strong> The programs were fine. Nobody was there to push me to level up.</p>
-        <p style="font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(26px,3.4vw,36px);line-height:1.15;color:#2a2a2e;margin:10px 0;">I got fit again. But I don&rsquo;t feel <span style="color:rgb(115, 4, 195);">athletic</span>.</p>
-        <p style="font-size:19px;color:#26262a;">I hadn&rsquo;t sprinted in years. I hadn&rsquo;t cut hard and trusted my body, or reacted, or competed at anything. Fit is the engine. Athletic is the whole vehicle: the steering, the brakes and the driver. Nobody was coaching me toward the whole vehicle, so I built it.</p>
-        <h3 style="font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(24px,3vw,32px);color:#2a2a2e;margin-top:14px;">The part most gyms miss</h3>
-        <p style="font-size:19px;color:#26262a;">I also missed the team: teammates who knew my name, and a coach who knew what I was capable of. For a lot of athletes, losing that is a bigger loss than losing fitness. So this is built as a community. Athletes here train together, test together and pull for each other. When you sign up, you join a team.</p>
-        <p style="font-size:19px;color:#26262a;">I read movement the way other people read a room. When you move, I can see where it breaks down and fix it in real time with one cue you can feel right away. Every exercise in your program has to earn its place by serving your goal.</p>
-      </div>
-      <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:22px;">
-        <aside style="background:#2a2a2e;color:#f4f4f2;padding:30px 28px;"><h3 style="font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:22px;color:#fff;margin-bottom:14px;">Credentials</h3><ul style="list-style:none;margin:0;padding:0;"><li style="padding:11px 0;font-size:16.5px;color:#d9d9d6;">Illinois Professional Educator License: Physical Education &amp; Health</li><li style="padding:11px 0;border-top:1px solid rgba(255,255,255,.14);font-size:16.5px;color:#d9d9d6;">ACE Certified Sports Performance Specialist</li><li style="padding:11px 0;border-top:1px solid rgba(255,255,255,.14);font-size:16.5px;color:#d9d9d6;">ISSA Certified Personal Trainer</li><li style="padding:11px 0;border-top:1px solid rgba(255,255,255,.14);font-size:16.5px;color:#d9d9d6;">Graduate-level study in Sports Leadership</li><li style="padding:11px 0;border-top:1px solid rgba(255,255,255,.14);font-size:16.5px;color:#d9d9d6;">15+ years across PE, club and collegiate coaching, youth development, and sports performance</li></ul></aside>
-        <div style="background:#e9e9e6;border-left:5px solid #7304C3;padding:24px 26px;"><p style="font-size:19px;color:#2a2a2e;">&ldquo;I will be there for you. I&rsquo;ll hold you accountable for the good and the bad, with a program built specifically around you, from a coach who has personally lived the identity loss he&rsquo;s coaching you out of.&rdquo;</p><p style="margin-top:14px;font-family:Oswald,sans-serif;font-weight:600;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-size:13px;letter-spacing:.16em;color:#55555a;">The Promise · Zac Beachler</p></div>
-      </div>
-    </div>
-  </div></section><section data-dc-tpl="134" id="offers" data-screen-label="04 Offers" style="background: rgb(222, 222, 218); color: rgb(42, 42, 46); padding: clamp(56px, 8vw, 96px) 0px;">
+  </div></section>
+<section data-dc-tpl="134" id="offers" data-screen-label="08 Pricing" style="background: rgb(222, 222, 218); color: rgb(42, 42, 46); padding: clamp(56px, 8vw, 96px) 0px;">
   <div data-dc-tpl="135" style="max-width: 1180px; margin: 0px auto; padding: 0px 20px; display: flex; flex-direction: column; gap: clamp(24px, 4vw, 40px);">
     <div data-dc-tpl="136" style="display: flex; flex-direction: column; gap: 14px; max-width: 760px;">
       <span data-dc-tpl="137" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: clamp(16px, 1.6vw, 19px); letter-spacing: 0.2em; text-transform: uppercase; color: rgb(115, 4, 195);">Ways In</span>
@@ -876,7 +959,8 @@ h1,h2,h3,p{margin:0}
       <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0px; border-top: 1px solid rgba(42, 42, 46, 0.16); border-bottom: 1px solid rgba(42, 42, 46, 0.16);"><span>Team, 2 sessions per week</span><strong style="color: rgb(42, 42, 46); white-space: nowrap;">from $1,400/mo per team</strong></div>
       <span data-dc-tpl="188" style="color: rgb(85, 85, 90); font-size: 15px; padding-top: 10px;">Private in-person founding rate: $479/mo for the first two athletes. Athletes 55 and up are welcome in every option. All start with the Comeback Test.</span>
     </div>
-  </div></section><section id="faq" data-screen-label="04b FAQ" style="background:#f4f4f2;padding:clamp(56px,8vw,96px) 0;border-top:1px solid rgba(42,42,46,.14);">
+  </div></section>
+<section id="faq" data-screen-label="09 FAQ" style="background:#f4f4f2;padding:clamp(56px,8vw,96px) 0;border-top:1px solid rgba(42,42,46,.14);">
   <div style="max-width:1180px;margin:0 auto;padding:0 20px;">
     <div style="display:flex;flex-direction:column;gap:14px;max-width:760px;">
       <span style="font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(16px,1.6vw,19px);letter-spacing:.2em;text-transform:uppercase;color:#7304C3;">FAQ</span>
@@ -895,20 +979,16 @@ h1,h2,h3,p{margin:0}
       <details class="a4l-faq"><summary>Do you train kids and teams?</summary><p>Yes, in person in Cary, IL and the surrounding suburbs. Youth group training is $179 a month per athlete, and team training starts at $1,400 a month per team, depending on roster size. Youth groups are forming now. Book a Comeback Test or send a message on Instagram to ask about a spot.</p></details>
     </div>
   </div>
-</section><section id="free-score" data-screen-label="04c Free Score" style="background:#2a2a2e;color:#fff;padding:clamp(48px,7vw,80px) 0;">
-  <div style="max-width:1180px;margin:0 auto;padding:0 20px;display:flex;flex-direction:column;gap:16px;align-items:flex-start;">
-    <span style="font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(16px,1.6vw,19px);letter-spacing:.2em;text-transform:uppercase;color:#BA8CFF;">Free · 2 minutes · 10 questions</span>
-    <h2 style="font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(34px,5.4vw,60px);line-height:1;margin:0;color:#fff;max-width:18ch;">Not ready for the test? Get your Athlete Score.</h2>
-    <p style="font-size:clamp(17px,2vw,20px);color:#cfcfcb;margin:0;max-width:40em;">Answer 10 quick questions on the same five qualities the Comeback Test measures. You get a score out of 100, your likely limiter, and one drill to start this week.</p>
-    <a href="/score/?src=home-band" style="display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;background:#fff;color:#7304C3;text-decoration:none;font-family:Oswald,sans-serif;font-weight:600;font-size:18px;letter-spacing:.08em;text-transform:uppercase;">Get My Free Score</a>
-  </div>
-</section><section data-dc-tpl="189" id="start" data-screen-label="05 Final CTA" style="background: rgb(235, 235, 232); padding: clamp(64px, 9vw, 110px) 0px; border-top: 1px solid rgba(42, 42, 46, 0.14);">
-  <div data-dc-tpl="190" style="max-width: 1180px; margin: 0px auto; padding: 0px 20px; display: flex; flex-wrap: wrap; gap: 36px; align-items: center;"><div data-dc-tpl="191" style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 22px; align-items: flex-start;">
+</section>
+<section data-dc-tpl="189" id="start" data-screen-label="10 Dual CTA" style="background: rgb(235, 235, 232); padding: clamp(64px, 9vw, 110px) 0px; border-top: 1px solid rgba(42, 42, 46, 0.14);">
+  <div data-dc-tpl="190" style="max-width: 1180px; margin: 0px auto; padding: 0px 20px; display: flex; flex-wrap: wrap; gap: 36px; align-items: center;"><div data-dc-tpl="191" style="flex: 2 1 560px; display: flex; flex-direction: column; gap: 22px; align-items: flex-start;">
     <h2 data-dc-tpl="192" style="font-family: Oswald, sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(34px, 6vw, 70px); line-height: 1; color: rgb(42, 42, 46); max-width: 16ch; text-wrap: balance;">The athlete in you never left. You just have to let them <span data-dc-tpl="193" style="color: rgb(115, 4, 195);">out</span> again.</h2>
-    <p data-dc-tpl="194" style="font-size: clamp(17px, 2vw, 20px); color: rgb(60, 60, 64); max-width: 34em;">It starts with one honest number.</p>
-    <a data-dc-tpl="195" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener" class="scp0" style="display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0px 28px; width: 100%; max-width: 380px; background: rgb(115, 4, 195); color: rgb(255, 255, 255); text-decoration: none; font-family: Oswald, sans-serif; font-weight: 600; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase;">Book Your Comeback Test</a>
-    <p data-dc-tpl="196" style="font-size: 15px; color: rgb(85, 85, 90);">$49 online or $99 in person · credited in full toward your first month</p>
-  </div><div data-dc-tpl="197" style="flex: 1 1 320px; position: relative; min-height: 0; aspect-ratio: 1298 / 1915; align-self: center; filter: grayscale(1) contrast(1.15);"><img src="images/woman-deadlift.jpg" alt="Athlete holding a barbell at the top of a deadlift" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block"></div></div></section><footer data-dc-tpl="199" style="background: rgb(222, 222, 218); border-top: 1px solid rgba(42, 42, 46, 0.14); padding: 36px 0px 120px;">
+    <p data-dc-tpl="194" style="font-size: clamp(17px, 2vw, 20px); color: rgb(60, 60, 64); max-width: 34em;">Two ways in. Both start with an honest number.</p>
+    <div class="dual" style="width:100%;">
+      <div class="dual-card free"><span class="dual-tag">Free · 2 minutes</span><h3>Get your Athlete Score</h3><p>10 quick questions on the five Comeback Test domains. You get a score out of 100, your likely limiter and one drill to start this week.</p><a href="/score/?src=home-final" class="cta-p">Get My Free Athlete Score</a></div>
+      <div class="dual-card book"><span class="dual-tag">Ready now · $49 online or $99 in person</span><h3>Book your Comeback Test</h3><p>Your baseline across all five domains, a Limiter Report and a report call. Credited in full toward your first month if you enroll within two weeks.</p><a href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener" class="cta-s">Book Your Comeback Test</a></div>
+    </div>
+  </div><div data-dc-tpl="197" class="final-photo" style="flex: 1 1 260px; max-width: 380px; position: relative; min-height: 0; aspect-ratio: 1298 / 1915; align-self: center; filter: grayscale(1) contrast(1.15);"><img src="images/woman-deadlift.jpg" alt="Athlete holding a barbell at the top of a deadlift" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block"></div></div></section><footer data-dc-tpl="199" style="background: rgb(222, 222, 218); border-top: 1px solid rgba(42, 42, 46, 0.14); padding: 36px 0px 120px;">
   <div data-dc-tpl="200" style="max-width: 1180px; margin: 0px auto; padding: 0px 20px; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center;">
     <div data-dc-tpl="201" style="display: flex; flex-direction: column; gap: 10px;">
       <span data-dc-tpl="202" class="a4l-brand-name" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(42, 42, 46);">Athlete <span class="a4l-four">4</span> Life Project</span>
@@ -917,11 +997,8 @@ h1,h2,h3,p{margin:0}
     <a href="/score/?src=footer" class="scp1" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(42, 42, 46); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center;">Free Athlete Score</a>
     <a href="/online/" class="scp1" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(42, 42, 46); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center;">Online coaching</a>
     <a data-dc-tpl="204" href="https://www.instagram.com/athlete4lifeproject" target="_blank" rel="noopener" class="scp1" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(42, 42, 46); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center;">@athlete4lifeproject</a>
-  </div></footer><div data-dc-tpl="205" style="position: fixed; left: 0px; right: 0px; bottom: 0px; z-index: 50; background: rgba(235, 235, 232, 0.97); border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); transition: transform 0.25s; transform: translateY(110%);">
-  <div data-dc-tpl="206" style="max-width: 1180px; margin: 0px auto; display: flex; align-items: center; gap: 14px;">
-    <img data-dc-tpl="207" src="logo-a4l.svg" alt="Athlete 4 Life Project" style="height: 40px; width: auto; flex: 0 0 auto; margin-left: 12px;">
-    <a data-dc-tpl="208" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener" class="scp0" style="flex: 1 1 auto; max-width: 380px; margin-left: auto; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0px 14px; background: rgb(115, 4, 195); color: rgb(255, 255, 255); text-decoration: none; font-family: Oswald, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;">Book Your Comeback Test</a>
-  </div></div></div></div>
+  </div></footer><div id="a4l-bar" data-dc-tpl="205" style="position: fixed; left: 0px; right: 0px; bottom: 0px; z-index: 50; background: rgba(235, 235, 232, 0.97); border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); transition: transform 0.25s;">
+  <div class="bar-row"><a href="/score/?src=home-bar" class="cta-p cta-score">Free Athlete Score</a><a href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener" class="cta-s cta-book">Book Comeback Test</a></div></div></div></div>
 
 
 
@@ -939,6 +1016,18 @@ h1,h2,h3,p{margin:0}
     if (t) t.scrollIntoView({behavior:'smooth'});
   }); });
   if (location.hash==='#in-person') { show('inperson'); var o=document.getElementById('offers'); if (o) o.scrollIntoView(); } else show('online');
+})();
+</script>
+<script id="a4l-bar-js">
+(function(){
+  var bar=document.getElementById('a4l-bar'), hero=document.getElementById('top'), fin=document.getElementById('start');
+  if(!bar||!hero||!('IntersectionObserver' in window)) return;
+  if(window.A4L_HERO==='book'){ var r=bar.querySelector('.bar-row'); r.appendChild(r.firstElementChild);
+    r.querySelector('.cta-book').className='cta-p cta-book'; r.querySelector('.cta-score').className='cta-s cta-score'; }
+  var heroOut=false, finIn=false;
+  function upd(){ bar.classList.toggle('on', heroOut && !finIn); }
+  new IntersectionObserver(function(e){ heroOut=!e[0].isIntersecting; upd(); }).observe(hero);
+  if(fin) new IntersectionObserver(function(e){ finIn=e[0].isIntersecting; upd(); }).observe(fin);
 })();
 </script>
 </body></html>
