@@ -546,7 +546,7 @@ window.A4L_HERO=v;document.documentElement.classList.add('hv-'+v);})();
 html.hv-book .hero-ctas{flex-direction:column-reverse}
 html.hv-book .hero-ctas .cta-score{background:transparent;color:#7304C3}
 html.hv-book .hero-ctas .cta-book{background:#7304C3;color:#fff}
-html.hv-book .nav-score{display:none!important}html.hv-score .nav-book{display:none!important}
+
 .a4l-sec-eyebrow{font-family:Oswald,sans-serif;font-weight:600;font-size:clamp(16px,1.6vw,19px);letter-spacing:.2em;text-transform:uppercase;color:#7304C3}
 .a4l-sec-h2{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(34px,5.4vw,60px);line-height:1;color:#2a2a2e;text-wrap:balance;margin:0}
 .id-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;max-width:760px}
@@ -570,22 +570,43 @@ html.hv-book .nav-score{display:none!important}html.hv-score .nav-book{display:n
 #a4l-bar .bar-row{display:flex;gap:10px;align-items:center;max-width:1180px;margin:0 auto}
 #a4l-bar a{flex:1 1 0;min-height:50px;font-size:14px;padding:0 10px;max-width:none}
 @media(min-width:900px){#a4l-bar{display:none}}
+@media(min-width:641px) and (max-width:879px){.hero-media{min-height:clamp(260px,34svh,360px)!important}}
 @media(max-width:640px){
- .hero-media{min-height:clamp(190px,27svh,260px)!important}
- .hero-media img{object-position:58% 32%!important}
+ .hero-media{min-height:clamp(180px,24svh,220px)!important}
+ .hero-text{padding-top:18px!important}
+ .hero-media img{object-position:58% 16%!important}
  .hero-text{gap:14px!important;padding-top:20px!important;padding-bottom:28px!important}
  .hero-text h1{font-size:clamp(36px,10.5vw,44px)!important}
  .hero-text .hero-sub{font-size:17px!important}
  .cta-p,.cta-s{min-height:52px;font-size:16px}
 }
 </style>
+<link rel="stylesheet" href="/a4l-chrome.css?v=1">
+<script src="/a4l-menu.js?v=1" defer></script>
 </head>
 <body>
-<div id="dc-root"><div class="sc-host" data-sc-name="Athlete for Life"><nav data-dc-tpl="6" style="position: sticky; top: 0px; z-index: 40; background: rgba(235, 235, 232, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(42, 42, 46, 0.16);">
-  <div data-dc-tpl="7" class="a4l-navrow" style="max-width: 1180px; margin: 0px auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-    <a data-dc-tpl="8" href="#top" aria-label="Athlete 4 Life Project" class="a4l-navlink" style="display: block; line-height: 0;"><img data-dc-tpl="9" src="logo-a4l.svg" alt="Athlete 4 Life Project" style="height: 44px; width: auto; display: block;"></a><a href="#top" class="a4l-namelink" aria-hidden="true" tabindex="-1"><span class="a4l-brand-name a4l-navname">Athlete <span class="a4l-four">4</span> Life Project</span>
-    <a href="/score/?src=home-nav" class="scp0 nav-score" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0px 18px; background: rgb(115, 4, 195); color: rgb(255, 255, 255); text-decoration: none; font-family: Oswald, sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;">Free Athlete Score</a><a data-dc-tpl="10" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener" class="scp0 nav-book" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0px 18px; background: rgb(115, 4, 195); color: rgb(255, 255, 255); text-decoration: none; font-family: Oswald, sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;">Book Your Comeback Test</a>
-  </div></nav><header data-dc-tpl="11" id="top" data-screen-label="01 Hero" style="background: rgb(235, 235, 232);">
+<div id="dc-root"><div class="sc-host" data-sc-name="Athlete for Life"><nav class="a4l-hdr" aria-label="Main">
+  <div class="hdr-row">
+    <a href="#top" class="hdr-brand" aria-label="Athlete 4 Life Project home"><img src="/logo-a4l-mark.svg" alt="" class="hdr-mark" width="78" height="26"><span class="hdr-rule" aria-hidden="true"></span><span class="a4l-brand-name hdr-name" aria-hidden="true">Athlete <span class="a4l-four">4</span><span class="l2">Life Project</span></span></a>
+    <div class="hdr-links"><a href="#about">Coach</a><a href="#journey">Method</a><a href="#offers">Pricing</a><a href="#faq">FAQ</a></div>
+    <div class="hdr-ctas"><a href="/score/?src=home-nav" class="hdr-btn fill nav-score">Free Athlete Score</a><a href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener" class="hdr-btn line nav-book">Book Comeback Test</a></div>
+    <button type="button" class="hdr-burger" aria-expanded="false" aria-controls="a4l-menu"><span class="a4l-sr">Open menu</span><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></button>
+  </div>
+  <div class="hdr-menu" id="a4l-menu" hidden><div class="hdr-menu-in">
+    <div><h2>Get Started</h2><ul>
+      <li><a href="/score/?src=home-menu">Free Athlete Score</a></li>
+      <li><a href="#test">Comeback Test</a></li>
+      <li><a href="/online/">Online Coaching</a></li>
+      <li><a href="#in-person">In-Person Coaching</a></li>
+    </ul></div>
+    <div><h2>About A4L</h2><ul>
+      <li><a href="#about">Meet Your Coach</a></li>
+      <li><a href="#journey">The Reclaim Method</a></li>
+      <li><a href="#faq">Frequently Asked Questions</a></li>
+    </ul></div>
+    <div class="menu-cta"><a href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener" class="hdr-btn line nav-book">Book Your Comeback Test</a><p class="menu-note">$49 online or $99 in person · credited toward your first month</p></div>
+  </div></div>
+</nav><header data-dc-tpl="11" id="top" data-screen-label="01 Hero" style="background: rgb(235, 235, 232);">
   <div data-dc-tpl="12" style="max-width: 1180px; margin: 0px auto; display: flex; flex-wrap: wrap; align-items: stretch;">
     <div data-dc-tpl="13" class="hero-media" style="flex: 1 1 440px; position: relative; min-height: clamp(300px, 48svh, 640px); filter: grayscale(1) contrast(1.15);">
       <img src="images/broad-jump.jpg" alt="Athlete mid broad jump at a combine-style testing day" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
@@ -988,16 +1009,35 @@ html.hv-book .nav-score{display:none!important}html.hv-score .nav-book{display:n
       <div class="dual-card free"><span class="dual-tag">Free · 2 minutes</span><h3>Get your Athlete Score</h3><p>10 quick questions on the five Comeback Test domains. You get a score out of 100, your likely limiter and one drill to start this week.</p><a href="/score/?src=home-final" class="cta-p">Get My Free Athlete Score</a></div>
       <div class="dual-card book"><span class="dual-tag">Ready now · $49 online or $99 in person</span><h3>Book your Comeback Test</h3><p>Your baseline across all five domains, a Limiter Report and a report call. Credited in full toward your first month if you enroll within two weeks.</p><a href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener" class="cta-s">Book Your Comeback Test</a></div>
     </div>
-  </div><div data-dc-tpl="197" class="final-photo" style="flex: 1 1 260px; max-width: 380px; position: relative; min-height: 0; aspect-ratio: 1298 / 1915; align-self: center; filter: grayscale(1) contrast(1.15);"><img src="images/woman-deadlift.jpg" alt="Athlete holding a barbell at the top of a deadlift" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block"></div></div></section><footer data-dc-tpl="199" style="background: rgb(222, 222, 218); border-top: 1px solid rgba(42, 42, 46, 0.14); padding: 36px 0px 120px;">
-  <div data-dc-tpl="200" style="max-width: 1180px; margin: 0px auto; padding: 0px 20px; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center;">
-    <div data-dc-tpl="201" style="display: flex; flex-direction: column; gap: 10px;">
-      <span data-dc-tpl="202" class="a4l-brand-name" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(42, 42, 46);">Athlete <span class="a4l-four">4</span> Life Project</span>
-      <span data-dc-tpl="203" style="font-size: 15px; color: rgb(85, 85, 90);">Zac Beachler · Cary, IL and the surrounding suburbs · Online &amp; in-person coaching</span>
+  </div><div data-dc-tpl="197" class="final-photo" style="flex: 1 1 260px; max-width: 380px; position: relative; min-height: 0; aspect-ratio: 1298 / 1915; align-self: center; filter: grayscale(1) contrast(1.15);"><img src="images/woman-deadlift.jpg" alt="Athlete holding a barbell at the top of a deadlift" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block"></div></div></section><footer class="ftr">
+  <div class="ftr-in">
+    <div class="ftr-brand">
+      <a href="#top" class="ftr-lockup" aria-label="Athlete 4 Life Project home"><img src="/logo-a4l-mark.svg" alt="" width="72" height="24"><span class="hdr-rule" aria-hidden="true"></span><span class="a4l-brand-name" aria-hidden="true">Athlete <span class="a4l-four">4</span><span style="display:block">Life Project</span></span></a>
+      <p class="ftr-meta">Coach Zac Beachler · Online coaching anywhere · In person in Cary, Illinois and the surrounding suburbs</p>
+      <p class="ftr-meta"><a href="mailto:zac@athlete4lifeproject.com">zac@athlete4lifeproject.com</a></p>
+      <div class="ftr-social">
+        <a href="https://www.instagram.com/athlete4lifeproject" target="_blank" rel="noopener" aria-label="Instagram @athlete4lifeproject"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a>
+        <!-- FACEBOOK: add the icon link here once the Page URL is verified (pending Zac). -->
+      </div>
     </div>
-    <a href="/score/?src=footer" class="scp1" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(42, 42, 46); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center;">Free Athlete Score</a>
-    <a href="/online/" class="scp1" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(42, 42, 46); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center;">Online coaching</a>
-    <a data-dc-tpl="204" href="https://www.instagram.com/athlete4lifeproject" target="_blank" rel="noopener" class="scp1" style="font-family: Oswald, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(42, 42, 46); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center;">@athlete4lifeproject</a>
-  </div></footer><div id="a4l-bar" data-dc-tpl="205" style="position: fixed; left: 0px; right: 0px; bottom: 0px; z-index: 50; background: rgba(235, 235, 232, 0.97); border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); transition: transform 0.25s;">
+    <div><h2>Get Started</h2><ul>
+      <li><a href="/score/?src=home-footer">Free Athlete Score</a></li>
+      <li><a href="#test">Comeback Test</a></li>
+      <li><a href="/online/">Online Coaching</a></li>
+      <li><a href="#in-person">In-Person Coaching</a></li>
+    </ul></div>
+    <div><h2>About A4L</h2><ul>
+      <li><a href="#about">Meet Your Coach</a></li>
+      <li><a href="#journey">The Reclaim Method</a></li>
+      <li><a href="#faq">Frequently Asked Questions</a></li>
+    </ul></div>
+    <div class="ftr-base">
+      <p>© 2026 Athlete 4 Life Project. All rights reserved.</p>
+      <!-- LEGAL: add <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms of Service</a> in .legal once Zac approves real policies. -->
+      <div class="legal"></div>
+    </div>
+  </div>
+</footer><div id="a4l-bar" data-dc-tpl="205" style="position: fixed; left: 0px; right: 0px; bottom: 0px; z-index: 50; background: rgba(235, 235, 232, 0.97); border-top: 1px solid rgba(42, 42, 46, 0.16); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); transition: transform 0.25s;">
   <div class="bar-row"><a href="/score/?src=home-bar" class="cta-p cta-score">Free Athlete Score</a><a href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener" class="cta-s cta-book">Book Comeback Test</a></div></div></div></div>
 
 
@@ -1015,6 +1055,7 @@ html.hv-book .nav-score{display:none!important}html.hv-score .nav-book{display:n
     var j=b.getAttribute('data-jump'); var t=j && document.getElementById(j);
     if (t) t.scrollIntoView({behavior:'smooth'});
   }); });
+  window.addEventListener('hashchange',function(){ if(location.hash==='#in-person'){ show('inperson'); var o=document.getElementById('offers'); if(o) o.scrollIntoView(); } });
   if (location.hash==='#in-person') { show('inperson'); var o=document.getElementById('offers'); if (o) o.scrollIntoView(); } else show('online');
 })();
 </script>

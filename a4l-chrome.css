@@ -1,0 +1,118 @@
+/* A4L site chrome (Dec 16): compact sticky header, hamburger menu, footer.
+   Shared by / and /online/. Brand: #7304C3 purple, Oswald (UI), Barlow (body), Spot Light (brand name only). */
+
+/* ---------- Header ---------- */
+nav.a4l-hdr{position:sticky;top:0;z-index:60;background:rgba(235,235,232,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(42,42,46,.16)}
+.hdr-row{max-width:1180px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:16px;min-height:64px;box-sizing:border-box}
+.hdr-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#2a2a2e;flex:none;min-height:44px}
+/* Phones: one brand element = the written-out name (purple 4 echoes the A4L mark). Mark + name lockup from 720px. */
+.hdr-brand .hdr-mark,.hdr-brand .hdr-rule{display:none}
+.hdr-rule{width:2px;align-self:stretch;margin:6px 0;background:#7304C3;flex:none}
+.hdr-name{display:block;font-size:12.5px;line-height:1.15;color:#2a2a2e;white-space:nowrap}
+.hdr-name .l2{display:block}
+.hdr-links{display:none;align-items:center;gap:22px;margin-left:auto}
+.hdr-links a{font-family:Oswald,sans-serif;font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#2a2a2e;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+.hdr-links a:hover{border-bottom-color:#7304C3}
+.hdr-links a{min-width:44px;justify-content:center}
+.hdr-ctas{display:flex;align-items:center;gap:10px;margin-left:auto;flex:none}
+
+.hdr-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;box-sizing:border-box;text-decoration:none;font-family:Oswald,sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border:2px solid #7304C3;line-height:1}
+.hdr-btn.fill{background:#7304C3;color:#fff}
+.hdr-btn.fill:hover{background:#5A0399;border-color:#5A0399}
+.hdr-btn.line{background:transparent;color:#7304C3}
+.hdr-btn.line:hover{background:rgba(115,4,195,.08)}
+.hdr-btn.line{display:none}
+.hdr-burger{flex:none;width:44px;height:44px;margin-right:-6px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;padding:0;cursor:pointer;color:#2a2a2e}
+.hdr-burger svg{width:24px;height:24px;display:block}
+.hdr-burger .x{display:none}
+.hdr-burger[aria-expanded="true"] .x{display:block}
+.hdr-burger[aria-expanded="true"] .b{display:none}
+.hdr-burger:focus-visible,.hdr-btn:focus-visible,.hdr-brand:focus-visible,.hdr-menu a:focus-visible,.ftr a:focus-visible{outline:3px solid #BA8CFF;outline-offset:2px}
+.a4l-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Menu panel */
+.hdr-menu{border-top:1px solid rgba(42,42,46,.12);background:#ebebe8;max-height:calc(100svh - 64px);overflow-y:auto}
+.hdr-menu[hidden]{display:none}
+.hdr-menu-in{max-width:1180px;margin:0 auto;padding:16px 20px 22px;display:grid;grid-template-columns:1fr;gap:18px;box-sizing:border-box}
+.hdr-menu h2{font-family:Oswald,sans-serif;font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#7304C3;margin:0 0 4px}
+.hdr-menu ul{list-style:none;margin:0;padding:0}
+.hdr-menu li a{display:flex;align-items:center;min-height:46px;font-family:Oswald,sans-serif;font-weight:600;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:#2a2a2e;text-decoration:none;border-bottom:1px solid rgba(42,42,46,.1)}
+.hdr-menu li a:hover{color:#7304C3}
+.hdr-menu .menu-cta{display:flex;flex-direction:column;gap:10px}
+.hdr-menu .menu-cta .hdr-btn{display:flex;width:100%;min-height:52px;font-size:16px}
+.hdr-menu .menu-note{font-size:14px;color:#55555a;margin:0}
+
+/* Variant: ?hero=book keeps booking as the filled action */
+html.hv-book .hdr-btn.nav-score{background:transparent;color:#7304C3;border-color:#7304C3}
+html.hv-book .hdr-btn.nav-book{background:#7304C3;color:#fff}
+
+/* Tiny phones: tighten so brand + CTA + menu fit at 320px */
+@media(max-width:359px){
+ .hdr-row{padding:8px 12px;gap:8px}
+ .hdr-brand{gap:7px}
+ .hdr-name{font-size:11px}
+ .hdr-btn{padding:0 10px;font-size:12.5px;letter-spacing:.05em}
+}
+@media(min-width:360px) and (max-width:389px){
+ .hdr-row{padding:8px 16px;gap:10px}
+ .hdr-name{font-size:12px}
+ .hdr-btn{padding:0 12px;font-size:13px;letter-spacing:.06em}
+}
+/* Tablet: both header buttons, filled vs outlined */
+@media(min-width:720px){
+ .hdr-row{min-height:72px;gap:20px}
+ .hdr-brand .hdr-mark,.hdr-brand .hdr-rule{display:block}
+ .hdr-mark{height:30px;width:auto}
+ .hdr-name{font-size:14px}
+ .hdr-btn.line{display:inline-flex}
+ .hdr-btn{min-height:48px;padding:0 18px}
+ .hdr-menu-in{grid-template-columns:1fr 1fr;column-gap:40px}
+ .hdr-menu .menu-cta{display:none}
+}
+/* Desktop: inline section links, no hamburger */
+@media(min-width:1100px){
+ .hdr-links{display:flex}
+ .hdr-links+.hdr-ctas{margin-left:0}
+ .hdr-burger{display:none}
+ .hdr-menu{display:none!important}
+ .hdr-name{font-size:15px}
+}
+
+/* ---------- Footer ---------- */
+footer.ftr{background:#dededa;border-top:1px solid rgba(42,42,46,.14);padding:36px 0 calc(92px + env(safe-area-inset-bottom));color:#2a2a2e}
+@media(min-width:900px){footer.ftr{padding-bottom:28px}}
+.ftr-in{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:28px 24px;box-sizing:border-box}
+.ftr-brand{grid-column:1/-1;display:flex;flex-direction:column;gap:10px}
+.ftr-lockup{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#2a2a2e;align-self:flex-start}
+.ftr-lockup img{height:24px;width:auto;display:block}
+.ftr-lockup .hdr-rule{margin:4px 0}
+.ftr-lockup .a4l-brand-name{font-size:13px;line-height:1.12}
+.ftr-meta{font-size:15px;color:#55555a;margin:0;line-height:1.5}
+.ftr-meta a{color:#2a2a2e;text-decoration:underline;text-decoration-color:rgba(115,4,195,.5);text-underline-offset:3px;display:inline-block;padding:12px 0;margin:-12px 0}
+.ftr-meta a:hover{color:#7304C3}
+.ftr h2{font-family:Oswald,sans-serif;font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#7304C3;margin:0 0 6px}
+.ftr ul{list-style:none;margin:0;padding:0}
+.ftr li a{display:flex;align-items:center;min-height:44px;font-family:Oswald,sans-serif;font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#2a2a2e;text-decoration:none;line-height:1.15}
+.ftr li a:hover{color:#7304C3}
+.ftr-social{display:flex;gap:6px;margin:0 0 0 -10px}
+.ftr-social a{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:#2a2a2e}
+.ftr-social a:hover{color:#7304C3}
+.ftr-social svg{width:22px;height:22px;display:block}
+.ftr-base{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;border-top:1px solid rgba(42,42,46,.14);padding-top:14px;font-size:14px;color:#55555a}
+.ftr-base .legal{display:flex;gap:4px 18px;flex-wrap:wrap}
+.ftr-base .legal a{color:#55555a;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.ftr-base .legal a:hover{color:#7304C3}
+.ftr-base p{margin:0}
+@media(min-width:720px){
+ .ftr-in{grid-template-columns:1.4fr 1fr 1fr;gap:24px 40px}
+ .ftr-brand{grid-column:auto}
+}
+
+/* Anchor jumps land below the sticky header */
+html{scroll-padding-top:76px}
+/* Neutralise older page-level footer/nav rules on /online/ */
+footer.ftr .ftr-meta a{font-family:inherit;font-weight:inherit;font-size:inherit;letter-spacing:normal;text-transform:none;min-height:0}
+footer.ftr .ftr-lockup{min-height:44px;font-family:inherit;letter-spacing:normal;text-transform:none}
+@media(min-width:720px){nav.a4l-hdr img.hdr-mark{height:30px}}
+/* Home page: the exported wrapper was fixed to viewport height, which stopped the header from sticking past the first screen */
+#dc-root,#dc-root>.sc-host{height:auto!important}
