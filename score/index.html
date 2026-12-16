@@ -113,7 +113,7 @@ footer{text-align:center;font-size:14px;color:rgba(42,42,46,.7);padding:0 20px 4
   <section id="s-contact" class="card hidden">
     <p class="eyebrow">Your score is ready</p>
     <h2>Where should I send your breakdown?</h2>
-    <p>Your results show on the next screen, with the free Starter Comeback Guide to download right away. I'll also email you a copy of your results and the guide.</p>
+    <p>Your results show on the next screen, with the free Starter Comeback Guide to download right away. I'll also email you your score, your likely limiter and the guide, so you have them for later.</p>
     <form id="lead-form" novalidate>
       <label for="f-name">First name</label>
       <input id="f-name" name="name" type="text" autocomplete="given-name" required>
@@ -124,7 +124,7 @@ footer{text-align:center;font-size:14px;color:rgba(42,42,46,.7);padding:0 20px 4
       <label for="f-sport">What did you play? <span class="small">(optional)</span></label>
       <input id="f-sport" name="sport" type="text" placeholder="Basketball, soccer, baseball...">
       <label class="consent" for="f-optin"><input id="f-optin" name="marketing_optin" type="checkbox"> <span>Optional: also send me Zac's short email series on training like an athlete again. You can unsubscribe anytime.</span></label>
-      <p class="small" style="margin-top:12px">Your results and guide arrive either way. Your details go only to Zac and are never sold.</p>
+      <p class="small" style="margin-top:12px">Your results email comes either way. This box only adds the training emails. Your details go only to Zac and are never sold.</p>
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
       <p class="err" id="form-err"></p>
       <button class="btn" type="submit" id="submit">Show my score</button>
@@ -146,6 +146,7 @@ footer{text-align:center;font-size:14px;color:rgba(42,42,46,.7);padding:0 20px 4
     <div class="guide">
       <p class="oswald" style="font-weight:600;margin-bottom:6px">Your free Starter Comeback Guide</p>
       <p>Why athleticism fades, how to train it back, and your first workout. 5 pages.</p>
+      <p class="small hidden" id="r-emailed" style="margin-top:8px"></p>
       <p style="margin-top:12px"><a class="btn ghost" id="guide-dl" href="/guides/starter-comeback-guide.pdf" target="_blank" rel="noopener" download>Download the Starter Guide (PDF)</a></p>
     </div>
     <h2 style="margin-top:28px">Now get the real number.</h2>
@@ -275,17 +276,31 @@ $("lead-form").onsubmit = function(e){
     name: name, email: email, phone: phone || "-", sport: sport || "-",
     athlete_score: result.score, tier: result.tier, limiter: DOMAINS[result.limiter].name,
     agility: result.by.agility, power: result.by.power, strength: result.by.strength, aerobic: result.by.aerobic, resilience: result.by.resilience,
-    results_email: "Send results + Starter Guide (transactional, always)",
+    results_email: "",
     marketing_optin: optin ? "YES - may add to nurture list" : "NO - results and guide only, do not add to nurture",
     source: source, date: new Date().toISOString().slice(0,10),
-    next_step: "Add to lead tracker. Send results + Starter Guide within 24h. Only add to the email series if marketing_optin is YES."
+    next_step: ""
   };
   track("Score Quiz Lead",{score:result.score, limiter:result.limiter, src:source, optin:optin}); step("/funnel/quiz-lead");
 
-  var done = function(){ showResult(name); };
-  if(!WEB3FORMS_KEY){ done(); return; }
-  fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(payload)})
-    .then(done, done);
+  var finished = false;
+  var done = function(){ if(finished) return; finished = true; showResult(name); };
+  var sendLead = function(sent, why){
+    payload.results_email = sent ? "SENT automatically by the site (score, limiter, Starter Guide PDF)" : "NOT SENT (" + why + ") - send results + Starter Guide by hand within 24h";
+    payload.next_step = "Add to lead tracker." + (sent ? "" : " Send results + Starter Guide by hand within 24h.") + " Only add to the email series if marketing_optin is YES.";
+    if(sent){ var note = $("r-emailed"); note.textContent = "I also emailed your results and the guide to " + email + ". Not there in a few minutes? Check spam or promotions."; note.classList.remove("hidden"); }
+    if(!WEB3FORMS_KEY){ done(); return; }
+    fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(payload)})
+      .then(done, done);
+  };
+  // 1) Results email (Sender transactional). Never blocks the quiz for long; any failure just gets flagged in the lead email.
+  var ctrl = window.AbortController ? new AbortController() : null;
+  var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 9000);
+  fetch("/api/send-results",{method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl?ctrl.signal:undefined,
+    body:JSON.stringify({name:name, email:email, score:result.score, limiter:DOMAINS[result.limiter].name, botcheck:this.botcheck.checked})})
+    .then(function(r){ return r.json().catch(function(){ return {ok:false, error:"http " + r.status}; }); })
+    .then(function(j){ clearTimeout(timer); if(j && j.ok) track("Results Email Sent",{src:source}); step("/funnel/results-emailed"); sendLead(!!(j && j.ok), (j && (j.skipped || j.error)) || "unknown"); },
+          function(){ clearTimeout(timer); sendLead(false, "timeout or network"); });
 };
 </script>
 </body>
