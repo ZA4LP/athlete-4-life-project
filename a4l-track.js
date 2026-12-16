@@ -9,6 +9,16 @@
  *  - "Location Choice"     -> "I'm near Cary" / "I'm not local"     {page, choice}
  *  - "Section Viewed"      -> key sections seen (once per visit)    {page, section}
  *
+ * Funnel steps (Dec 16): custom events only reach Vercel on the Pro plan, so every funnel
+ * step ALSO sends a virtual pageview under /funnel/..., which the free Hobby plan counts.
+ * Read them in Vercel > Analytics > Pages, filtered to "/funnel/".
+ *  /funnel/book-click/<page>/<section>   any cal.com booking click
+ *  /funnel/score-click/<page>/<section>  any click to the free Athlete Score
+ *  /funnel/quiz-start, /funnel/quiz-complete, /funnel/quiz-lead  (sent by /score/)
+ *  Real pages /booked/ and /welcome/ count test bookings and enrollments once
+ *  Cal.com and Stripe redirect there after payment.
+ * Every event also carries hero = "score" or "book" (homepage CTA test).
+ *
  * page    = "home", "online" or "55plus"
  * section = id of the page section the click happened in (e.g. "offers", "pricing"), or "nav"/"footer"/"hero".
  */
@@ -16,15 +26,23 @@
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 
   var path = location.pathname;
-  var page = path.indexOf('/online') === 0 ? 'online' : path.indexOf('/55-plus') === 0 ? '55plus' : 'home';
+  var page = path.indexOf('/online') === 0 ? 'online' : path.indexOf('/55-plus') === 0 ? '55plus' : path.indexOf('/score') === 0 ? 'score' : 'home';
+  var hero = window.A4L_HERO || (function () { try { return localStorage.getItem('a4l_hero_v') || 'none'; } catch (e) { return 'none'; } })();
 
   function track(name, data) {
+    data = data || {}; data.hero = hero;
     try { window.va('event', { name: name, data: data }); } catch (e) { /* never break the page */ }
   }
+  // Virtual pageview: counted on the free plan (custom events are not).
+  function step(path) {
+    try { window.va('pageview', { route: path.split('/').slice(0, 3).join('/'), path: path }); } catch (e) {}
+  }
+  window.a4lStep = step;
 
   function sectionOf(el) {
     if (el.closest('nav')) return 'nav';
     if (el.closest('footer')) return 'footer';
+    if (el.closest('#a4l-bar')) return 'bar';
     var s = el.closest('section[id], header[id]');
     if (s) return s.id === 'top' ? 'hero' : s.id;
     var h = el.closest('header');
@@ -48,8 +66,10 @@
 
     if (href.indexOf('cal.com') !== -1) {
       track('Book Comeback Test', { page: page, section: sectionOf(a), label: clean(a.textContent) });
+      step('/funnel/book-click/' + page + '/' + sectionOf(a));
     } else if (href.indexOf('/score/') === 0) {
       track('Score Quiz Click', { page: page, section: sectionOf(a), src: (href.split('src=')[1] || '') });
+      step('/funnel/score-click/' + page + '/' + sectionOf(a));
     } else if (href.indexOf('instagram.com') !== -1) {
       track('Instagram Click', { page: page, section: sectionOf(a) });
     } else if (a.closest('.loc-toggle') || /I.m (near Cary|not local|55\+)/i.test(a.textContent || '')) {
@@ -59,11 +79,12 @@
   }, true);
 
   // Key sections: count once per page load when the section reaches the middle of the screen.
-  var KEY = {
-    home: ['test', 'journey', 'proof', 'offers', 'start'],
+  var KEY = ({
+    home: ['identity', 'about', 'different', 'proof', 'test', 'journey', 'offers', 'faq', 'start'],
+    score: [],
     online: ['how', 'pricing', 'proof', 'faq'],
     '55plus': ['goals', 'test', 'where', 'pricing', 'faq']
-  }[page];
+  })[page] || [];
 
   if (!('IntersectionObserver' in window)) return;
 
