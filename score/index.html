@@ -113,7 +113,7 @@ footer{text-align:center;font-size:14px;color:rgba(42,42,46,.7);padding:0 20px 4
   <section id="s-contact" class="card hidden">
     <p class="eyebrow">Your score is ready</p>
     <h2>Where should I send your breakdown?</h2>
-    <p>Your results show on the next screen, with the free Starter Comeback Guide to download right away. I'll also email you your score, your likely limiter and the guide, so you have them for later.</p>
+    <p>Your results show on the next screen, with the free Comeback Guide to download right away. I'll also email you your score, your likely limiter and the guide, so you have them for later.</p>
     <form id="lead-form" novalidate>
       <label for="f-name">First name</label>
       <input id="f-name" name="name" type="text" autocomplete="given-name" required>
@@ -144,10 +144,10 @@ footer{text-align:center;font-size:14px;color:rgba(42,42,46,.7);padding:0 20px 4
       <p style="margin-top:10px"><strong>Start here:</strong> <span id="r-drill"></span></p>
     </div>
     <div class="guide">
-      <p class="oswald" style="font-weight:600;margin-bottom:6px">Your free Starter Comeback Guide</p>
-      <p>Why athleticism fades, how to train it back, and your first workout. 5 pages.</p>
+      <p class="oswald" style="font-weight:600;margin-bottom:6px">Your free Comeback Guide</p>
+      <p>The five athletic qualities, an exercise menu, fuel and recovery basics, and a plan for your first two weeks. 10 pages.</p>
       <p class="small hidden" id="r-emailed" style="margin-top:8px"></p>
-      <p style="margin-top:12px"><a class="btn ghost" id="guide-dl" href="/guides/starter-comeback-guide.pdf" target="_blank" rel="noopener" download>Download the Starter Guide (PDF)</a></p>
+      <p style="margin-top:12px"><a class="btn ghost" id="guide-dl" href="/guides/Athlete-4-Life-Comeback-Guide.pdf" target="_blank" rel="noopener" download>Download the Comeback Guide (PDF)</a></p>
     </div>
     <h2 style="margin-top:28px">Now get the real number.</h2>
     <p>A self-check is an estimate. The Comeback Test measures all five domains, finds your true limiter, and gives you a Limiter Report and a call with me to walk through it.</p>
@@ -286,8 +286,8 @@ $("lead-form").onsubmit = function(e){
   var finished = false;
   var done = function(){ if(finished) return; finished = true; showResult(name); };
   var sendLead = function(sent, why){
-    payload.results_email = sent ? "SENT automatically by the site (score, limiter, Starter Guide PDF)" : "NOT SENT (" + why + ") - send results + Starter Guide by hand within 24h";
-    payload.next_step = "Add to lead tracker." + (sent ? "" : " Send results + Starter Guide by hand within 24h.") + " Only add to the email series if marketing_optin is YES.";
+    payload.results_email = sent ? "SENT automatically by the site (score, limiter, Comeback Guide PDF)" : "NOT SENT (" + why + ") - send results + Comeback Guide by hand within 24h";
+    payload.next_step = "Add to lead tracker." + (sent ? "" : " Send results + Comeback Guide by hand within 24h.") + " Only add to the email series if marketing_optin is YES.";
     if(sent){ var note = $("r-emailed"); note.textContent = "I also emailed your results and the guide to " + email + ". Not there in a few minutes? Check spam or promotions."; note.classList.remove("hidden"); }
     if(!WEB3FORMS_KEY){ done(); return; }
     fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(payload)})
