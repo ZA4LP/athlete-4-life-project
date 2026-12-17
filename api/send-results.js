@@ -1,7 +1,7 @@
 // Vercel serverless function: emails an Athlete Score quiz taker their results
 // with Sender.net's transactional "Athlete Score Results" template.
 //
-// What it does: sends ONE transactional email (score, limiter, Starter Guide PDF)
+// What it does: sends ONE transactional email (score, limiter, Comeback Guide PDF)
 // to the address the person typed on /score/. It does not create subscribers,
 // add anyone to a group, or start any automation.
 //
@@ -14,7 +14,8 @@
 // quiz and the Web3Forms lead email keep working.
 
 const DEFAULT_TEMPLATE = "bWWwZQ";
-const GUIDE_URL = "https://www.athlete4lifeproject.com/guides/starter-comeback-guide.pdf";
+const GUIDE_URL = "https://www.athlete4lifeproject.com/guides/Athlete-4-Life-Comeback-Guide.pdf";
+const GUIDE_FILENAME = "Athlete-4-Life-Comeback-Guide.pdf";
 const LIMITERS = ["Speed & Agility", "Power", "Strength", "Conditioning", "Movement Capacity"];
 const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[A-Za-z]{2,}$/;
 const ORIGIN_RE = /^https:\/\/(www\.)?athlete4lifeproject\.com$|^https:\/\/[a-z0-9-]+\.vercel\.app$/;
@@ -96,7 +97,7 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify({
         to: { email: email, name: name === "there" ? "" : name },
         variables: { firstname: name, athlete_score: String(score), primary_limiter: limiter },
-        attachments: { "starter-comeback-guide.pdf": GUIDE_URL },
+        attachments: { [GUIDE_FILENAME]: GUIDE_URL },
       }),
       signal: AbortSignal.timeout(8000),
     });
