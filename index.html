@@ -892,7 +892,7 @@ html.hv-book .hero-ctas .cta-book{background:#7304C3;color:#fff}
       <p data-dc-tpl="140" style="font-size: clamp(17px, 2vw, 20px); color: rgb(60, 60, 64); text-wrap: pretty;"><span class="ss">Every athlete starts the same way: with a number.</span> <span class="ss">Everything after it is built on what it shows.</span> <span class="ss">Train online from anywhere, or in person in Cary, IL and the surrounding suburbs.</span></p>
     </div>
 
-    <div class="loc-toggle" role="group" aria-label="Show online or in-person pricing"><button type="button" data-loc="online" aria-pressed="true">I’m not local</button><button type="button" data-loc="inperson" aria-pressed="false">I’m local</button></div>
+    <div class="loc-toggle" id="in-person" role="group" aria-label="Show online or in-person pricing"><button type="button" data-loc="online" aria-pressed="true">I’m not local</button><button type="button" data-loc="inperson" aria-pressed="false">I’m local</button></div>
 
     <div data-dc-tpl="141" style="display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0px -20px; padding: 4px 20px 12px; scrollbar-width: none;">
       <div data-dc-tpl="142" style="flex: 1 0 min(84%, 300px); scroll-snap-align: start; background: rgb(235, 235, 232); border-width: 4px 1px 1px; border-style: solid; border-color: rgb(115, 4, 195) rgba(42, 42, 46, 0.16) rgba(42, 42, 46, 0.16); border-image: none; padding: 22px 20px; display: flex; flex-direction: column; gap: 14px;">
@@ -1062,8 +1062,21 @@ html.hv-book .hero-ctas .cta-book{background:#7304C3;color:#fff}
     var j=b.getAttribute('data-jump'); var t=j && document.getElementById(j);
     if (t) t.scrollIntoView({behavior:'smooth'});
   }); });
-  window.addEventListener('hashchange',function(){ if(location.hash==='#in-person'){ show('inperson'); var o=document.getElementById('offers'); if(o) o.scrollIntoView(); } });
-  if (location.hash==='#in-person') { show('inperson'); var o=document.getElementById('offers'); if (o) o.scrollIntoView(); } else show('online');
+  function goInPerson(smooth){
+    show('inperson');
+    var t=document.getElementById('in-person'); if(!t) return;
+    var h=document.querySelector('nav.a4l-hdr'); var off=(h?h.getBoundingClientRect().height:0)+16;
+    var y=t.getBoundingClientRect().top+window.pageYOffset-off;
+    window.scrollTo({top:Math.max(0,y),behavior:smooth?'smooth':'auto'});
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href="#in-person"]'); if(!a) return;
+    e.preventDefault();
+    if(history.replaceState) history.replaceState(null,'','#in-person');
+    setTimeout(function(){ goInPerson(true); },0);
+  });
+  window.addEventListener('hashchange',function(){ if(location.hash==='#in-person') goInPerson(false); });
+  if (location.hash==='#in-person') { goInPerson(false); } else show('online');
 })();
 </script>
 <script id="a4l-bar-js">
