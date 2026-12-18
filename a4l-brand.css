@@ -1,0 +1,272 @@
+/* =====================================================================
+   A4L BRAND LAYER  (Dec 18 preview, branch brand-alignment-preview)
+   Source of truth: "A4L Brand Kit · Instagram · Dec 2026" (Social Templates sheet)
+   and the official animated logo. Colors below are sampled from those files.
+   Visual-only: no links, forms, scripts, prices or tracking change.
+   Load AFTER every other stylesheet. Roll back = remove the <link> to this file.
+   ===================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap");
+
+:root{
+  /* Brand colors (exact values from the Social Templates sheet) */
+  --a4l-purple:#7304C3;      /* Vivid Purple: panels, buttons */
+  --a4l-purple-deep:#5A0399; /* hover only */
+  --a4l-purple-soft:#BA8CFF; /* logo mark, mono labels on dark */
+  --a4l-lime:#C4FF4D;        /* accent: last line of a headline, data highlights */
+  --a4l-ink:#1A1A1A;         /* page black */
+  --a4l-surface:#232323;     /* raised tiles on black */
+  --a4l-white:#FFFFFF;
+  /* Supporting neutrals (already on the site) */
+  --a4l-gray-700:#3c3c40;
+  --a4l-gray-500:#a7a7ab;
+  --a4l-gray-300:#d9d9d6;
+  --a4l-gray-100:#f4f4f2;
+  --a4l-line-dark:rgba(255,255,255,.14);
+  --a4l-line-light:rgba(26,26,26,.12);
+  /* Type */
+  --a4l-font-display:"Spot Light",Oswald,sans-serif;  /* statements + G/5-free headlines */
+  --a4l-font-head:Oswald,"Arial Narrow",sans-serif;   /* other headlines, numbers, buttons */
+  --a4l-font-mono:"Space Mono",ui-monospace,monospace;/* labels/eyebrows (stand-in for the kit's mono) */
+  --a4l-font-body:Barlow,"Helvetica Neue",Arial,sans-serif;
+  --a4l-rule:4px;
+}
+
+body.a4l-home{background:var(--a4l-ink)!important}
+
+/* ---------- Shared patterns ---------- */
+/* Spot Light display headline: last highlighted word/line = lime on dark, purple on white */
+.a4l-display{font-family:var(--a4l-font-display)!important;font-weight:400!important;font-synthesis:none;letter-spacing:.02em!important;line-height:1.02!important}
+/* Mono eyebrow labels like the kit's "POST 1 · STATEMENT" */
+.a4l-sec-eyebrow,body.a4l-home #proof [data-dc-tpl="112"],#test [data-dc-tpl="33"],#about>div>div:first-child>span:first-child,#journey>div>div:first-child>span,#offers [data-dc-tpl="137"],.dual-tag,body.a4l-home #faq>div>div:first-child>span:first-child{font-family:var(--a4l-font-mono)!important;font-weight:400!important;letter-spacing:.14em!important}
+
+/* ---------- Header ---------- */
+nav.a4l-hdr{background:rgba(26,26,26,.96)!important;border-bottom:1px solid var(--a4l-line-dark)!important}
+nav.a4l-hdr .hdr-name,nav.a4l-hdr .hdr-rule{display:none!important}
+nav.a4l-hdr .hdr-brand{color:var(--a4l-white)!important}
+nav.a4l-hdr .hdr-brand::before{content:"";display:block;width:118px;height:26px;background:url(/images/brand/a4l-lockup-horizontal.png) left center/contain no-repeat}
+nav.a4l-hdr .hdr-mark{display:none!important}
+@media(min-width:720px){nav.a4l-hdr .hdr-brand::before{width:150px;height:33px}}
+nav.a4l-hdr .hdr-links a,nav.a4l-hdr .hdr-burger{color:var(--a4l-white)!important}
+nav.a4l-hdr .hdr-links a:hover{border-bottom-color:var(--a4l-lime)!important}
+nav.a4l-hdr .hdr-btn.line{color:var(--a4l-white)!important;border-color:var(--a4l-white)!important}
+nav.a4l-hdr .hdr-btn.line:hover{background:rgba(255,255,255,.1)!important}
+.hdr-menu{background:var(--a4l-ink)!important;border-top-color:var(--a4l-line-dark)!important}
+.hdr-menu h2{color:var(--a4l-purple-soft)!important;font-family:var(--a4l-font-mono)!important;font-weight:400!important}
+.hdr-menu li a{color:var(--a4l-white)!important;border-bottom-color:var(--a4l-line-dark)!important}
+.hdr-menu .menu-note{color:var(--a4l-gray-300)!important}
+
+/* ---------- Hero (kit Post 1 "Statement" + Post 2 "Test result") ---------- */
+header#top{background:var(--a4l-ink)!important}
+header#top .hero-media{filter:grayscale(1) contrast(1.2) brightness(.92)!important}
+header#top .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,26,26,0) 55%,rgba(26,26,26,.55) 100%);pointer-events:none}
+header#top .hero-media>[data-dc-tpl="15"]{z-index:1;background:repeating-linear-gradient(90deg,var(--a4l-lime) 0,var(--a4l-lime) 2px,transparent 2px,transparent 100%) 0 0/33.3333% 22px repeat-x,repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0,rgba(255,255,255,.5) 1px,transparent 1px,transparent 100%) 0 0/6.6667% 10px repeat-x,var(--a4l-ink)!important;border:0!important;border-top:2px solid var(--a4l-lime)!important}
+header#top .hero-media>[data-dc-tpl="16"]{z-index:2;color:var(--a4l-white)!important;font-family:var(--a4l-font-mono)!important;font-weight:400!important;font-size:11px!important}
+header#top .hero-media>[data-dc-tpl="21"]{z-index:2;line-height:1.5!important;background:var(--a4l-white)!important;color:var(--a4l-ink)!important;font-family:var(--a4l-font-mono)!important;font-weight:700!important;font-size:11px!important;letter-spacing:.08em!important;padding:5px 8px!important}
+.a4l-hero-display{margin:0;font-family:var(--a4l-font-display);font-weight:400;font-synthesis:none;font-size:clamp(44px,6.4vw,92px);line-height:.98;letter-spacing:.02em;color:var(--a4l-white)}
+.a4l-hero-display span{color:var(--a4l-lime)}
+header#top h1{color:var(--a4l-white)!important;font-size:clamp(24px,2.8vw,36px)!important;line-height:1.08!important;max-width:22ch}
+header#top h1 span{color:var(--a4l-purple-soft)!important}
+header#top .hero-sub{color:var(--a4l-gray-300)!important}
+header#top .cta-note{color:var(--a4l-gray-500)!important}
+header#top .cta-s{color:var(--a4l-white)!important;border-color:var(--a4l-white)!important;background:transparent!important}
+header#top .cta-s:hover{background:rgba(255,255,255,.1)!important}
+
+/* ---------- Statement band (kit Post 4 purple panel) ---------- */
+.a4l-statement{background:var(--a4l-purple);color:var(--a4l-white);padding:clamp(26px,4vw,48px) 20px;overflow:hidden}
+.a4l-statement p{margin:0 auto;max-width:1180px;font-family:var(--a4l-font-display);font-weight:400;font-synthesis:none;font-size:clamp(26px,4.8vw,62px);line-height:1.02;letter-spacing:.02em}
+.a4l-statement p .lime{display:block;color:var(--a4l-lime)}
+
+/* ---------- Section rhythm: black / surface / white ---------- */
+#identity,body.a4l-home #proof,#journey{background:var(--a4l-ink)!important;color:var(--a4l-white)!important}
+#different{background:var(--a4l-surface)!important;color:var(--a4l-white)!important}
+#about,#test,#offers,body.a4l-home #faq{background:var(--a4l-white)!important}
+
+/* Dark-section text */
+#identity .a4l-sec-h2,#different .a4l-sec-h2{color:var(--a4l-white)!important}
+#identity .a4l-sec-h2 span,#different .a4l-sec-h2 span{color:var(--a4l-lime)!important}
+#identity .a4l-sec-eyebrow,#different .a4l-sec-eyebrow{color:var(--a4l-purple-soft)!important}
+#identity p,#different p{color:var(--a4l-gray-300)!important}
+#identity .id-list li{color:var(--a4l-white)!important;border-top-color:var(--a4l-line-dark)!important}
+#identity .id-list li:before{background:var(--a4l-lime)!important}
+#identity p[style*="Oswald"]{color:var(--a4l-white)!important}
+#identity p[style*="Oswald"] span{color:var(--a4l-lime)!important}
+
+/* White-section headlines */
+#about h2,#test h2,#offers h2,body.a4l-home #faq h2{color:var(--a4l-ink)!important}
+#about h2 span,#test h2 span,#offers h2 span,body.a4l-home #faq h2 span{color:var(--a4l-purple)!important}
+
+/* Coach card */
+#about aside{background:var(--a4l-ink)!important;border-top:var(--a4l-rule) solid var(--a4l-purple)}
+
+/* Differentiator cards = kit tiles on black */
+.diff-card{background:var(--a4l-ink)!important;border:1px solid var(--a4l-line-dark)!important;border-top:var(--a4l-rule) solid var(--a4l-purple)!important}
+.diff-card h3{color:var(--a4l-white)!important}
+.diff-card p{color:var(--a4l-gray-300)!important}
+.diff-card span{color:var(--a4l-purple-soft)!important;font-family:var(--a4l-font-mono)!important;font-weight:400!important}
+
+/* ---------- Proof = kit Post 2 "Test result" data card ---------- */
+body.a4l-home #proof [data-dc-tpl="113"]{color:var(--a4l-white)!important}
+body.a4l-home #proof [data-dc-tpl="113"] span{color:var(--a4l-lime)!important}
+body.a4l-home #proof [data-dc-tpl="112"]{color:var(--a4l-purple-soft)!important}
+body.a4l-home #proof [data-dc-tpl="115"],body.a4l-home #proof .proof-note{color:var(--a4l-gray-300)!important}
+body.a4l-home #proof [data-dc-tpl="119"]{background:var(--a4l-surface)!important;border:0!important;padding:24px!important}
+body.a4l-home #proof [data-dc-tpl="119"] *{border-color:var(--a4l-line-dark)!important}
+body.a4l-home #proof [data-dc-tpl="121"]{color:var(--a4l-white)!important}
+body.a4l-home #proof [data-dc-tpl="122"]{color:var(--a4l-ink)!important;background:var(--a4l-white);font-family:var(--a4l-font-mono);font-size:11px!important;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px}
+body.a4l-home #proof [data-dc-tpl="125"],body.a4l-home #proof [data-dc-tpl="126"],body.a4l-home #proof [data-dc-tpl="127"],body.a4l-home #proof [data-dc-tpl="128"]{font-family:var(--a4l-font-mono)!important;font-weight:400!important;letter-spacing:.08em!important;color:var(--a4l-gray-500)!important}
+body.a4l-home #proof [data-dc-tpl="128"]{color:var(--a4l-lime)!important}
+body.a4l-home #proof [data-dc-tpl="130"]{color:var(--a4l-white)!important}
+body.a4l-home #proof [data-dc-tpl="130"] span+span{color:var(--a4l-gray-500)!important}
+body.a4l-home #proof [data-dc-tpl="131"]{color:var(--a4l-gray-500)!important}
+body.a4l-home #proof [data-dc-tpl="132"]{color:var(--a4l-white)!important;font-family:var(--a4l-font-head);font-weight:600}
+body.a4l-home #proof [data-dc-tpl="133"]{color:var(--a4l-lime)!important;font-size:clamp(20px,2.2vw,26px)!important;font-weight:700!important}
+
+/* ---------- Comeback Test ---------- */
+#test .ct-tile{background:var(--a4l-white)!important;border:1px solid var(--a4l-line-light)!important;border-top:var(--a4l-rule) solid var(--a4l-ink)!important}
+#test [data-dc-tpl="33"]{color:var(--a4l-purple)!important}
+/* Limiter Report = black data card, Week 16 now visibly different from Week 8 */
+#test [data-dc-tpl="84"]{background:var(--a4l-ink)!important;color:var(--a4l-white)!important;border:0!important;border-top:var(--a4l-rule) solid var(--a4l-purple)!important}
+#test [data-dc-tpl="84"] *{color:inherit}
+#test [data-dc-tpl="88"],#test [data-dc-tpl="90"]{color:var(--a4l-gray-500)!important;font-family:var(--a4l-font-mono)}
+#test [data-dc-tpl="89"]{color:var(--a4l-ink)!important;background:var(--a4l-lime);border-color:var(--a4l-lime)!important;font-family:var(--a4l-font-mono)!important;font-weight:700!important;font-size:11px!important}
+#test [data-dc-tpl="84"] [data-dc-tpl="105"],#test [data-dc-tpl="92"]{background:#55555a!important}
+#test [data-dc-tpl="84"] [data-dc-tpl="106"],#test [data-dc-tpl="94"]{background:var(--a4l-purple-soft)!important}
+#test [data-dc-tpl="84"] [data-dc-tpl="107"],#test [data-dc-tpl="96"]{background:var(--a4l-lime)!important}
+#test [data-dc-tpl="84"] [data-dc-tpl="104"] div{height:7px!important}
+
+/* ---------- Reclaim Method = kit Story 2 "Phase and week" ---------- */
+#journey h2{color:var(--a4l-white)!important}
+#journey h2 span{color:var(--a4l-lime)!important}
+#journey>div>div:nth-child(2)>div{position:relative;background:var(--a4l-surface)!important;border:0!important;padding-top:34px!important}
+/* segmented phase bar: segment n of 4 lit */
+#journey>div>div:nth-child(2)>div::before{content:"";position:absolute;left:22px;right:22px;top:16px;height:4px;background:linear-gradient(90deg,var(--a4l-purple) 0 23.5%,transparent 23.5% 25.5%,#55555a 25.5% 49%,transparent 49% 51%,#55555a 51% 74.5%,transparent 74.5% 76.5%,#55555a 76.5% 100%)}
+#journey>div>div:nth-child(2)>div:nth-child(2)::before{background:linear-gradient(90deg,var(--a4l-purple) 0 23.5%,transparent 23.5% 25.5%,var(--a4l-purple) 25.5% 49%,transparent 49% 51%,#55555a 51% 74.5%,transparent 74.5% 76.5%,#55555a 76.5% 100%)}
+#journey>div>div:nth-child(2)>div:nth-child(3)::before{background:linear-gradient(90deg,var(--a4l-purple) 0 23.5%,transparent 23.5% 25.5%,var(--a4l-purple) 25.5% 49%,transparent 49% 51%,var(--a4l-purple) 51% 74.5%,transparent 74.5% 76.5%,#55555a 76.5% 100%)}
+#journey>div>div:nth-child(2)>div:nth-child(4)::before{background:linear-gradient(90deg,var(--a4l-purple) 0 23.5%,transparent 23.5% 25.5%,var(--a4l-purple) 25.5% 49%,transparent 49% 51%,var(--a4l-purple) 51% 74.5%,transparent 74.5% 76.5%,var(--a4l-lime) 76.5% 100%)}
+#journey>div>div:nth-child(2)>div>span:first-child{font-family:var(--a4l-font-mono)!important;font-weight:400!important;color:var(--a4l-purple-soft)!important}
+#journey [style*="background:#BA8CFF"]{background:var(--a4l-lime)!important;color:var(--a4l-ink)!important;font-family:var(--a4l-font-mono)!important;font-weight:700!important}
+#journey [style*="border-left:5px solid #BA8CFF"]{border-left-color:var(--a4l-purple)!important}
+
+/* ---------- Pricing ---------- */
+#offers .loc-toggle button,#offers .loc-toggle a{border-color:var(--a4l-ink)!important;color:var(--a4l-ink)!important}
+#offers .loc-toggle [aria-pressed="true"],#offers .loc-toggle [aria-current="page"]{background:var(--a4l-ink)!important;color:var(--a4l-white)!important}
+#offers [style*="flex: 1 0 min(84%,300px)"]{background:var(--a4l-white)!important}
+#offers [style*="flex: 1 0 min(84%,300px)"][style*="rgb(42,42,46) rgba"]{background:var(--a4l-ink)!important;color:var(--a4l-white)!important;border-color:var(--a4l-ink)!important}
+#offers [style*="flex: 1 0 min(84%,300px)"][style*="rgb(42,42,46) rgba"] *{color:var(--a4l-white)!important;border-color:var(--a4l-line-dark)!important}
+#offers [style*="flex: 1 0 min(84%,300px)"][style*="rgb(42,42,46) rgba"]>span:first-child{color:var(--a4l-lime)!important;font-family:var(--a4l-font-mono)!important;font-weight:400!important}
+#offers [style*="flex: 1 0 min(84%,300px)"]>span:first-child{font-family:var(--a4l-font-mono)!important;font-weight:400!important}
+
+/* ---------- Final CTA = kit Post 6 "Call to action" (purple panel) ---------- */
+body.a4l-home #start{background:var(--a4l-purple)!important;border-top:0!important}
+#start [data-dc-tpl="192"]{color:var(--a4l-white)!important}
+#start [data-dc-tpl="192"] span{color:var(--a4l-lime)!important}
+#start [data-dc-tpl="194"]{color:var(--a4l-white)!important}
+#start .dual-card.free{background:var(--a4l-ink)!important;color:var(--a4l-white)!important;border:0!important}
+#start .dual-card.free .dual-tag{color:var(--a4l-lime)!important}
+#start .dual-card.free .cta-p{background:var(--a4l-lime)!important;color:var(--a4l-ink)!important;border-color:var(--a4l-lime)!important}
+#start .dual-card.book{background:transparent!important;border:2px solid var(--a4l-white)!important;color:var(--a4l-white)!important}
+#start .dual-card.book h3,#start .dual-card.book p{color:var(--a4l-white)!important}
+#start .dual-card.book .dual-tag{color:var(--a4l-white)!important}
+#start .dual-card.book .cta-s{color:var(--a4l-white)!important;border-color:var(--a4l-white)!important;background:transparent!important}
+
+/* ---------- Buttons ---------- */
+.cta-p{background:var(--a4l-purple)!important;color:var(--a4l-white)!important;border:2px solid var(--a4l-purple)!important}
+.cta-p:hover{background:var(--a4l-purple-deep)!important;border-color:var(--a4l-purple-deep)!important}
+#journey a[href*="cal.com"]{background:var(--a4l-purple)!important}
+
+/* ---------- Sign-off: official animated logo (plays once, muted, lazy) ---------- */
+.a4l-signoff{background:#181818;border-top:1px solid var(--a4l-line-dark);padding:clamp(28px,5vw,56px) 20px}
+.a4l-signoff-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}
+.a4l-logo-anim{width:min(100%,420px);height:auto;aspect-ratio:16/9;display:block;background:#181818}
+.a4l-signoff-line{margin:0;font-family:var(--a4l-font-display);font-size:clamp(28px,4.6vw,58px);line-height:1;letter-spacing:.02em;color:var(--a4l-white)}
+.a4l-signoff-line span{color:var(--a4l-lime)}
+
+/* ---------- Footer ---------- */
+footer.ftr{background:var(--a4l-ink)!important;border-top:1px solid var(--a4l-line-dark)!important;color:var(--a4l-white)!important}
+footer.ftr .ftr-lockup img,footer.ftr .ftr-lockup .hdr-rule,footer.ftr .ftr-lockup .a4l-brand-name{display:none!important}
+footer.ftr .ftr-lockup::before{content:"";display:block;width:170px;height:37px;background:url(/images/brand/a4l-lockup-horizontal.png) left center/contain no-repeat}
+footer.ftr li a,footer.ftr .ftr-social a,footer.ftr .ftr-meta a{color:var(--a4l-white)!important}
+footer.ftr h2{color:var(--a4l-purple-soft)!important;font-family:var(--a4l-font-mono)!important;font-weight:400!important}
+footer.ftr .ftr-meta,footer.ftr .ftr-base,footer.ftr .ftr-base .legal a{color:var(--a4l-gray-500)!important}
+footer.ftr .ftr-base{border-top-color:var(--a4l-line-dark)!important}
+footer.ftr li a:hover,footer.ftr .ftr-social a:hover{color:var(--a4l-lime)!important}
+
+/* Focus ring visible on black, white and purple */
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--a4l-lime)!important;outline-offset:2px}
+
+/* ---------- Mobile ---------- */
+/* Hero photo stays prominent on phones (was 180-220px tall) */
+@media(max-width:640px){
+header#top .hero-media{min-height:clamp(260px,72vw,340px)!important}
+header#top .hero-media img{object-position:56% 30%!important}
+}
+/* Sticky bottom CTA bar on black */
+#a4l-bar{background:rgba(26,26,26,.97)!important;border-top:1px solid var(--a4l-line-dark)!important}
+#a4l-bar a:not(.cta-p):not([style*="background: rgb(115,4,195)"]){color:var(--a4l-white)!important;border-color:var(--a4l-white)!important;background:transparent!important}
+
+/* =====================================================================
+   /online/  (dark-first, Dec 18 after Zac approved the dark direction)
+   The page styles itself with CSS variables, so the dark look is mostly a
+   variable swap. Purple stays for buttons; text accents on black use lime
+   (headline highlights, numbers) and soft purple (labels), as in the kit.
+   ===================================================================== */
+body.a4l-online{--bg:#1A1A1A;--bg2:#232323;--ink:#FFFFFF;--body:#d9d9d6;--muted:#a7a7ab;--line:rgba(255,255,255,.14);background:var(--a4l-ink)!important;color:var(--a4l-white)}
+body.a4l-online .purple{color:var(--a4l-lime)!important}
+body.a4l-online .eyebrow,body.a4l-online .tag,body.a4l-online .tag.p{font-family:var(--a4l-font-mono)!important;font-weight:400!important;letter-spacing:.14em!important}
+body.a4l-online .eyebrow,body.a4l-online .tag.p{color:var(--a4l-purple-soft)!important}
+body.a4l-online .num,body.a4l-online .spots{color:var(--a4l-lime)!important}
+body.a4l-online summary::after{color:var(--a4l-lime)!important}
+body.a4l-online .card{background:var(--a4l-surface)!important;border-color:var(--a4l-line-dark)!important}
+body.a4l-online section.alt .card{background:var(--a4l-ink)!important}
+body.a4l-online .card[style*="border-top:4px solid var(--ink)"],body.a4l-online .card[style*="border-top:4px solid var(--purple)"]{border-top-color:var(--a4l-purple)!important}
+body.a4l-online .btn{background:var(--a4l-purple)!important;color:var(--a4l-white)!important;border:2px solid var(--a4l-purple)}
+body.a4l-online .btn:hover{background:var(--a4l-purple-deep)!important;border-color:var(--a4l-purple-deep)}
+body.a4l-online .btn.ghost{background:transparent!important;color:var(--a4l-white)!important;border:2px solid var(--a4l-white)!important}
+body.a4l-online .btn.ghost:hover{background:rgba(255,255,255,.1)!important}
+body.a4l-online a[style*="color:var(--purple)"]{color:var(--a4l-purple-soft)!important}
+body.a4l-online .split .photo{filter:grayscale(1) contrast(1.2) brightness(.92)}
+/* Pricing toggle on black */
+body.a4l-online .loc-toggle a,body.a4l-online .loc-toggle button{color:var(--a4l-white)!important;border-color:var(--a4l-white)!important;background:transparent!important}
+body.a4l-online .loc-toggle [aria-current="page"],body.a4l-online .loc-toggle [aria-pressed="true"]{background:var(--a4l-purple)!important;border-color:var(--a4l-purple)!important}
+/* Closing = kit Post 6 purple call-to-action panel */
+body.a4l-online section.closing{background:var(--a4l-purple)!important;border-top:0!important}
+body.a4l-online section.closing h2,body.a4l-online section.closing p{color:var(--a4l-white)!important}
+body.a4l-online section.closing .purple{color:var(--a4l-lime)!important}
+body.a4l-online section.closing .btn:not(.ghost){background:var(--a4l-lime)!important;color:var(--a4l-ink)!important;border-color:var(--a4l-lime)!important}
+body.a4l-online section.closing .note,body.a4l-online section.closing [style*="color:var(--muted)"]{color:rgba(255,255,255,.85)!important}
+
+/* =====================================================================
+   /score/ Athlete Score quiz (dark-first). Visual only: questions, scoring,
+   the lead form, consent checkbox and email delivery are untouched.
+   ===================================================================== */
+body.a4l-score{--bg:#1A1A1A;--card:#232323;--ink:#FFFFFF;--line:rgba(255,255,255,.16);background:var(--a4l-ink)!important;color:var(--a4l-white)}
+body.a4l-score nav{background:rgba(26,26,26,.96)!important;border-bottom-color:var(--a4l-line-dark)!important}
+body.a4l-score nav .a4l-navlink img,body.a4l-score nav .a4l-namelink{display:none!important}
+body.a4l-score nav .a4l-navlink::before{content:"";display:block;width:140px;height:31px;background:url(/images/brand/a4l-lockup-horizontal.png) left center/contain no-repeat}
+body.a4l-score nav a.home{color:var(--a4l-white)!important}
+body.a4l-score .card{border-top:var(--a4l-rule) solid var(--a4l-purple)!important}
+body.a4l-score .eyebrow,body.a4l-score #qdomain{font-family:var(--a4l-font-mono)!important;font-weight:400!important;letter-spacing:.14em!important;color:var(--a4l-purple-soft)!important}
+body.a4l-score h1 em{color:var(--a4l-lime)!important}
+body.a4l-score a{color:var(--a4l-purple-soft)}
+body.a4l-score a.btn{color:var(--a4l-white)}
+body.a4l-score .btn.ghost{color:var(--a4l-white)!important;border-color:var(--a4l-white)!important}
+body.a4l-score .btn.ghost:hover{background:rgba(255,255,255,.1)!important}
+body.a4l-score .small{color:var(--a4l-gray-500)!important}
+body.a4l-score ul.ticks li:before{background:var(--a4l-lime)!important}
+body.a4l-score .progress,body.a4l-score .bar .track{background:#3a3a3e!important}
+body.a4l-score .progress span{background:var(--a4l-lime)!important}
+body.a4l-score .opt{background:var(--a4l-ink)!important;color:var(--a4l-white)!important;border-color:var(--a4l-line-dark)!important}
+body.a4l-score .opt:hover,body.a4l-score .opt:focus-visible{border-color:var(--a4l-purple-soft)!important}
+body.a4l-score .opt.sel{border-color:var(--a4l-lime)!important;background:rgba(196,255,77,.08)!important}
+body.a4l-score input[type=text],body.a4l-score input[type=email],body.a4l-score input[type=tel]{background:var(--a4l-white)!important;color:var(--a4l-ink)!important}
+body.a4l-score input:focus{border-color:var(--a4l-lime)!important}
+body.a4l-score .err{color:#ff9b9b!important}
+body.a4l-score .score-big{color:var(--a4l-lime)!important}
+body.a4l-score .bar .fill{background:var(--a4l-gray-500)!important}
+body.a4l-score .bar.lim .fill{background:var(--a4l-lime)!important}
+body.a4l-score .bar.lim .row span:first-child:after{color:var(--a4l-lime)!important;font-family:var(--a4l-font-mono)!important}
+body.a4l-score .box{background:rgba(186,140,255,.08)!important;border-left-color:var(--a4l-purple)!important}
+body.a4l-score .guide{background:var(--a4l-ink)!important;border-color:var(--a4l-line-dark)!important}
+body.a4l-score footer{color:var(--a4l-gray-500)!important}
+body.a4l-score footer .a4l-brand-name{color:var(--a4l-gray-300)}
+body.a4l-score footer .a4l-four{color:var(--a4l-purple-soft)!important}
