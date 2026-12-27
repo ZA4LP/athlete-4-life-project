@@ -240,23 +240,26 @@ html.hv-book nav.a4l-hdr .nav-score{color:#fff!important;border-color:#fff!impor
 .tick.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.tick.cols li:nth-child(2){border-top:0}
 }
 
-/* Animated logo in the header. Plays once per page load. The base rules are the finished logo,
-   so it stays still and complete when reduced motion is on or animation is unsupported. */
+/* Animated logo in the header. a4l-logo.js replays it by toggling .replay. The base rules are the
+   finished logo, so it stays still and complete with reduced motion or without animation support. */
 .hdr-brand:has(.hdr-logo-anim){overflow:hidden}
-.hdr-logo-anim{display:block;flex:none;height:28px;width:132.3px;margin-right:-63.5px} /* phones: the AL mark only */
+.hdr-logo-anim{--lh:28px;display:block;flex:none;height:var(--lh);width:calc(var(--lh)*4.725);margin-right:calc(var(--lh)*-2.268)} /* phones: the AL mark only */
 .hl-a,.hl-l,.hl-foot{fill:#BA8CFF}
 .hl-four,.hl-name{fill:#fff}
 .hl-four,.hl-foot{opacity:0}
-@media(min-width:720px){.hdr-logo-anim{height:39px;width:184px;margin-right:0}}
+@media(min-width:375px){.hdr-logo-anim{--lh:36px}}
+@media(min-width:390px) and (max-width:419px){nav.a4l-hdr .hdr-row{gap:12px;padding-left:16px;padding-right:16px}nav.a4l-hdr .hdr-btn{padding:0 13px}}
+@media(min-width:720px){.hdr-logo-anim{--lh:39px;width:184px;margin-right:0}}
 @media(prefers-reduced-motion:no-preference){
- .hl-four{animation:hl-four 1.5s linear both}
- .hl-foot{animation:hl-foot .35s cubic-bezier(.2,.7,.2,1) 1.1s both}
- .hl-a{animation:hl-show .01s linear 1.49s both}
- .hl-l{animation:hl-l .6s cubic-bezier(.2,.7,.2,1) 1.4s both}
- .hl-name{animation:hl-name .55s cubic-bezier(.4,0,.2,1) 2s both}
+ .hl-four{animation:hl-four 2.2s linear both}
+ .hl-foot{animation:hl-foot .45s cubic-bezier(.2,.7,.2,1) 1.7s both}
+ .hl-a{animation:hl-show .01s linear 2.19s both}
+ .hl-l{animation:hl-l .8s cubic-bezier(.2,.7,.2,1) 2.1s both}
+ .hl-name{animation:hl-name .6s ease-out 2.8s both}
+ .hdr-logo-anim.replay *{animation-name:none}
 }
-@keyframes hl-four{0%,66%{opacity:1;fill:#fff}74%,99%{opacity:1;fill:#BA8CFF}100%{opacity:0;fill:#BA8CFF}}
+@keyframes hl-four{0%,66%{opacity:1;fill:#fff}76%,99%{opacity:1;fill:#BA8CFF}100%{opacity:0;fill:#BA8CFF}}
 @keyframes hl-foot{from{opacity:1;transform:translate(-420px,0)}to{opacity:1;transform:none}}
 @keyframes hl-show{from{opacity:0}to{opacity:1}}
 @keyframes hl-l{from{transform:translate(237px,-600px)}to{transform:none}}
-@keyframes hl-name{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes hl-name{from{opacity:0;transform:translate(-90px,0)}to{opacity:1;transform:none}}
