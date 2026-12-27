@@ -19,14 +19,14 @@
  *  Cal.com and Stripe redirect there after payment.
  * Every event also carries hero = "score" or "book" (homepage CTA test).
  *
- * page    = "home", "online" or "55plus"
+ * page    = "home", "method", "pricing", "online", "score" or "55plus"
  * section = id of the page section the click happened in (e.g. "offers", "pricing"), or "nav"/"footer"/"hero".
  */
 (function () {
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 
   var path = location.pathname;
-  var page = path.indexOf('/online') === 0 ? 'online' : path.indexOf('/55-plus') === 0 ? '55plus' : path.indexOf('/score') === 0 ? 'score' : 'home';
+  var page = path.indexOf('/online') === 0 ? 'online' : path.indexOf('/55-plus') === 0 ? '55plus' : path.indexOf('/score') === 0 ? 'score' : path.indexOf('/method') === 0 ? 'method' : path.indexOf('/pricing') === 0 ? 'pricing' : 'home';
   var hero = window.A4L_HERO || (function () { try { return localStorage.getItem('a4l_hero_v') || 'none'; } catch (e) { return 'none'; } })();
 
   function track(name, data) {
@@ -80,9 +80,11 @@
 
   // Key sections: count once per page load when the section reaches the middle of the screen.
   var KEY = ({
-    home: ['identity', 'about', 'different', 'proof', 'test', 'journey', 'offers', 'faq', 'start'],
+    home: ['about', 'who', 'how', 'online', 'why', 'community', 'start'],
+    method: ['test', 'phases', 'proof', 'start'],
+    pricing: ['offers', 'planned', 'faq'],
     score: [],
-    online: ['how', 'pricing', 'proof', 'faq'],
+    online: ['how', 'need', 'faq', 'pricing'],
     '55plus': ['goals', 'test', 'where', 'pricing', 'faq']
   })[page] || [];
 
