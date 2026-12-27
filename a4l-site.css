@@ -218,5 +218,5 @@ html.hv-book .hero-ctas .cta-book{background:var(--a4l-vivid-purple)!important;b
 body.a4l-page .a4l-statement p{max-width:1140px;margin:0 auto}
 .a4l-page .get svg.setup{width:100%;height:auto;max-width:none;fill:initial;stroke:none}
 .a4l-page .zac-id .zac-mark{display:none}
-@media(min-width:900px){.a4l-page .zac-id .zac-mark{display:block;width:120px;height:auto;position:static}}
+@media(min-width:900px){.a4l-page .zac-id .zac-mark{display:block;width:120px;height:auto;position:static;filter:none;aspect-ratio:auto;object-fit:contain}}
 html.hv-book nav.a4l-hdr .nav-score{color:#fff!important;border-color:#fff!important}
