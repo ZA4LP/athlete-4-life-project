@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your purchase | Athlete 4 Life Project</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#1A1A1A">
+<style>body{margin:0;background:#FFFFFF;color:#1A1A1A;font-family:var(--a4l-font-body)}main{max-width:720px;margin:0 auto;padding:72px 20px;display:flex;flex-direction:column;gap:18px}h1{font-family:var(--a4l-font-head);font-weight:700;text-transform:uppercase;font-size:clamp(36px,7vw,60px);line-height:1;margin:0}p{font-size:19px;margin:0}a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;background:#7304C3;color:#fff;text-decoration:none;font-family:var(--a4l-font-head);font-weight:600;letter-spacing:.08em;text-transform:uppercase;max-width:340px}ol{margin:0;padding-left:24px;font-size:19px;line-height:1.5;color:var(--a4l-text-2)}ol li{padding:6px 0}h2{font-family:var(--a4l-font-head);font-weight:800;font-size:24px;margin:8px 0 0}a.btn{padding:6px 24px;box-sizing:border-box;text-align:center;line-height:1.2}a.btn.line{background:transparent;border:2px solid #fff}.btns{display:flex;flex-wrap:wrap;gap:12px}.tag{font-family:var(--a4l-font-mono);font-size:14px;color:var(--a4l-vapor)}body.a4l-note main a.btn{color:#fff}#status,#next{display:flex;flex-direction:column;gap:18px}[hidden]{display:none!important}</style>
+<!-- Where Stripe sends a buyer after checkout, and where the purchase email links.
+     Opening this page proves nothing: it asks /api/order-status, which checks with Stripe.
+     No analytics here, because the address holds the order number. -->
+<link rel="stylesheet" href="/a4l-fonts.css?v=1">
+<link rel="stylesheet" href="/a4l-brand.css?v=6">
+</head><body class="a4l-note"><main>
+<a href="/" aria-label="Athlete 4 Life Project home"><img src="/images/brand/A4L-Lockup-Horizontal-Reversed.svg" alt="" width="200" height="42"></a>
+<div role="status" id="status">
+<h1 class="a4l-display" id="title">Checking your <span>payment.</span></h1>
+<p id="msg">One moment while I confirm it with Stripe.</p>
+</div>
+<div id="next" hidden>
+<p class="tag" id="sample" hidden>Sample layout for review. No payment was made.</p>
+<h2>What happens next</h2>
+<ol id="steps"></ol>
+<p class="btns"><a class="btn" id="intake" target="_blank" rel="noopener noreferrer">Start screening and waiver</a><a class="btn line" id="book" target="_blank" rel="noopener noreferrer"></a></p>
+<p>Please don’t start any physical testing until I’ve reviewed your screening and waiver.</p>
+</div>
+<p>Questions? Email <a href="mailto:zac@athlete4lifeproject.com">zac@athlete4lifeproject.com</a>.</p>
+<p><a href="/">Back to home</a></p>
+</main>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);}, q=new URLSearchParams(location.search), tries=0;
+  function head(a,b,msg){ $('title').textContent=a+' '; var s=document.createElement('span'); s.textContent=b; $('title').appendChild(s); $('msg').textContent=msg; }
+  function link(id,url,sample){ var a=$(id); if(url){ a.href=url; } else if(sample){ a.setAttribute('aria-disabled','true'); } else { a.hidden=true; } }
+  function unsure(){ head('We can’t confirm','this payment.','If you were charged, you have an email receipt. Send it to me and I’ll sort it out. If you didn’t finish checkout, nothing was charged.'); }
+  function showNext(o,sample){
+    $('sample').hidden=!sample;
+    o.steps.forEach(function(t){ var li=document.createElement('li'); li.textContent=t; $('steps').appendChild(li); });
+    $('book').textContent=o.bookingLabel;
+    link('intake',o.intakeUrl,sample); link('book',o.bookingUrl,sample);
+    $('next').hidden=false;
+  }
+  function check(){
+    fetch('/api/order-status?'+q.toString()).then(function(r){return r.json();}).then(function(o){
+      if(o.state==='paid'||o.state==='sample'){ head('You’re','in.',o.name+(o.state==='paid'?': payment confirmed. I also emailed you a link back to this page.':': this is what a buyer sees once Stripe confirms the payment.')); showNext(o,o.state==='sample'); return; }
+      if(o.state==='pending'){ head('Payment','processing.','Your bank is still confirming the payment. I’ll email your next steps as soon as it clears.'); return; }
+      if(o.state==='error' && ++tries<3){ setTimeout(check,2500); return; }
+      unsure();
+    }).catch(function(){ if(++tries<3) setTimeout(check,2500); else unsure(); });
+  }
+  if(q.get('session_id')||q.get('sample')) check(); else unsure();
+})();
+</script>
+</body></html>

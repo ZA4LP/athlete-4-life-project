@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What's Your Athlete Score? 2-Minute Self-Check | Athlete 4 Life Project</title>
+<title>Free Athlete Score Quiz: 2-Minute Self-Check | Athlete 4 Life Project</title>
 <meta name="description" content="Ten quick questions across strength, power, speed and agility, movement capacity and conditioning. Get your Athlete Score and your likely limiter in about two minutes. Free.">
 <link rel="canonical" href="https://www.athlete4lifeproject.com/score/">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#1A1A1A">
@@ -65,6 +65,7 @@ input:focus{outline:none;border-color:var(--purple)}
 .bar.lim .row span:first-child:after{content:"  · Likely limiter";color:var(--purple);font-family:var(--a4l-font-head);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .box{border-left:4px solid var(--purple);background:rgba(115,4,195,.06);padding:16px 18px;margin:20px 0}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.next-step{border:1px solid var(--line);padding:20px 18px;margin-top:16px}.next-step.main{border:2px solid var(--a4l-vapor)}.next-step h3{font-family:var(--a4l-font-head);font-weight:800;font-size:22px;line-height:1.15;margin:8px 0}.next-step .btn{margin-top:16px}
 .hidden{display:none!important}
 .consent{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px;margin:18px 0 0;cursor:pointer}
 .consent input{width:22px;height:22px;min-width:22px;margin:2px 0 0;accent-color:var(--purple)}
@@ -87,13 +88,13 @@ footer{text-align:center;font-size:14px;color:rgba(26,26,26,.7);padding:0 20px 4
 <main>
   <!-- 1. Intro -->
   <section id="s-intro" class="card">
-    <p class="eyebrow">Free · 2 minutes · 10 questions</p>
+    <p class="eyebrow">Free Athlete Score Quiz · 2 minutes</p>
     <h1 class="a4l-display">What’s your <em>Athlete Score?</em></h1>
-    <p class="lead">You played. You still train, or you want to. This quick self-check shows how athletic you are right now and which quality is most likely holding you back.</p>
+    <p class="lead">You played. You still train, or you want to. Answer 10 questions about yourself. You’ll get an estimate of where you stand and which area is most likely holding you back. There’s no physical testing.</p>
     <ul class="ticks">
-      <li>Covers the same five qualities as the Comeback Test</li>
-      <li>Get your score out of 100 and your likely limiter</li>
-      <li>Plus one drill you can start on this week</li>
+      <li>Your estimated score out of 100</li>
+      <li>Your likely performance limiter, and one drill to start this week</li>
+      <li>The free Comeback Guide</li>
     </ul>
     <button class="btn" id="start">Get my score</button>
     <p class="small" style="margin-top:14px">This is a self-check, not a medical screen. Answer for how you feel today.</p>
@@ -148,14 +149,20 @@ footer{text-align:center;font-size:14px;color:rgba(26,26,26,.7);padding:0 20px 4
       <p class="small hidden" id="r-emailed" style="margin-top:8px"></p>
       <p style="margin-top:12px"><a class="btn ghost" id="guide-dl" href="/guides/Athlete-4-Life-Comeback-Guide.pdf" target="_blank" rel="noopener" download>Download the Comeback Guide (PDF)</a></p>
     </div>
-    <h2 style="margin-top:28px">Now get the real number.</h2>
-    <p>A self-check is an estimate. The Comeback Test measures all five domains, finds your true limiter, and gives you a Limiter Report and a call with me to walk through it.</p>
-    <p style="margin:12px 0 6px"><strong>$49 online or $99 in person in Cary, IL and the surrounding suburbs.</strong> Credited in full toward your first month if you enroll within two weeks.</p>
-    <div class="cta-row">
-      <a class="btn" id="cta-book" href="https://cal.com/athlete4lifeproject/comeback-test-online" target="_blank" rel="noopener">Book Your Online Comeback Test</a>
-      <a class="btn ghost" href="https://www.instagram.com/athlete4lifeproject" target="_blank" rel="noopener">DM me "READY"</a>
+    <h2 style="margin-top:28px">Choose your starting point</h2>
+    <p>The quiz used your own answers. When you’re ready for more, there are two ways to start.</p>
+    <div class="next-step main">
+      <p class="eyebrow">Start with coaching</p>
+      <h3>I’m Ready to Train Like an Athlete Again.</h3>
+      <p>Bring your score to a free 15-minute call. We’ll talk about your goals and how coaching works. If it’s the right fit, your Comeback Test is included.</p>
+      <a class="btn" id="cta-book" href="https://cal.com/zac-beachler-gfqzq9/15min" target="_blank" rel="noopener">Book My Free Comeback Call</a>
     </div>
-    <p class="small" style="margin-top:10px">In Cary, IL or nearby? <a id="cta-book-all" href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener">See all booking options</a>.</p>
+    <div class="next-step">
+      <p class="eyebrow">Start with an assessment</p>
+      <h3>I Want to Know Where I Stand.</h3>
+      <p>In the paid Comeback Test, you sprint, jump, lift and move. I analyze your performance, then recommend what to train first. Online, or in person near Cary, IL.</p>
+      <a class="btn ghost" href="/method/#packages">See the Comeback Test</a>
+    </div>
     <p class="small" style="margin-top:14px">Self-check results are an estimate and not medical advice. If something hurts, stop and see a professional.</p>
     <p style="margin-top:26px;font-family:var(--a4l-font-head);text-transform:uppercase;letter-spacing:.04em">The athlete in you never left. You just have to let them out again.</p>
   </section>
@@ -168,7 +175,7 @@ footer{text-align:center;font-size:14px;color:rgba(26,26,26,.7);padding:0 20px 4
    Get it at https://web3forms.com (enter your email, the key arrives in your inbox).
    Leave it empty and the quiz still works; leads just are not sent anywhere. */
 var WEB3FORMS_KEY = "24f11d71-1d7a-44bb-81dc-35209d206785";
-var BOOKING_URL = "https://cal.com/athlete4lifeproject/comeback-test-online";
+var BOOKING_URL = "https://cal.com/zac-beachler-gfqzq9/15min"; // free Athlete Comeback Call
 
 var DOMAINS = {
   agility:   {name:"Speed & Agility", copy:"Cutting, stopping and reacting are the first things to fade after you stop playing, and the last thing most gym programs train.", drill:"Lateral shuffles and planned 45-degree cuts at half speed, 4 sets of 4 each way, twice a week. Stay smooth before you go fast."},

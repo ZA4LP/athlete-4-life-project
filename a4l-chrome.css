@@ -42,10 +42,6 @@ nav.a4l-hdr{position:sticky;top:0;z-index:60;background:#1A1A1A;-webkit-backdrop
 .hdr-menu .menu-cta .hdr-btn{display:flex;width:100%;min-height:52px;font-size:16px}
 .hdr-menu .menu-note{font-size:14px;color:#4D4D4D;margin:0}
 
-/* Variant: ?hero=book keeps booking as the filled action */
-html.hv-book .hdr-btn.nav-score{background:transparent;color:#7304C3;border-color:#7304C3}
-html.hv-book .hdr-btn.nav-book{background:#7304C3;color:#fff}
-
 /* Tiny phones: tighten so brand + CTA + menu fit at 320px */
 @media(max-width:359px){
  .hdr-row{padding:8px 12px;gap:8px}

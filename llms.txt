@@ -1,6 +1,6 @@
 # Athlete 4 Life Project
 
-> Athletic performance coaching for former athletes reclaiming their athleticism and active adults building theirs. Individualized programs from coach Zac Beachler: a dad, a fitness coach, a PE teacher and a former athlete. Online from anywhere, or in person in Cary, IL and the surrounding suburbs. Every athlete starts with the Comeback Test, trains on a program built from their own numbers, and retests along the way. The week 16 reassessment shows what was accomplished and shapes the next phase.
+> Athletic performance coaching for former athletes reclaiming their athleticism and active adults building theirs. Personalized coaching and specialized training from coach Zac Beachler: a dad, a fitness coach, a PE teacher and a former athlete. Online from anywhere, or in person in Cary, IL and the surrounding suburbs. Same process, different priorities: every athlete takes the Comeback Test, which identifies their primary performance limiter. Parts of their training are specialized to address it while the complete athlete keeps developing, and they retest along the way. The week 16 reassessment shows what was accomplished and shapes the next phase.
 
 ## Key facts
 
@@ -9,12 +9,13 @@
 - In-person location: Cary, IL and the surrounding suburbs (including Crystal Lake, Fox River Grove, Algonquin, Lake in the Hills and Barrington)
 - Online coaching: available from anywhere
 - Who it is for: adults 18+, women and men, who want to feel athletic again or build athleticism for the first time. Athletes 55 and up are welcome. Youth training (ages 8 and up) is planned, not open yet.
-- Booking: https://cal.com/athlete4lifeproject (online Comeback Test: https://cal.com/athlete4lifeproject/comeback-test-online)
+- Start with coaching: free 15-minute Athlete Comeback Call, https://cal.com/zac-beachler-gfqzq9/15min
+- Start with an assessment: buy the Comeback Test on its own, https://www.athlete4lifeproject.com/method/#packages
 - Instagram: https://www.instagram.com/athlete4lifeproject
 
 ## Prices (USD)
 
-- Comeback Test: $49 online, $99 in person. Credited in full toward the first month if you enroll within two weeks.
+- Comeback Test: included with coaching, or sold on its own (current price: https://www.athlete4lifeproject.com/method/#packages)
 - Athletic Re-Entry, in person (your first 16 weeks, 2 sessions per week): $579/month or $2,130 paid in full
 - Private in-person founding rate (first two athletes): $479/month, billed monthly
 - Athletic Re-Entry, online (your first 16 weeks): $299/month or $1,100 paid in full
@@ -29,12 +30,12 @@ Planned, not open for enrollment yet:
 
 ## How it works
 
-1. Comeback Test: baseline across five working domains (Strength, Power, Speed and Agility, Movement Capacity, Conditioning), with a Limiter Report and a report call. Specific tests are still being validated.
+1. Coaching starts with a free 15-minute call, then onboarding (health screening and waiver) and the Comeback Test: a physical baseline across five working domains (Strength, Power, Speed and Agility, Movement Capacity, Conditioning), with a Limiter Report and a report call. Specific tests are still being validated.
 2. The Reclaim Method starts with four phases over the first 16 weeks: Earn the Right to Train Hard (weeks 1-4), Build Real Strength (weeks 5-8), Get Explosive Again (weeks 9-12), Play Fast (weeks 13-16).
 3. Progress review at week 4, then a retest at week 8 and a reassessment at week 16. The results shape the next phase. Coaching does not end at week 16.
 4. Online: athletes train on their own schedule at home or at a gym, log each workout and film sets when useful. Coaching is not a live video call for every workout. Included: every logged workout reviewed within 48 hours, missed-workout follow-up, program adjustments, a 20-minute call every two weeks, and nutrition guidance. In person: two coached sessions a week.
 5. AI is a supporting tool. Zac reviews programs and makes the coaching decisions.
-6. The free Athlete Score is a self-assessment quiz that gives an estimate. The Comeback Test measures performance.
+6. The Free Athlete Score Quiz is self-reported and gives an estimated score, a likely limiter and the free Comeback Guide. The paid Comeback Test is a physical assessment with professional analysis and recommendations.
 
 ## Coach credentials
 
@@ -47,7 +48,7 @@ Planned, not open for enrollment yet:
 ## Pages
 
 - [Home](https://www.athlete4lifeproject.com/): what A4L is, coach bio, who it is for, how coaching works, what online coaching is
-- [Comeback Test and Reclaim Method](https://www.athlete4lifeproject.com/method/): what is measured, the four phases, Zac's own results
-- [Online coaching](https://www.athlete4lifeproject.com/online/): how the online test works, equipment, limits, questions
+- [Comeback Test and Reclaim Method](https://www.athlete4lifeproject.com/method/): what is measured, online and in-person packages, the four phases, Zac's own results
+- [Online coaching](https://www.athlete4lifeproject.com/online/): how coaching starts, equipment, limits, questions
 - [Pricing and questions](https://www.athlete4lifeproject.com/pricing/): all prices, planned group training, FAQ
-- [Free Athlete Score](https://www.athlete4lifeproject.com/score/): 2-minute self-assessment quiz
+- [Free Athlete Score Quiz](https://www.athlete4lifeproject.com/score/): 2-minute self-assessment quiz

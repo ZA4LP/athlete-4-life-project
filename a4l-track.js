@@ -3,7 +3,9 @@
  * Loaded on every page after the Vercel analytics script.
  *
  * Events sent:
- *  - "Book Comeback Test"  -> any click on a cal.com booking link   {page, section, label}
+ *  - "Book Free Call"      -> any click on a cal.com link (the free Athlete Comeback Call) {page, section, label}
+ *  - "Purchase Test Click" -> any "Purchase My Comeback Test" button {page, section}
+ *  - "In-Person Check"     -> any "Check In-Person Availability" link {page, section}
  *  - "Score Quiz Click"    -> any click on a /score/ link            {page, section, src}
  *  - "Instagram Click"     -> any click on an instagram.com link    {page, section}
  *  - "Location Choice"     -> "I'm near Cary" / "I'm not local"     {page, choice}
@@ -12,12 +14,14 @@
  * Funnel steps (Dec 16): custom events only reach Vercel on the Pro plan, so every funnel
  * step ALSO sends a virtual pageview under /funnel/..., which the free Hobby plan counts.
  * Read them in Vercel > Analytics > Pages, filtered to "/funnel/".
- *  /funnel/book-click/<page>/<section>   any cal.com booking click
+ *  /funnel/call-click/<page>/<section>      free call click (before Dec 28 test bookings were /funnel/book-click/)
+ *  /funnel/purchase-click/<page>/<section>  Comeback Test purchase click
+ *  /funnel/inperson-click/<page>/<section>  in-person availability click
  *  /funnel/score-click/<page>/<section>  any click to the free Athlete Score
  *  /funnel/quiz-start, /funnel/quiz-complete, /funnel/quiz-lead  (sent by /score/)
  *  Real pages /booked/ and /welcome/ count test bookings and enrollments once
  *  Cal.com and Stripe redirect there after payment.
- * Every event also carries hero = "score" or "book" (homepage CTA test).
+ * Every event also carries hero = the main button of that site version ("call"; before Dec 28 "score" or "book").
  *
  * page    = "home", "method", "pricing", "online", "score" or "55plus"
  * section = id of the page section the click happened in (e.g. "offers", "pricing"), or "nav"/"footer"/"hero".
@@ -60,16 +64,25 @@
       track('Location Choice', { page: page, choice: btn.getAttribute('data-loc') === 'online' ? 'online' : 'local' });
       return;
     }
+    var buy = e.target && e.target.closest ? e.target.closest('[data-buy]') : null;
+    if (buy) {
+      track('Purchase Test Click', { page: page, section: sectionOf(buy) });
+      step('/funnel/purchase-click/' + page + '/' + sectionOf(buy));
+      return;
+    }
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
     var href = a.getAttribute('href') || '';
 
     if (href.indexOf('cal.com') !== -1) {
-      track('Book Comeback Test', { page: page, section: sectionOf(a), label: clean(a.textContent) });
-      step('/funnel/book-click/' + page + '/' + sectionOf(a));
+      track('Book Free Call', { page: page, section: sectionOf(a), label: clean(a.textContent) });
+      step('/funnel/call-click/' + page + '/' + sectionOf(a));
     } else if (href.indexOf('/score/') === 0) {
       track('Score Quiz Click', { page: page, section: sectionOf(a), src: (href.split('src=')[1] || '') });
       step('/funnel/score-click/' + page + '/' + sectionOf(a));
+    } else if (href.indexOf('mailto:') === 0 && href.indexOf('In-person%20Comeback') !== -1) {
+      track('In-Person Check', { page: page, section: sectionOf(a) });
+      step('/funnel/inperson-click/' + page + '/' + sectionOf(a));
     } else if (href.indexOf('instagram.com') !== -1) {
       track('Instagram Click', { page: page, section: sectionOf(a) });
     } else if (a.closest('.loc-toggle') || /I.m (near Cary|not local|55\+)/i.test(a.textContent || '')) {
@@ -80,8 +93,8 @@
 
   // Key sections: count once per page load when the section reaches the middle of the screen.
   var KEY = ({
-    home: ['about', 'who', 'how', 'online', 'why', 'community', 'start'],
-    method: ['test', 'phases', 'proof', 'start'],
+    home: ['about', 'who', 'start', 'how', 'online', 'why', 'community', 'begin'],
+    method: ['test', 'packages', 'online-test', 'phases', 'proof', 'start'],
     pricing: ['offers', 'planned', 'faq'],
     score: [],
     online: ['how', 'need', 'faq', 'pricing'],
