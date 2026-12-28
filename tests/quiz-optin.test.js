@@ -30,7 +30,7 @@ function setup(t, contacts = {}, opts = {}) {
     }
     if (path === "/subscribers") {
       // opts.race: the results email created the contact first, so Sender rejects this one.
-      contacts[body.email] = { email: body.email, status: { email: opts.race ? "non subscribed" : "active", temail: "active" },
+      contacts[body.email] = { email: body.email, status: { email: opts.race ? undefined : "active", temail: "active" },
         subscriber_tags: [] };
       if (opts.race) return json(422, { success: false });
       return json(200, { success: true, data: contacts[body.email] });
@@ -87,7 +87,7 @@ test("repeat: simultaneous submissions enroll once; a retake only refreshes deta
 
 test("previously unsubscribed, bounced, spam or unknown status: nothing is written", async (t) => {
   for (const [email, temail] of [["unsubscribed", "active"], ["active", "unsubscribed"], ["bounced", "active"],
-    ["spam_reported", "active"], ["non subscribed", "unsubscribed"], ["paused", "active"], [undefined, "active"]]) {
+    ["spam_reported", "active"], ["non subscribed", "unsubscribed"], ["paused", "active"]]) {
     for (const tags of [[], [GROUP]]) {
       const s = setup(t, contact(email, temail, tags));
       assert.equal((await s.subscribe(LEAD)).body.result, "existing");
@@ -96,8 +96,18 @@ test("previously unsubscribed, bounced, spam or unknown status: nothing is writt
   }
 });
 
+test("no email status but an unsubscribe or bounce date: nothing is written", async (t) => {
+  for (const key of ["unsubscribed_at", "bounced_at"]) {
+    const c = contact(undefined, "active");
+    c["sam@example.com"][key] = "2026-12-28 11:24:41";
+    const s = setup(t, c);
+    assert.equal((await s.subscribe(LEAD)).body.result, "existing");
+    assert.equal(writes(s).length, 0);
+  }
+});
+
 test("never opted in (saved by the results email): ticking the box makes them active", async (t) => {
-  for (const label of ["non subscribed", "non_subscribed", "NON-SUBSCRIBED"]) {
+  for (const label of [undefined, null, "non subscribed", "non_subscribed", "NON-SUBSCRIBED"]) {
     const s = setup(t, contact(label, "active"));
     assert.equal((await s.subscribe(LEAD)).body.result, "added");
     assert.deepEqual(writes(s).map((c) => c.key), JOIN.slice(1));

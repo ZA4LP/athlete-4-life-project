@@ -99,11 +99,13 @@ async function enroll(token, lead) {
   if (!sub || String(sub.email || "").toLowerCase() !== lead.email || !sub.status || !Array.isArray(sub.subscriber_tags)) {
     throw new Error("lookup unexpected");
   }
-  const status = String(sub.status.email).toLowerCase().replace(/[^a-z]/g, "");
-  const neverOptedIn = status === "nonsubscribed";
+  // Sender leaves the email status out for "non subscribed" contacts. Someone who
+  // opted out has the status "unsubscribed" and a date in unsubscribed_at.
+  const status = String(sub.status.email || "").toLowerCase().replace(/[^a-z]/g, "");
+  const neverOptedIn = (status === "" || status === "nonsubscribed") && !sub.unsubscribed_at && !sub.bounced_at;
   if ((status !== "active" && !neverOptedIn) || OPTED_OUT_RE.test(sub.status.temail || "")) {
     // Statuses only: no address.
-    console.log("subscribe: left alone, status", JSON.stringify(sub.status));
+    console.log("subscribe: left alone, status", JSON.stringify(sub.status), sub.unsubscribed_at ? "opted out" : "");
     return "existing";
   }
   if (neverOptedIn) profile.subscriber_status = "ACTIVE";
