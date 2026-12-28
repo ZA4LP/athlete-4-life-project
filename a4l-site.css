@@ -220,11 +220,11 @@ html.hv-book .hero-ctas .cta-book{background:var(--a4l-vivid-purple)!important;b
 /* Alignment details */
 .a4l-page .hero-by{padding-left:14px}
 @media(min-width:1000px){.a4l-page .hero-ctas .cta-p,.a4l-page .hero-ctas .cta-s{font-size:15px;padding-left:12px;padding-right:12px;white-space:nowrap}}
-@media(min-width:900px){.a4l-page .zac-id{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}}
+@media(min-width:900px){.a4l-page .zac-id{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:36px;align-items:flex-start}.a4l-page .zac-id p{font-size:clamp(26px,3vw,38px);white-space:nowrap}}
 body.a4l-page .a4l-statement p{max-width:1140px;margin:0 auto}
 .a4l-page .get svg.setup{width:100%;height:auto;max-width:none;fill:initial;stroke:none}
 .a4l-page .zac-id .zac-mark{display:none}
-@media(min-width:900px){.a4l-page .zac-id .zac-mark{display:block;width:120px;height:auto;position:static;filter:none;aspect-ratio:auto;object-fit:contain}}
+@media(min-width:900px){.a4l-page .zac-id .zac-mark{display:block;width:min(80%,320px);height:auto;position:static;filter:none;aspect-ratio:auto;object-fit:contain}}
 html.hv-book nav.a4l-hdr .nav-score{color:#fff!important;border-color:#fff!important}
 
 /* Photos (approved site set, black and white) */
