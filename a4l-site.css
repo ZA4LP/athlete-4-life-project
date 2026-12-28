@@ -75,6 +75,7 @@ html.hv-book .hero-ctas .cta-book{background:var(--a4l-vivid-purple)!important;b
 .creds{display:flex;flex-wrap:wrap;gap:8px}
 .creds li{font-family:var(--a4l-font-mono);font-size:13px;line-height:1.35;border:1px solid rgba(26,26,26,.28);padding:7px 10px}
 @media(min-width:900px){.zac{grid-template-columns:.95fr 1.05fr;gap:56px}}
+@media(min-width:1140px){.creds{display:grid;grid-template-columns:auto auto;justify-content:start}.creds li{white-space:nowrap}}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--a4l-noir)}
 .nums div{padding:16px 10px 4px 0}
 .nums div+div{border-left:1px solid var(--a4l-line-light);padding-left:14px}
