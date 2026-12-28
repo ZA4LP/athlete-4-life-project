@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enroll in coaching | Athlete 4 Life Project</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#1A1A1A">
+<!-- Private: not linked from the site. The personal code sits after the # in the link, so it
+     stays out of server logs. /api/enrollment decides what the code unlocks. No analytics here. -->
+<link rel="stylesheet" href="/a4l-fonts.css?v=1">
+<link rel="stylesheet" href="/a4l-brand.css?v=6">
+<link rel="stylesheet" href="/a4l-pay.css?v=1">
+</head><body class="a4l-note a4l-pay">
+<p class="banner" id="sandbox" hidden>SANDBOX TESTING ONLY</p>
+<main>
+<a href="/" aria-label="Athlete 4 Life Project home"><img src="/images/brand/A4L-Lockup-Horizontal-Reversed.svg" alt="" width="200" height="42"></a>
+<div role="status"><h1 class="a4l-display" id="title">One <span>moment.</span></h1></div>
+<p id="msg">Opening your enrollment options.</p>
+<div id="plans" hidden>
+  <ul class="grid" id="list"></ul>
+</div>
+<div id="terms" hidden>
+  <h2>Before you pay</h2>
+  <ul>
+    <li><strong>Your Comeback Test is included.</strong> Please don’t buy one separately.</li>
+    <li>Your first commitment is 16 weeks.</li>
+    <li>Stay enrolled and you keep this price. If you cancel and come back later, you’ll pay the price at that time.</li>
+    <li>You’ll complete a health screening and waiver before any physical testing.</li>
+  </ul>
+</div>
+<p id="call" hidden><a class="btn" href="https://cal.com/zac-beachler-gfqzq9/15min" target="_blank" rel="noopener">Book My Free Comeback Call</a></p>
+<p>Questions? Email <a href="mailto:zac@athlete4lifeproject.com">zac@athlete4lifeproject.com</a>.</p>
+</main>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);}, code=location.hash.slice(1), usd=function(n){return '$'+n.toLocaleString('en-US');};
+  function el(tag,text,cls){ var e=document.createElement(tag); if(text) e.textContent=text; if(cls) e.className=cls; return e; }
+  function head(a,b,msg){ $('title').textContent=a+' '; $('title').appendChild(el('span',b)); $('msg').textContent=msg; }
+  function post(url,body){ return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json();}); }
+  function noLink(a,b,msg){ head(a,b,msg); $('call').hidden=false; }
+  function card(p,other){
+    var li=el('li'), price=el('p',usd(p.price),'price'), msg=el('p');
+    li.appendChild(el('h2',p.recurring?'Pay every four weeks':'Pay in full'));
+    price.appendChild(el('small',p.recurring?'every four weeks':'one payment for 16 weeks')); li.appendChild(price);
+    if(p.recurring){
+      li.appendChild(el('p','First 16 weeks: four payments, '+usd(p.firstTotal)+' total.'));
+      li.appendChild(el('p','After that, coaching continues at '+usd(p.price)+' every four weeks until you cancel under your coaching agreement. Over a full year, that’s 13 payments.'));
+    } else {
+      li.appendChild(el('p',usd(other.firstTotal-p.price)+' less than four payments.'));
+      li.appendChild(el('p','Covers your first 16 weeks. It doesn’t renew on its own.'));
+    }
+    var b=el('button','Continue to checkout','btn'); b.type='button';
+    b.setAttribute('aria-label','Continue to checkout, '+(p.recurring?'pay every four weeks':'pay in full'));
+    msg.setAttribute('role','status');
+    b.addEventListener('click',function(){
+      if(b.getAttribute('aria-disabled')) return;
+      b.setAttribute('aria-disabled','true'); msg.textContent='';
+      post('/api/checkout',{product:p.id,code:code}).then(function(j){ if(!j.ok) throw new Error(j.error); location.href=j.url; })
+        .catch(function(){ msg.textContent='Checkout didn’t open, and nothing was charged. Email me and I’ll help.'; b.removeAttribute('aria-disabled'); });
+    });
+    li.appendChild(b); li.appendChild(msg); return li;
+  }
+  window.addEventListener('pageshow',function(e){ if(e.persisted) location.reload(); });
+  window.addEventListener('hashchange',function(){ location.reload(); });
+  if(!code){ noLink('This link','isn’t complete.','You need the personal link I send after your free call.'); return; }
+  post('/api/enrollment',{code:code}).then(function(o){
+    if(o.state==='used'){ noLink('This spot','is taken.','This enrollment link has already been used. Email me if that looks wrong.'); return; }
+    if(o.state!=='ok'){ noLink('This link','didn’t work.','Check that you opened the full link I sent you, or email me for a new one.'); return; }
+    $('sandbox').hidden=!o.sandbox;
+    head('Choose how','you pay.',(o.tier==='founding'?'You have a founding athlete rate. ':'')+'Both options cover the same 16 weeks of online coaching with me.');
+    o.plans.forEach(function(p){ $('list').appendChild(card(p,o.plans.find(function(x){return x.recurring;}))); });
+    $('plans').hidden=false; $('terms').hidden=false;
+  }).catch(function(){ head('Something','didn’t load.','Refresh the page, or email me and I’ll help.'); });
+})();
+</script>
+</body></html>

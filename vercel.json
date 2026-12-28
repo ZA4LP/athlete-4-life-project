@@ -2,5 +2,9 @@
   "redirects": [
     { "source": "/55-plus", "destination": "/", "permanent": false },
     { "source": "/55-plus/", "destination": "/", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/sandbox", "destination": "/api/sandbox" },
+    { "source": "/sandbox/", "destination": "/api/sandbox" }
   ]
 }

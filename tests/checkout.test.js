@@ -6,12 +6,17 @@ const crypto = require("node:crypto");
 const offersApi = require("../api/offers.js");
 const checkout = require("../api/checkout.js");
 const orderStatus = require("../api/order-status.js");
+const enrollment = require("../api/enrollment.js");
+const sandbox = require("../api/sandbox.js");
+const { makeCode, PRODUCTS } = require("../api/_lib/offers.js");
 
 const SID = "cs_test_abcdefghij1234567890";
 const BASE = {
   VERCEL_ENV: "preview", VERCEL_URL: "preview.example.com", CHECKOUT_ENABLED: "true",
   STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_x",
-  STRIPE_PRICE_ONLINE_TEST: "price_online", STRIPE_PRICE_INPERSON_TEST: "price_inperson", STRIPE_PRICE_COACHING: "price_coach1,price_coach2",
+  STRIPE_PRICE_ONLINE_TEST: "price_online", STRIPE_PRICE_INPERSON_TEST: "price_inperson", STRIPE_PRICE_FOUNDING_4WEEK: "price_f4", STRIPE_PRICE_FOUNDING_FULL: "price_ff", STRIPE_PRICE_STANDARD_4WEEK: "price_s4", STRIPE_PRICE_STANDARD_FULL: "price_sf",
+  ...Object.fromEntries(["ONLINE_TEST", "INPERSON_TEST", "FOUNDING_4WEEK", "FOUNDING_FULL", "STANDARD_4WEEK", "STANDARD_FULL"].map((k) => ["CHECKOUT_URL_" + k, "https://buy.stripe.com/test_" + k.replace(/_/g, "")])),
+  ENROLL_SECRET: "test-secret-that-is-long-enough-000000", FOUNDING_OPEN_SPOTS: "1,3",
   PRICE_ONLINE_TEST: "12", PRICE_INPERSON_TEST: "34",
   INTAKE_FORM_URL: "https://forms.example.com/intake", CAL_ONBOARDING_URL: "https://cal.example.com/private", CAL_INPERSON_URL: "https://cal.example.com/private2",
   SENDER_API_TOKEN: "tok", SENDER_PURCHASE_TEMPLATE: "abc123",
@@ -22,7 +27,7 @@ function setEnv(extra = {}) {
   Object.entries({ ...BASE, ...extra }).forEach(([k, v]) => { if (v !== null) process.env[k] = v; });
 }
 
-function world({ price = "price_online", amount = 1200, mode = "payment", session = {}, charge = {}, email = 200 } = {}) {
+function world({ price = "price_online", mode = "payment", session = {}, charge = {}, email = 200 } = {}) {
   const w = { emails: [], posts: [], metadata: {}, seen: new Map(), emailStatus: email };
   const json = (status, body, headers) => new Response(JSON.stringify(body), { status, headers });
   global.fetch = async (url, opt = {}) => {
@@ -34,7 +39,6 @@ function world({ price = "price_online", amount = 1200, mode = "payment", sessio
     }
     assert.equal(u.host, "api.stripe.com");
     const path = u.pathname.replace("/v1", "");
-    if (opt.method === "GET" && path.startsWith("/prices/")) return json(200, { active: true, type: "one_time", currency: "usd", unit_amount: amount });
     if (opt.method === "GET") {
       const holder = { id: mode === "payment" ? "pi_1" : "sub_1", metadata: { ...w.metadata }, status: "active", latest_charge: { refunded: false, disputed: false, ...charge } };
       return json(200, {
@@ -46,7 +50,6 @@ function world({ price = "price_online", amount = 1200, mode = "payment", sessio
     }
     const p = Object.fromEntries(new URLSearchParams(opt.body));
     w.posts.push({ path, p });
-    if (path === "/checkout/sessions") return json(200, { url: "https://checkout.stripe.com/x" });
     const key = opt.headers["Idempotency-Key"];
     if (key && w.seen.has(key)) return json(200, {}, { "Idempotent-Replayed": "true" });
     if (key) w.seen.set(key, true);
@@ -58,12 +61,17 @@ function world({ price = "price_online", amount = 1200, mode = "payment", sessio
 
 async function call(handler, req) {
   const out = { headers: {} };
-  const res = { setHeader(k, v) { out.headers[k] = v; }, status(s) { out.status = s; return res; }, json(b) { out.body = b; return res; } };
+  const res = { setHeader(k, v) { out.headers[k] = v; }, status(s) { out.status = s; return res; }, json(b) { out.body = b; return res; }, send(b) { out.body = b; return res; } };
   await handler({ headers: {}, query: {}, ...req }, res);
   return out;
 }
-const buy = (product = "online_test", origin = "https://preview.example.com") =>
-  call(checkout, { method: "POST", headers: { host: "preview.example.com", origin }, body: { product } });
+const buy = (product = "online_test", { origin = "https://preview.example.com", code } = {}) =>
+  call(checkout, { method: "POST", headers: { host: "preview.example.com", origin }, body: { product, code } });
+const enroll = async (code) => (await call(enrollment, { method: "POST", body: { code } })).body;
+const live = (extra) => ({
+  VERCEL_ENV: "production", STRIPE_LIVE_APPROVED: "true", STRIPE_SECRET_KEY: "sk_live_x",
+  ...Object.fromEntries(Object.keys(BASE).filter((k) => k.startsWith("CHECKOUT_URL_")).map((k) => [k, BASE[k].replace("test_", "")])), ...extra,
+});
 const status = (query) => call(orderStatus, { method: "GET", query });
 
 const sign = (raw, t = Math.floor(Date.now() / 1000), secret = "whsec_x") =>
@@ -75,7 +83,7 @@ async function hook({ sig, type = "checkout.session.completed", livemode = false
   return { status: r.status, body: await r.json() };
 }
 
-test.beforeEach(() => { setEnv(); console.error = () => {}; });
+test.beforeEach(() => { setEnv(); console.error = () => {}; console.warn = () => {}; });
 
 test("with no settings: no price, no credit offer, checkout and webhook closed", async () => {
   setEnv(Object.fromEntries(Object.keys(BASE).map((k) => [k, null])));
@@ -88,34 +96,61 @@ test("with no settings: no price, no credit offer, checkout and webhook closed",
   assert.equal((await status({ session_id: SID })).body.state, "unknown");
 });
 
-test("checkout stays closed when any single setting is missing", async () => {
-  for (const k of ["CHECKOUT_ENABLED", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "STRIPE_PRICE_ONLINE_TEST", "PRICE_ONLINE_TEST", "INTAKE_FORM_URL", "CAL_ONBOARDING_URL", "SENDER_API_TOKEN", "SENDER_PURCHASE_TEMPLATE"]) {
-    setEnv({ [k]: null }); const w = world();
-    assert.equal((await buy()).status, 503, k);
-    assert.equal(w.posts.length, 0, k);
+test("preview checkout needs its switch, link and price; production also needs all of fulfillment", async () => {
+  const opens = ["CHECKOUT_ENABLED", "CHECKOUT_URL_ONLINE_TEST", "PRICE_ONLINE_TEST"];
+  const fulfills = ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "STRIPE_PRICE_ONLINE_TEST", "INTAKE_FORM_URL", "CAL_ONBOARDING_URL", "SENDER_API_TOKEN", "SENDER_PURCHASE_TEMPLATE"];
+  for (const k of opens) { setEnv({ [k]: null }); assert.equal((await buy()).status, 503, k); }
+  for (const k of fulfills) { setEnv({ [k]: null }); assert.equal((await buy()).status, 200, k); }
+  setEnv(live());
+  assert.equal((await buy()).body.url, "https://buy.stripe.com/ONLINETEST");
+  for (const k of [...opens, ...fulfills]) { setEnv(live({ [k]: null })); assert.equal((await buy()).status, 503, k); }
+});
+
+test("sandbox links never open in production, and live links only open there once approved", async () => {
+  const testUrl = BASE.CHECKOUT_URL_ONLINE_TEST;
+  for (const env of [
+    live({ CHECKOUT_URL_ONLINE_TEST: testUrl }), live({ STRIPE_LIVE_APPROVED: null }), live({ STRIPE_SECRET_KEY: "sk_test_x" }),
+    { CHECKOUT_URL_ONLINE_TEST: "https://buy.stripe.com/abc" }, { CHECKOUT_URL_ONLINE_TEST: "https://evil.example/test_abc" },
+  ]) { setEnv(env); assert.equal((await buy()).status, 503, JSON.stringify(env)); }
+});
+
+test("only the online test is for sale without an enrollment code", async () => {
+  assert.equal((await buy()).body.url, BASE.CHECKOUT_URL_ONLINE_TEST);
+  for (const p of ["inperson_test", "nope", "__proto__"]) assert.equal((await buy(p)).status, 400, p);
+  for (const p of Object.keys(PRODUCTS).filter((id) => PRODUCTS[id].tier)) assert.equal((await buy(p)).status, 403, p);
+  assert.equal((await buy("online_test", { origin: "https://evil.example" })).status, 403);
+  const o = (await call(offersApi, { method: "GET" })).body;
+  assert.deepEqual(Object.keys(o.products), ["online_test", "inperson_test"]);
+  assert.equal(o.products.inperson_test.checkout, false);
+});
+
+test("an enrollment code unlocks only its own rate, and only while the spot is open", async () => {
+  const founding = makeCode("founding", 1), standard = makeCode("standard", 7);
+  const f = await enroll(founding);
+  assert.deepEqual(f.plans.map((p) => [p.id, p.price, p.firstTotal]), [["founding_4week", 225, 900], ["founding_full", 828, 828]]);
+  const s = await enroll(standard);
+  assert.deepEqual(s.plans.map((p) => [p.id, p.price, p.firstTotal]), [["standard_4week", 299, 1196], ["standard_full", 1100, 1100]]);
+  assert.equal((await buy("founding_full", { code: founding })).body.url, BASE.CHECKOUT_URL_FOUNDING_FULL + "?client_reference_id=" + founding);
+  assert.equal((await buy("founding_full", { code: standard })).status, 403);
+  assert.equal((await enroll(makeCode("founding", 2))).state, "used");
+  assert.equal((await buy("founding_full", { code: makeCode("founding", 2) })).status, 403);
+  for (const bad of [undefined, "", "founding-1", founding.replace("founding-1", "founding-3"), standard.replace("standard", "founding"), makeCode("founding", 6), { a: 1 }]) {
+    assert.equal((await enroll(bad)).state, "invalid");
   }
+  setEnv({ ENROLL_SECRET: null });
+  assert.equal((await enroll(founding)).state, "invalid");
 });
 
-test("a live key is refused on previews and until approved; a test key is refused in production", async () => {
-  for (const extra of [
-    { STRIPE_SECRET_KEY: "sk_live_x" },
-    { STRIPE_SECRET_KEY: "sk_live_x", STRIPE_LIVE_APPROVED: "true" },
-    { STRIPE_SECRET_KEY: "sk_live_x", VERCEL_ENV: "production" },
-    { VERCEL_ENV: "production" },
-  ]) { setEnv(extra); world(); assert.equal((await buy()).status, 503); }
-});
-
-test("checkout opens for the online test only, at the price shown on the site", async () => {
-  let w = world();
-  const ok = await buy();
-  assert.equal(ok.status, 200);
-  assert.equal(w.posts[0].p["line_items[0][price]"], "price_online");
-  assert.equal(w.posts[0].p.success_url, "https://preview.example.com/purchase/confirmed/?session_id={CHECKOUT_SESSION_ID}");
-  for (const p of ["inperson_test", "coaching", "nope", "__proto__"]) assert.equal((await buy(p)).status, 400, p);
-  assert.equal((await buy("online_test", "https://evil.example")).status, 403);
-  w = world({ amount: 1300 });
-  assert.equal((await buy()).status, 502);
-  assert.equal(w.posts.length, 0);
+test("the sandbox page exists on previews and not in production", async () => {
+  const p = await call(sandbox, { method: "GET" });
+  assert.equal(p.status, 200);
+  for (const id of Object.keys(PRODUCTS)) assert.ok(p.body.includes(BASE["CHECKOUT_URL_" + PRODUCTS[id].key]), id);
+  assert.ok(p.body.includes("SANDBOX TESTING ONLY"));
+  assert.ok(!/sk_test_x|whsec_x|test-secret|cal\.example/.test(p.body));
+  setEnv({ VERCEL_ENV: "production" });
+  const live404 = await call(sandbox, { method: "GET" });
+  assert.equal(live404.status, 404);
+  assert.ok(!live404.body.includes("stripe"));
 });
 
 test("webhook refuses bad, old and missing signatures", async () => {
@@ -160,7 +195,7 @@ test("a refused email is retried; an unclear one is never sent twice", async () 
 test("unpaid, refunded, disputed, foreign or wrong-mode orders are never fulfilled or shown links", async () => {
   for (const o of [
     { session: { payment_status: "unpaid" } }, { session: { status: "open" } }, { session: { livemode: true } },
-    { charge: { refunded: true } }, { charge: { disputed: true } }, { price: "price_other" }, { price: "price_coach1" },
+    { charge: { refunded: true } }, { charge: { disputed: true } }, { price: "price_other" }, { price: "price_f4" },
   ]) {
     const w = world(o);
     await hook();
@@ -180,12 +215,26 @@ test("private links appear only for a verified payment, and opening the page ful
   assert.equal((await status({ session_id: "../prices" })).body.state, "unknown");
 });
 
-test("a coaching subscription is recognized and fulfilled once", async () => {
-  const w = world({ price: "price_coach2", mode: "subscription" });
-  assert.equal((await hook()).body.result, "sent");
-  assert.equal((await hook()).body.result, "already");
-  assert.equal(w.emails.length, 1);
-  assert.equal(w.emails[0].variables.package_name, "Online Coaching");
+test("coaching is fulfilled once, whether paid every four weeks or in full", async () => {
+  for (const [price, mode, tier, name] of [["price_s4", "subscription", "standard", "Standard Online Coaching"], ["price_ff", "payment", "founding", "Founding Athlete Online Coaching"]]) {
+    const w = world({ price, mode, session: { client_reference_id: makeCode(tier, 1) } });
+    assert.equal((await hook()).body.result, "sent");
+    assert.equal((await hook()).body.result, "already");
+    assert.equal(w.emails.length, 1);
+    assert.equal(w.emails[0].variables.package_name, name);
+    setEnv({ FOUNDING_OPEN_SPOTS: "" }); // closing the spot must not lock out someone who paid
+    assert.equal((await status({ session_id: SID })).body.state, "paid");
+    setEnv();
+  }
+});
+
+test("a coaching payment without a matching enrollment link is held for Zac", async () => {
+  for (const ref of [null, "founding-1-" + "0".repeat(32), makeCode("standard", 1)]) {
+    const w = world({ price: "price_ff", session: { client_reference_id: ref } });
+    assert.equal((await hook()).body.result, "needs_review");
+    assert.equal(w.emails.length + w.posts.length, 0);
+    assert.deepEqual((await status({ session_id: SID })).body, { state: "review" });
+  }
 });
 
 test("the sample layout has no links and does not exist in production", async () => {

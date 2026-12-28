@@ -9,8 +9,8 @@ module.exports = function handler(req, res) {
   }
   const products = {};
   for (const id of Object.keys(PRODUCTS)) {
-    if (!PRODUCTS[id].displayPrice) continue;
-    products[id] = { price: displayPrice(id), checkout: PRODUCTS[id].selfServe && missingFor(id).length === 0 };
+    if (PRODUCTS[id].tier) continue; // coaching checkout opens only from an enrollment link
+    products[id] = { price: displayPrice(id), checkout: PRODUCTS[id].access === "public" && missingFor(id).length === 0 };
   }
   res.setHeader("Cache-Control", "public, max-age=0, s-maxage=300");
   return res.status(200).json({

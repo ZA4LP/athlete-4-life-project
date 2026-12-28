@@ -21,6 +21,7 @@ module.exports = async function handler(req, res) {
     const order = await lookupOrder(sessionId);
     if (order && order.pending) return res.status(200).json({ state: "pending" });
     if (!order || !order.paid) return res.status(200).json({ state: "unknown" });
+    if (order.review) return res.status(200).json({ state: "review" });
     return res.status(200).json(Object.assign({ state: "paid" }, publicPart(order.product), {
       intakeUrl: httpsUrl("INTAKE_FORM_URL"),
       bookingUrl: httpsUrl(PRODUCTS[order.product].bookingUrl),

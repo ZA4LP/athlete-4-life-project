@@ -1,5 +1,5 @@
 // Verified Stripe orders: look one up, and fulfill it once.
-const { PRODUCTS, env, productForPrice, stripeKey, isLiveKey, siteUrl } = require("./offers.js");
+const { PRODUCTS, env, productForPrice, readCode, stripeKey, isLiveKey, siteUrl } = require("./offers.js");
 
 const API = "https://api.stripe.com/v1";
 const SESSION_RE = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/;
@@ -43,8 +43,12 @@ async function lookupOrder(sessionId) {
   const ended = !!s.subscription && !["active", "trialing"].includes(s.subscription.status);
   const settled = s.status === "complete" && s.payment_status === "paid";
 
+  // Coaching has to come from an enrollment link for the same rate. Anything else waits for Zac.
+  const { tier } = PRODUCTS[product];
+  const who = tier ? readCode(s.client_reference_id) : null;
+
   return {
-    id: s.id, product, holder,
+    id: s.id, product, holder, review: !!tier && (!who || who.tier !== tier),
     paid: settled && !!holder && !reversed && !ended,
     pending: s.status === "complete" && s.payment_status === "unpaid",
     email: (s.customer_details && s.customer_details.email) || "",
@@ -92,11 +96,15 @@ async function sendPurchaseEmail(order) {
 // unclear whether the email went out, the claim stays, so nothing is sent twice: Stripe
 // shows the event as failing and Zac checks by hand.
 //
-// Returns "sent", "already", "not_paid" or "not_ours". Throws when Stripe should retry.
+// Returns "sent", "already", "needs_review", "not_paid" or "not_ours". Throws when Stripe should retry.
 async function fulfillOrder(sessionId) {
   const order = await lookupOrder(sessionId);
   if (!order) return "not_ours";
   if (!order.paid) return "not_paid";
+  if (order.review) {
+    console.warn("stripe-webhook: coaching payment without a matching enrollment link, check it in Stripe");
+    return "needs_review";
+  }
 
   const meta = order.holder.metadata;
   if (meta.a4l_fulfillment === "sent") return "already";

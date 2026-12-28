@@ -42,6 +42,7 @@
     fetch('/api/order-status?'+q.toString()).then(function(r){return r.json();}).then(function(o){
       if(o.state==='paid'||o.state==='sample'){ head('You’re','in.',o.name+(o.state==='paid'?': payment confirmed. I also emailed you a link back to this page.':': this is what a buyer sees once Stripe confirms the payment.')); showNext(o,o.state==='sample'); return; }
       if(o.state==='pending'){ head('Payment','processing.','Your bank is still confirming the payment. I’ll email your next steps as soon as it clears.'); return; }
+      if(o.state==='review'){ head('Payment','received.','I’m checking your enrollment now, and I’ll email your next steps myself.'); return; }
       if(o.state==='error' && ++tries<3){ setTimeout(check,2500); return; }
       unsure();
     }).catch(function(){ if(++tries<3) setTimeout(check,2500); else unsure(); });
