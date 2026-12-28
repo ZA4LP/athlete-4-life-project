@@ -16,6 +16,7 @@ function setup(t, contacts = {}, opts = {}) {
   Object.assign(process.env, ENV, opts.env);
   t.after(() => { global.fetch = realFetch; process.env = saved; });
   t.mock.method(console, "error", () => {});
+  t.mock.method(console, "log", () => {});
   const json = (status, body) => new Response(JSON.stringify(body), { status });
   global.fetch = async (url, o) => {
     const path = String(url).replace("https://api.sender.net/v2", "");

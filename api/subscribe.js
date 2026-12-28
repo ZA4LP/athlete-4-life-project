@@ -101,7 +101,11 @@ async function enroll(token, lead) {
   }
   const status = String(sub.status.email).toLowerCase().replace(/[^a-z]/g, "");
   const neverOptedIn = status === "nonsubscribed";
-  if ((status !== "active" && !neverOptedIn) || OPTED_OUT_RE.test(sub.status.temail || "")) return "existing";
+  if ((status !== "active" && !neverOptedIn) || OPTED_OUT_RE.test(sub.status.temail || "")) {
+    // Statuses only: no address.
+    console.log("subscribe: left alone, status", JSON.stringify(sub.status));
+    return "existing";
+  }
   if (neverOptedIn) profile.subscriber_status = "ACTIVE";
 
   // Set their details (and make a first opt-in active) without triggering automations.
