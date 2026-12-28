@@ -1,8 +1,9 @@
 // POST /api/checkout { product, code? }: where to send a buyer to pay.
 // The browser only names a product. Coaching also needs a valid enrollment code for that rate.
-const { PRODUCTS, checkoutUrl, readCode, spotOpen, missingFor } = require("./_lib/offers.js");
+const { PRODUCTS, checkoutUrl, readCode, missingFor } = require("./_lib/offers.js");
+const { spotFree } = require("./_lib/orders.js");
 
-module.exports = function handler(req, res) {
+module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -18,11 +19,15 @@ module.exports = function handler(req, res) {
   }
   const product = Object.prototype.hasOwnProperty.call(PRODUCTS, body.product) ? PRODUCTS[body.product] : null;
   if (!product || product.access === "private") return res.status(400).json({ ok: false, error: "product" });
-  if (product.access === "enroll") {
-    const who = readCode(body.code);
-    if (!who || who.tier !== product.tier || !spotOpen(who)) return res.status(403).json({ ok: false, error: "code" });
-  }
+  const who = product.access === "enroll" ? readCode(body.code) : null;
+  if (product.access === "enroll" && (!who || who.tier !== product.tier)) return res.status(403).json({ ok: false, error: "code" });
   if (missingFor(body.product).length) return res.status(503).json({ ok: false, error: "closed" });
+  try {
+    if (who && !(await spotFree(who))) return res.status(403).json({ ok: false, error: "used" });
+  } catch (e) {
+    console.error("checkout:", e.message);
+    return res.status(502).json({ ok: false, error: "stripe" });
+  }
 
   // Stripe stores the reference with the payment, and fulfillment checks it again.
   const ref = product.access === "enroll" ? "?client_reference_id=" + body.code : "";

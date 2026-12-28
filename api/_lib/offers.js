@@ -9,22 +9,24 @@
 // Environment variables (Vercel > Project > Settings > Environment Variables, then redeploy):
 //   CHECKOUT_URL_ONLINE_TEST, CHECKOUT_URL_INPERSON_TEST, CHECKOUT_URL_FOUNDING_4WEEK,
 //   CHECKOUT_URL_FOUNDING_FULL, CHECKOUT_URL_STANDARD_4WEEK, CHECKOUT_URL_STANDARD_FULL
-//                                            the six Stripe Payment Links
+//                                            the six Stripe Payment Links. If a link is ever
+//                                            replaced, put the new one first and keep the old one after
+//                                            a comma, so earlier buyers' confirmation pages still work.
 //   PRICE_ONLINE_TEST, PRICE_INPERSON_TEST   whole US dollars shown on the site. Not set = no price shown.
 //   CREDIT_OFFER_ENABLED                     "true" shows the credit offer below. Anything else hides it.
 //   CHECKOUT_ENABLED                         "true" opens checkout. Anything else keeps it closed.
 //   ENROLL_SECRET                            long random text that signs enrollment links (scripts/enroll-link.js)
-//   FOUNDING_OPEN_SPOTS                      founding spots still open, such as "1,2,3,4,5". Remove a number once it is used.
+//   FOUNDING_OPEN_SPOTS                      founding spots offered, such as "1,2,3,4,5". Remove a number to close it
+//                                            by hand. Paid spots close on their own (api/_lib/orders.js).
 //   STRIPE_LIVE_APPROVED                     "true" is also needed before live links or a live key are accepted
 //   STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET
-//   STRIPE_PRICE_...                         the Stripe price ID (price_...) behind each link, same endings as above
 //   INTAKE_FORM_URL                          health screening + waiver form, required before testing
 //   CAL_ONBOARDING_URL, CAL_INPERSON_URL     private booking links, shown only after a verified payment
 //   SENDER_API_TOKEN                         already set (quiz results email)
 //   SENDER_PURCHASE_TEMPLATE                 Sender transactional template for the purchase email
 //
-// Going from sandbox to live is one deliberate change: put the live links, live key, live
-// webhook secret and live price IDs in Production, then set STRIPE_LIVE_APPROVED and
+// Going from sandbox to live is one deliberate change: put the live links, live key and
+// live webhook secret in Production, then set STRIPE_LIVE_APPROVED and
 // CHECKOUT_ENABLED to "true" there. Sandbox links are refused in Production, and live links
 // are refused everywhere else, so a value in the wrong place closes checkout.
 const crypto = require("node:crypto");
@@ -88,18 +90,16 @@ function displayPrice(id) {
   return /^[1-9]\d{0,4}$/.test(v) ? Number(v) : null;
 }
 
-function stripePrices(id) {
-  return env("STRIPE_PRICE_" + PRODUCTS[id].key).split(",").map((s) => s.trim()).filter((s) => /^price_\w+$/.test(s));
-}
-
 const liveApproved = () => isProduction() && env("STRIPE_LIVE_APPROVED") === "true";
 
-// The Stripe Payment Link for a product, or "" when it must not be used here.
-function checkoutUrl(id) {
-  const m = /^https:\/\/buy\.stripe\.com\/(test_)?[A-Za-z0-9]+$/.exec(env("CHECKOUT_URL_" + PRODUCTS[id].key));
-  if (!m) return "";
-  return (m[1] ? !isProduction() : liveApproved()) ? m[0] : "";
+// The Stripe Payment Links that may be used here for a product, newest first.
+function checkoutUrls(id) {
+  return env("CHECKOUT_URL_" + PRODUCTS[id].key).split(",").map((s) => s.trim()).filter((url) => {
+    const m = /^https:\/\/buy\.stripe\.com\/(test_)?[A-Za-z0-9]+$/.exec(url);
+    return !!m && (m[1] ? !isProduction() : liveApproved());
+  });
 }
+const checkoutUrl = (id) => checkoutUrls(id)[0] || "";
 
 // Enrollment links. A code looks like founding-3-<signature> or standard-12-<signature>. It also
 // travels with the payment, so a coaching payment made without a real code is held for Zac.
@@ -121,8 +121,17 @@ function spotOpen(who) {
   return who.tier === "standard" || env("FOUNDING_OPEN_SPOTS").split(",").map((s) => s.trim()).includes(String(who.number));
 }
 
-function productForPrice(priceId) {
-  return Object.keys(PRODUCTS).find((id) => stripePrices(id).includes(priceId)) || null;
+// Which product a Payment Link sells. A payment made through any other link is not ours.
+function productForLink(url) {
+  return Object.keys(PRODUCTS).find((id) => checkoutUrls(id).includes(url)) || null;
+}
+
+// Does what Stripe charges match what the site says? Catches a price edited in only one place.
+function priceMatches(id, price) {
+  const recurring = price && price.recurring;
+  return !!price && price.currency === "usd" && price.unit_amount === displayPrice(id) * 100 && (PRODUCTS[id].mode === "subscription"
+    ? !!recurring && recurring.interval === "week" && recurring.interval_count === 4
+    : !recurring);
 }
 
 // The Stripe key, or "" when it must not be used here:
@@ -140,7 +149,6 @@ function missingForFulfillment(id) {
   const missing = [];
   if (!stripeKey()) missing.push("STRIPE_SECRET_KEY");
   if (!env("STRIPE_WEBHOOK_SECRET")) missing.push("STRIPE_WEBHOOK_SECRET");
-  if (!stripePrices(id).length) missing.push("STRIPE_PRICE_" + PRODUCTS[id].key);
   if (!httpsUrl("INTAKE_FORM_URL")) missing.push("INTAKE_FORM_URL");
   if (!httpsUrl(PRODUCTS[id].bookingUrl)) missing.push(PRODUCTS[id].bookingUrl);
   if (!env("SENDER_API_TOKEN")) missing.push("SENDER_API_TOKEN");
@@ -159,12 +167,13 @@ function missingFor(id) {
   return isProduction() ? missing.concat(missingForFulfillment(id)) : missing;
 }
 
-// This deployment's own address. Never taken from the request.
+// This site's own address: on previews, the branch address that stays the same between
+// deployments. Never taken from the request.
 function siteUrl() {
-  return isProduction() ? "https://www.athlete4lifeproject.com" : "https://" + env("VERCEL_URL");
+  return isProduction() ? "https://www.athlete4lifeproject.com" : "https://" + (env("VERCEL_BRANCH_URL") || env("VERCEL_URL"));
 }
 
 module.exports = {
-  PRODUCTS, CREDIT_OFFER, env, httpsUrl, isProduction, displayPrice, productForPrice, checkoutUrl,
+  PRODUCTS, CREDIT_OFFER, env, httpsUrl, isProduction, displayPrice, productForLink, priceMatches, checkoutUrl,
   makeCode, readCode, spotOpen, stripeKey, isLiveKey, missingFor, missingForFulfillment, siteUrl,
 };

@@ -11,6 +11,7 @@
 .a4l-pay :is(ol,ul):not(.grid){margin:0;padding-left:24px;font-size:18px;line-height:1.5;color:var(--a4l-text-2)}
 .a4l-pay :is(ol,ul):not(.grid) li{padding:5px 0}
 .a4l-pay code{font-family:var(--a4l-font-mono);font-size:15px}
+.a4l-pay .url{overflow-wrap:anywhere}
 .a4l-pay .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 .a4l-pay .grid>li{background:var(--a4l-surface);border-top:4px solid var(--a4l-vivid-purple);padding:24px 22px;display:flex;flex-direction:column;gap:12px}
 .a4l-pay .price{font-family:var(--a4l-font-head);font-weight:800;font-size:42px;line-height:1.05;color:#fff}

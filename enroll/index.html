@@ -62,6 +62,7 @@
   window.addEventListener('hashchange',function(){ location.reload(); });
   if(!code){ noLink('This link','isn’t complete.','You need the personal link I send after your free call.'); return; }
   post('/api/enrollment',{code:code}).then(function(o){
+    if(o.state==='error') throw new Error('stripe');
     if(o.state==='used'){ noLink('This spot','is taken.','This enrollment link has already been used. Email me if that looks wrong.'); return; }
     if(o.state!=='ok'){ noLink('This link','didn’t work.','Check that you opened the full link I sent you, or email me for a new one.'); return; }
     $('sandbox').hidden=!o.sandbox;

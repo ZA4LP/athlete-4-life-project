@@ -15,11 +15,12 @@
 <h1 class="a4l-display" id="title">Checking your <span>payment.</span></h1>
 <p id="msg">One moment while I confirm it with Stripe.</p>
 </div>
+<p class="tag" id="sample" hidden></p>
 <div id="next" hidden>
-<p class="tag" id="sample" hidden>Sample layout for review. No payment was made.</p>
 <h2>What happens next</h2>
 <ol id="steps"></ol>
 <p class="btns"><a class="btn" id="intake" target="_blank" rel="noopener noreferrer">Start screening and waiver</a><a class="btn line" id="book" target="_blank" rel="noopener noreferrer"></a></p>
+<p id="nointake" hidden>I’ll send you your health screening and waiver myself.</p>
 <p>Please don’t start any physical testing until I’ve reviewed your screening and waiver.</p>
 </div>
 <p>Questions? Email <a href="mailto:zac@athlete4lifeproject.com">zac@athlete4lifeproject.com</a>.</p>
@@ -31,16 +32,18 @@
   function head(a,b,msg){ $('title').textContent=a+' '; var s=document.createElement('span'); s.textContent=b; $('title').appendChild(s); $('msg').textContent=msg; }
   function link(id,url,sample){ var a=$(id); if(url){ a.href=url; } else if(sample){ a.setAttribute('aria-disabled','true'); } else { a.hidden=true; } }
   function unsure(){ head('We can’t confirm','this payment.','If you were charged, you have an email receipt. Send it to me and I’ll sort it out. If you didn’t finish checkout, nothing was charged.'); }
+  function tag(t){ $('sample').textContent=t; $('sample').hidden=!t; }
   function showNext(o,sample){
-    $('sample').hidden=!sample;
     o.steps.forEach(function(t){ var li=document.createElement('li'); li.textContent=t; $('steps').appendChild(li); });
     $('book').textContent=o.bookingLabel;
     link('intake',o.intakeUrl,sample); link('book',o.bookingUrl,sample);
+    $('nointake').hidden=!!o.intakeUrl||sample;
     $('next').hidden=false;
   }
   function check(){
     fetch('/api/order-status?'+q.toString()).then(function(r){return r.json();}).then(function(o){
-      if(o.state==='paid'||o.state==='sample'){ head('You’re','in.',o.name+(o.state==='paid'?': payment confirmed. I also emailed you a link back to this page.':': this is what a buyer sees once Stripe confirms the payment.')); showNext(o,o.state==='sample'); return; }
+      tag(o.state==='sample'?'Sample layout for review. No payment was made.':o.sandbox?'Sandbox test. No real money moved.':'');
+      if(o.state==='paid'||o.state==='sample'){ head('You’re','in.',o.name+(o.state==='paid'?': payment confirmed. '+(o.emailed?'I also emailed you a link back to this page.':'Bookmark this page so you can come back to your next steps.'):': this is what a buyer sees once Stripe confirms the payment.')); showNext(o,o.state==='sample'); return; }
       if(o.state==='pending'){ head('Payment','processing.','Your bank is still confirming the payment. I’ll email your next steps as soon as it clears.'); return; }
       if(o.state==='review'){ head('Payment','received.','I’m checking your enrollment now, and I’ll email your next steps myself.'); return; }
       if(o.state==='error' && ++tries<3){ setTimeout(check,2500); return; }
