@@ -22,7 +22,7 @@
   <ul>
     <li><strong>Your Comeback Test is included.</strong> Please don’t buy one separately.</li>
     <li>Your first commitment is 16 weeks.</li>
-    <li>Stay enrolled and you keep this price. If you cancel and come back later, you’ll pay the price at that time.</li>
+    <li>Stay enrolled and you keep this price. If you stop and come back later, you’ll pay the price at that time.</li>
     <li>You’ll complete a health screening and waiver before any physical testing.</li>
   </ul>
 </div>
@@ -45,7 +45,7 @@
       li.appendChild(el('p','After that, coaching continues at '+usd(p.price)+' every four weeks until you cancel under your coaching agreement. Over a full year, that’s 13 payments.'));
     } else {
       li.appendChild(el('p',usd(other.firstTotal-p.price)+' less than four payments.'));
-      li.appendChild(el('p','Covers your first 16 weeks. It doesn’t renew on its own.'));
+      li.appendChild(el('p','Covers your first 16 weeks. In week 14, you choose what’s next at this same rate: another 16 weeks for '+usd(p.price)+', or '+usd(other.price)+' every four weeks. Nothing renews unless you choose it.'));
     }
     var b=el('button','Continue to checkout','btn'); b.type='button';
     b.setAttribute('aria-label','Continue to checkout, '+(p.recurring?'pay every four weeks':'pay in full'));
