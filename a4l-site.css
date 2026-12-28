@@ -122,12 +122,13 @@ html.hv-book .hero-ctas .cta-book{background:var(--a4l-vivid-purple)!important;b
 .weeks-t li:before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;background:var(--a4l-vapor)}
 .weeks-t li:after{content:"";position:absolute;left:5px;top:19px;bottom:-5px;width:4px;background:var(--a4l-vivid-purple)}
 .weeks-t li:last-child{padding-bottom:0}.weeks-t li:last-child:after{display:none}
+.weeks-t .next:before{background:transparent;box-shadow:inset 0 0 0 3px var(--a4l-vapor)}.weeks-t li:nth-last-child(2):after{background:repeating-linear-gradient(var(--dir,180deg),var(--a4l-vivid-purple) 0 8px,transparent 8px 14px)}
 .weeks-t b{display:block;font-family:var(--a4l-font-mono);font-size:14px;color:var(--a4l-vapor)}
 .weeks-t strong{display:block;font-weight:800;font-stretch:108%;font-size:18px;line-height:1.25}
 .weeks-t span{font-size:16px;color:var(--a4l-text-2);line-height:1.35;display:block}
 .weeks>p{font-size:16px;color:var(--a4l-text-2)}
 .weeks>p a{color:var(--a4l-vapor)!important}
-@media(min-width:820px){.weeks-t{grid-template-columns:4fr 4fr 8fr 5fr}.weeks-t li{padding:30px 18px 0 0}.weeks-t li:before{top:0}.weeks-t li:after{left:14px;right:0;top:5px;bottom:auto;width:auto;height:4px}}
+@media(min-width:820px){.weeks-t{--dir:90deg;grid-template-columns:4fr 4fr 6fr 5fr 4fr}.weeks-t li{padding:30px 18px 0 0}.weeks-t li:before{top:0}.weeks-t li:after{left:14px;right:0;top:5px;bottom:auto;width:auto;height:4px}}
 
 /* 5. Online coaching */
 .loop{display:grid;grid-template-columns:1fr;gap:0}
