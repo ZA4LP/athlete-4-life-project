@@ -15,11 +15,11 @@
 //
 // Setup (Vercel > Project > Settings > Environment Variables), then redeploy:
 //   SENDER_API_TOKEN       same token send-results.js uses (never put it in code)
-//   SENDER_LEADS_GROUP_ID  ID of the group "A4L | Athlete Score Leads"
 //   SENDER_ALLOWED_TO      optional test list, same as send-results.js
-// If the token or group ID is missing, nobody is enrolled and the lead email says so.
+// If the token is missing, nobody is enrolled and the lead email says so.
 
 const API = "https://api.sender.net/v2";
+const GROUP_ID = "aAxxZ7"; // A4L | Athlete Score Leads
 // Sender custom field codes (Subscribers > Fields).
 const FIELDS = {
   score: "{$athlete_score}", // number
@@ -56,12 +56,12 @@ const cleanName = (v) => clean(v, /[^\p{L}\p{M} '.\-]/gu, 40);
 const cleanText = (v) => clean(v, /[^\p{L}\p{M}\p{N} '.,&/_()\-]/gu, 80);
 
 // Returns "added" (new to the group) or "existing" (refreshed, or opted out and left alone); throws if Sender fails.
-async function enroll(cfg, lead) {
+async function enroll(token, lead) {
   const signal = AbortSignal.timeout(DEADLINE_MS);
   const call = (method, path, body) => fetch(API + path, {
     method,
     headers: {
-      Authorization: "Bearer " + cfg.token,
+      Authorization: "Bearer " + token,
       "Content-Type": "application/json",
       Accept: "application/json",
     },
@@ -86,7 +86,7 @@ async function enroll(cfg, lead) {
 
   if (found.status === 404) {
     await must("create", call("POST", "/subscribers",
-      Object.assign({ email: lead.email, groups: [cfg.group], trigger_automation: true }, profile)));
+      Object.assign({ email: lead.email, groups: [GROUP_ID], trigger_automation: true }, profile)));
     return "added";
   }
 
@@ -100,9 +100,9 @@ async function enroll(cfg, lead) {
   // This runs before joining the group, so an automation that starts on joining
   // already sees the new values.
   await must("update", call("PATCH", who, Object.assign({ trigger_automation: false }, profile)));
-  if (sub.subscriber_tags.some((g) => g && g.id === cfg.group)) return "existing";
+  if (sub.subscriber_tags.some((g) => g && g.id === GROUP_ID)) return "existing";
 
-  const added = await must("group", call("POST", "/subscribers/groups/" + cfg.group,
+  const added = await must("group", call("POST", "/subscribers/groups/" + GROUP_ID,
     { subscribers: [lead.email], trigger_automation: true }));
   const missing = added.message && added.message.non_existing_subscribers;
   if (Array.isArray(missing) && missing.length) throw new Error("group not added");
@@ -135,8 +135,8 @@ module.exports = async function handler(req, res) {
   if (LIMITERS.indexOf(body.limiter) === -1) return res.status(400).json({ ok: false, error: "limiter" });
   if (TIERS.indexOf(body.tier) === -1) return res.status(400).json({ ok: false, error: "tier" });
 
-  const cfg = { token: process.env.SENDER_API_TOKEN, group: String(process.env.SENDER_LEADS_GROUP_ID || "").trim() };
-  if (!cfg.token || !/^[A-Za-z0-9]+$/.test(cfg.group)) return res.status(200).json({ ok: false, error: "not configured" });
+  const token = process.env.SENDER_API_TOKEN;
+  if (!token) return res.status(200).json({ ok: false, error: "not configured" });
 
   const allowed = (process.env.SENDER_ALLOWED_TO || "")
     .split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
@@ -151,7 +151,7 @@ module.exports = async function handler(req, res) {
 
   let job = running.get(email);
   if (!job) {
-    job = enroll(cfg, {
+    job = enroll(token, {
       email, score, tier: body.tier, limiter: body.limiter,
       name: cleanName(body.name), sport: cleanText(body.sport), source: cleanText(body.source),
     }).finally(() => running.delete(email));

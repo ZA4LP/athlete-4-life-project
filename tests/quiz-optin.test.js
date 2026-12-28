@@ -2,9 +2,8 @@
 const test = require("node:test");
 const assert = require("node:assert");
 
-const GROUP = "grp123";
-const ENV = {
-  SENDER_API_TOKEN: "test-token", SENDER_LEADS_GROUP_ID: GROUP, };
+const GROUP = "aAxxZ7";
+const ENV = { SENDER_API_TOKEN: "test-token" };
 const LEAD = { marketing_optin: true, name: "Sam", email: "Sam@Example.com", score: 57, tier: "On the bench",
   limiter: "Power", sport: "Basketball", source: "ig" };
 
@@ -108,7 +107,7 @@ test("Sender errors stop safely", async (t) => {
 });
 
 test("missing setup, test list and other sites: Sender is never contacted", async (t) => {
-  for (const env of [{ SENDER_LEADS_GROUP_ID: "" }, { SENDER_API_TOKEN: "" }, { SENDER_LEADS_GROUP_ID: "bad id/" }, { SENDER_ALLOWED_TO: "zac@example.com" }]) {
+  for (const env of [{ SENDER_API_TOKEN: "" }, { SENDER_ALLOWED_TO: "zac@example.com" }]) {
     const s = setup(t, {}, { env });
     assert.equal((await s.subscribe(LEAD)).body.ok, false);
     assert.equal(s.calls.length, 0);
@@ -118,8 +117,10 @@ test("missing setup, test list and other sites: Sender is never contacted", asyn
   assert.equal(s.calls.length, 0);
 });
 
-test("results email and guide still go out when enrollment is not set up", async (t) => {
-  const s = setup(t, {}, { env: { SENDER_LEADS_GROUP_ID: "" } });
+test("results email and guide still go out when enrollment fails", async (t) => {
+  const s = setup(t, {}, { fail: "GET" });
+  assert.equal((await s.subscribe(LEAD)).body.ok, false);
+  s.calls.length = 0;
   assert.equal((await s.results(LEAD)).body.ok, true);
   assert.equal(s.calls.length, 1);
   assert.equal(s.calls[0].key, "POST /message/bWWwZQ/send");
