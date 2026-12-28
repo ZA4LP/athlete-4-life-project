@@ -297,7 +297,7 @@ $("lead-form").onsubmit = function(e){
       .then(function(j){
         clearTimeout(t);
         if(j.ok && j.result === "added") return "ADDED to A4L | Athlete Score Leads in Sender";
-        if(j.ok) return "NO CHANGE - already in the Sender group, or opted out before. Do not re-add an unsubscribed contact";
+        if(j.ok) return "NO NEW ENROLLMENT - already in the Sender group (details refreshed), or opted out before (left alone). Do not re-add an unsubscribed contact";
         return "NOT ADDED (" + (j.error || "unknown") + ") - " + byHand;
       })
       .catch(function(){ clearTimeout(t); return "NOT CONFIRMED (timeout or network) - check Sender, then " + byHand; });

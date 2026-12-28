@@ -4,10 +4,7 @@ const assert = require("node:assert");
 
 const GROUP = "grp123";
 const ENV = {
-  SENDER_API_TOKEN: "test-token", SENDER_LEADS_GROUP_ID: GROUP,
-  SENDER_FIELD_SCORE: "{$athlete_score}", SENDER_FIELD_TIER: "{$tier}", SENDER_FIELD_LIMITER: "{$limiter}",
-  SENDER_FIELD_SPORT: "sport", SENDER_FIELD_SOURCE: "{$lead_source}",
-};
+  SENDER_API_TOKEN: "test-token", SENDER_LEADS_GROUP_ID: GROUP, };
 const LEAD = { marketing_optin: true, name: "Sam", email: "Sam@Example.com", score: 57, tier: "On the bench",
   limiter: "Power", sport: "Basketball", source: "ig" };
 
@@ -70,11 +67,15 @@ test("unchecked: Sender is never contacted, even if the flag is only truthy", as
   assert.equal(s.calls.length, 0);
 });
 
-test("repeat: second and simultaneous submissions enroll once", async (t) => {
+test("repeat: simultaneous submissions enroll once; a retake only refreshes details", async (t) => {
   const s = setup(t);
   await Promise.all([s.subscribe(LEAD), s.subscribe(LEAD)]);
-  assert.equal((await s.subscribe(LEAD)).body.result, "no_change");
   assert.equal(writes(s).length, 1);
+  assert.equal((await s.subscribe(Object.assign({}, LEAD, { score: 80, tier: "Starter" }))).body.result, "existing");
+  assert.deepEqual(writes(s).map((c) => c.key), ["POST /subscribers", "PATCH /subscribers/sam%40example.com"]);
+  assert.equal(writes(s)[1].body.trigger_automation, false);
+  assert.equal(writes(s)[1].body.fields["{$athlete_score}"], 80);
+  assert.ok(!("groups" in writes(s)[1].body));
 });
 
 test("previously unsubscribed, bounced, spam or not subscribed: nothing is written", async (t) => {
@@ -82,7 +83,7 @@ test("previously unsubscribed, bounced, spam or not subscribed: nothing is writt
     ["spam_reported", "active"], ["non_subscribed", "active"], [undefined, "active"]]) {
     for (const tags of [[], [GROUP]]) {
       const s = setup(t, contact(email, temail, tags));
-      assert.equal((await s.subscribe(LEAD)).body.result, "no_change");
+      assert.equal((await s.subscribe(LEAD)).body.result, "existing");
       assert.equal(writes(s).length, 0);
     }
   }
@@ -107,7 +108,7 @@ test("Sender errors stop safely", async (t) => {
 });
 
 test("missing setup, test list and other sites: Sender is never contacted", async (t) => {
-  for (const env of [{ SENDER_LEADS_GROUP_ID: "" }, { SENDER_FIELD_TIER: "" }, { SENDER_FIELD_SPORT: "bad code!" }, { SENDER_ALLOWED_TO: "zac@example.com" }]) {
+  for (const env of [{ SENDER_LEADS_GROUP_ID: "" }, { SENDER_API_TOKEN: "" }, { SENDER_LEADS_GROUP_ID: "bad id/" }, { SENDER_ALLOWED_TO: "zac@example.com" }]) {
     const s = setup(t, {}, { env });
     assert.equal((await s.subscribe(LEAD)).body.ok, false);
     assert.equal(s.calls.length, 0);

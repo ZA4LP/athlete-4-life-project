@@ -9,21 +9,25 @@
 //   - Looks the address up first. Anyone unsubscribed, bounced, marked as spam or
 //     otherwise not active is left alone. This never sends a subscriber status, so
 //     it can't resubscribe anyone.
-//   - Already in the group: no change, so an automation can't start twice.
+//   - Already in the group: score, tier and so on are refreshed, but they are not
+//     added again and automations are not triggered.
 //   - If the lookup fails or looks wrong, it stops instead of guessing.
 //
 // Setup (Vercel > Project > Settings > Environment Variables), then redeploy:
 //   SENDER_API_TOKEN       same token send-results.js uses (never put it in code)
 //   SENDER_LEADS_GROUP_ID  ID of the group "A4L | Athlete Score Leads"
-//   SENDER_FIELD_SCORE     field codes from Sender, like {$athlete_score}
-//   SENDER_FIELD_TIER
-//   SENDER_FIELD_LIMITER
-//   SENDER_FIELD_SPORT
-//   SENDER_FIELD_SOURCE
 //   SENDER_ALLOWED_TO      optional test list, same as send-results.js
-// If any required value is missing, nobody is enrolled and the lead email says so.
+// If the token or group ID is missing, nobody is enrolled and the lead email says so.
 
 const API = "https://api.sender.net/v2";
+// Sender custom field codes (Subscribers > Fields).
+const FIELDS = {
+  score: "{$athlete_score}", // number
+  tier: "{$tier}",
+  limiter: "{$limiter}",
+  sport: "{$sport}",
+  source: "{$lead_source}",
+};
 const LIMITERS = ["Speed & Agility", "Power", "Strength", "Conditioning", "Movement Capacity"];
 const TIERS = ["Starter", "In the rotation", "On the bench", "Rebuilding"];
 const EMAIL_RE = /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[A-Za-z]{2,}$/;
@@ -51,26 +55,7 @@ function clean(v, allowed, max) {
 const cleanName = (v) => clean(v, /[^\p{L}\p{M} '.\-]/gu, 40);
 const cleanText = (v) => clean(v, /[^\p{L}\p{M}\p{N} '.,&/_()\-]/gu, 80);
 
-// Accepts "{$athlete_score}" or "athlete_score"; returns "" if it's neither.
-function fieldCode(v) {
-  const m = /^(?:\{\$([A-Za-z0-9_]+)\}|([A-Za-z0-9_]+))$/.exec(String(v || "").trim());
-  return m ? "{$" + (m[1] || m[2]) + "}" : "";
-}
-
-function readConfig(env) {
-  const c = {
-    token: env.SENDER_API_TOKEN,
-    group: String(env.SENDER_LEADS_GROUP_ID || "").trim(),
-    score: fieldCode(env.SENDER_FIELD_SCORE),
-    tier: fieldCode(env.SENDER_FIELD_TIER),
-    limiter: fieldCode(env.SENDER_FIELD_LIMITER),
-    sport: fieldCode(env.SENDER_FIELD_SPORT),
-    source: fieldCode(env.SENDER_FIELD_SOURCE),
-  };
-  return Object.values(c).every(Boolean) && /^[A-Za-z0-9]+$/.test(c.group) ? c : null;
-}
-
-// Returns "added" or "no_change"; throws if Sender fails.
+// Returns "added" (new to the group) or "existing" (refreshed, or opted out and left alone); throws if Sender fails.
 async function enroll(cfg, lead) {
   const signal = AbortSignal.timeout(DEADLINE_MS);
   const call = (method, path, body) => fetch(API + path, {
@@ -90,9 +75,9 @@ async function enroll(cfg, lead) {
     return j;
   };
 
-  const fields = { [cfg.score]: lead.score, [cfg.tier]: lead.tier, [cfg.limiter]: lead.limiter };
-  if (lead.sport) fields[cfg.sport] = lead.sport;
-  if (lead.source) fields[cfg.source] = lead.source;
+  const fields = { [FIELDS.score]: lead.score, [FIELDS.tier]: lead.tier, [FIELDS.limiter]: lead.limiter };
+  if (lead.sport) fields[FIELDS.sport] = lead.sport;
+  if (lead.source) fields[FIELDS.source] = lead.source;
   const profile = { fields };
   if (lead.name) profile.firstname = lead.name;
 
@@ -109,12 +94,14 @@ async function enroll(cfg, lead) {
   if (!sub || String(sub.email || "").toLowerCase() !== lead.email || !sub.status || !Array.isArray(sub.subscriber_tags)) {
     throw new Error("lookup unexpected");
   }
-  if (String(sub.status.email).toLowerCase() !== "active" || OPTED_OUT_RE.test(sub.status.temail || "")) return "no_change";
-  if (sub.subscriber_tags.some((g) => g && g.id === cfg.group)) return "no_change";
+  if (String(sub.status.email).toLowerCase() !== "active" || OPTED_OUT_RE.test(sub.status.temail || "")) return "existing";
 
-  // Known, active contact who isn't in this group yet. Fields go first so an
-  // automation that starts on joining the group already sees them.
+  // Known, active contact: refresh their details without triggering automations.
+  // This runs before joining the group, so an automation that starts on joining
+  // already sees the new values.
   await must("update", call("PATCH", who, Object.assign({ trigger_automation: false }, profile)));
+  if (sub.subscriber_tags.some((g) => g && g.id === cfg.group)) return "existing";
+
   const added = await must("group", call("POST", "/subscribers/groups/" + cfg.group,
     { subscribers: [lead.email], trigger_automation: true }));
   const missing = added.message && added.message.non_existing_subscribers;
@@ -138,7 +125,7 @@ module.exports = async function handler(req, res) {
   if (typeof body === "string") {
     try { body = JSON.parse(body) || {}; } catch (e) { body = {}; }
   }
-  if (body.botcheck) return res.status(200).json({ ok: true, result: "no_change" });
+  if (body.botcheck) return res.status(200).json({ ok: true, result: "existing" });
   if (body.marketing_optin !== true) return res.status(200).json({ ok: true, result: "not_requested" });
 
   const email = String(body.email || "").trim().toLowerCase();
@@ -148,8 +135,8 @@ module.exports = async function handler(req, res) {
   if (LIMITERS.indexOf(body.limiter) === -1) return res.status(400).json({ ok: false, error: "limiter" });
   if (TIERS.indexOf(body.tier) === -1) return res.status(400).json({ ok: false, error: "tier" });
 
-  const cfg = readConfig(process.env);
-  if (!cfg) return res.status(200).json({ ok: false, error: "not configured" });
+  const cfg = { token: process.env.SENDER_API_TOKEN, group: String(process.env.SENDER_LEADS_GROUP_ID || "").trim() };
+  if (!cfg.token || !/^[A-Za-z0-9]+$/.test(cfg.group)) return res.status(200).json({ ok: false, error: "not configured" });
 
   const allowed = (process.env.SENDER_ALLOWED_TO || "")
     .split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
@@ -172,7 +159,7 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    // "no_change" covers both "already on the list" and "opted out before", so this
+    // "existing" covers both "already on the list" and "opted out before", so this
     // endpoint can't be used to look up whether a given address unsubscribed.
     return res.status(200).json({ ok: true, result: await job });
   } catch (e) {
