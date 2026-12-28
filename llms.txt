@@ -1,6 +1,6 @@
 # Athlete 4 Life Project
 
-> Athletic performance coaching for former athletes reclaiming their athleticism and active adults building theirs. Individualized programs from coach Zac Beachler: a dad, a fitness coach, a PE teacher and a former athlete. Online from anywhere, or in person in Cary, IL and the surrounding suburbs. Every athlete starts with the Comeback Test, follows a 16-week program built from their own numbers, and retests at week 8 and week 16.
+> Athletic performance coaching for former athletes reclaiming their athleticism and active adults building theirs. Individualized programs from coach Zac Beachler: a dad, a fitness coach, a PE teacher and a former athlete. Online from anywhere, or in person in Cary, IL and the surrounding suburbs. Every athlete starts with the Comeback Test, trains on a program built from their own numbers, and retests along the way. The week 16 reassessment shows what was accomplished and shapes the next phase.
 
 ## Key facts
 
@@ -15,9 +15,9 @@
 ## Prices (USD)
 
 - Comeback Test: $49 online, $99 in person. Credited in full toward the first month if you enroll within two weeks.
-- Athletic Re-Entry, in person (16 weeks, 2 sessions per week): $579/month or $2,130 paid in full
+- Athletic Re-Entry, in person (your first 16 weeks, 2 sessions per week): $579/month or $2,130 paid in full
 - Private in-person founding rate (first two athletes): $479/month, billed monthly
-- Athletic Re-Entry, online (16 weeks): $299/month or $1,100 paid in full
+- Athletic Re-Entry, online (your first 16 weeks): $299/month or $1,100 paid in full
 - Online founding rate (first five athletes): $225/month, billed monthly
 - The paid-in-full discount does not combine with founding rates.
 
@@ -30,8 +30,8 @@ Planned, not open for enrollment yet:
 ## How it works
 
 1. Comeback Test: baseline across five working domains (Strength, Power, Speed and Agility, Movement Capacity, Conditioning), with a Limiter Report and a report call. Specific tests are still being validated.
-2. The Reclaim Method, 16 weeks in four phases: Earn the Right to Train Hard (weeks 1-4), Build Real Strength (weeks 5-8), Get Explosive Again (weeks 9-12), Play Fast (weeks 13-16).
-3. Progress review at week 4, then retests at week 8 and week 16, compared with the baseline.
+2. The Reclaim Method starts with four phases over the first 16 weeks: Earn the Right to Train Hard (weeks 1-4), Build Real Strength (weeks 5-8), Get Explosive Again (weeks 9-12), Play Fast (weeks 13-16).
+3. Progress review at week 4, then a retest at week 8 and a reassessment at week 16. The results shape the next phase. Coaching does not end at week 16.
 4. Online: athletes train on their own schedule at home or at a gym, log each workout and film sets when useful. Coaching is not a live video call for every workout. Included: every logged workout reviewed within 48 hours, missed-workout follow-up, program adjustments, a 20-minute call every two weeks, and nutrition guidance. In person: two coached sessions a week.
 5. AI is a supporting tool. Zac reviews programs and makes the coaching decisions.
 6. The free Athlete Score is a self-assessment quiz that gives an estimate. The Comeback Test measures performance.
