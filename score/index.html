@@ -276,6 +276,7 @@ $("lead-form").onsubmit = function(e){
     athlete_score: result.score, tier: result.tier, limiter: DOMAINS[result.limiter].name,
     agility: result.by.agility, power: result.by.power, strength: result.by.strength, aerobic: result.by.aerobic, resilience: result.by.resilience,
     results_email: "",
+    email_series: "",
     marketing_optin: optin ? "YES - may add to nurture list" : "NO - results and guide only, do not add to nurture",
     source: source, date: new Date().toISOString().slice(0,10),
     next_step: ""
@@ -284,14 +285,33 @@ $("lead-form").onsubmit = function(e){
 
   var finished = false;
   var done = function(){ if(finished) return; finished = true; showResult(name); };
-  var sendLead = function(sent, why){
+  // Adds opted-in leads to the Sender group. Always resolves, so it can't stop the results email or the lead email.
+  var enroll = function(){
+    if(!optin) return Promise.resolve("NOT REQUESTED - box not ticked, not added to Sender");
+    var byHand = "add to the Sender group by hand unless they show as unsubscribed there";
+    var c = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function(){ if(c) c.abort(); }, 9000);
+    return fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},signal:c?c.signal:undefined,
+      body:JSON.stringify({marketing_optin:true, name:name, email:email, score:result.score, tier:result.tier, limiter:DOMAINS[result.limiter].name, sport:sport, source:source})})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        clearTimeout(t);
+        if(j.ok && j.result === "added") return "ADDED to A4L | Athlete Score Leads in Sender";
+        if(j.ok) return "NO NEW ENROLLMENT - already in the Sender group (details refreshed), or opted out before (left alone). Do not re-add an unsubscribed contact";
+        return "NOT ADDED (" + (j.error || "unknown") + ") - " + byHand;
+      })
+      .catch(function(){ clearTimeout(t); return "NOT CONFIRMED (timeout or network) - check Sender, then " + byHand; });
+  };
+  var enrolled = enroll();
+  var sendLead = function(sent, why){ enrolled.then(function(status){
+    payload.email_series = status;
     payload.results_email = sent ? "SENT automatically by the site (score, limiter, Comeback Guide PDF)" : "NOT SENT (" + why + ") - send results + Comeback Guide by hand within 24h";
-    payload.next_step = "Add to lead tracker." + (sent ? "" : " Send results + Comeback Guide by hand within 24h.") + " Only add to the email series if marketing_optin is YES.";
+    payload.next_step = "Add to lead tracker." + (sent ? "" : " Send results + Comeback Guide by hand within 24h.") + " See email_series for the Sender list.";
     if(sent){ var note = $("r-emailed"); note.textContent = "I also emailed your results and the guide to " + email + ". Not there in a few minutes? Check spam or promotions."; note.classList.remove("hidden"); }
     if(!WEB3FORMS_KEY){ done(); return; }
     fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(payload)})
       .then(done, done);
-  };
+  }); };
   // 1) Results email (Sender transactional). Never blocks the quiz for long; any failure just gets flagged in the lead email.
   var ctrl = window.AbortController ? new AbortController() : null;
   var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 9000);
