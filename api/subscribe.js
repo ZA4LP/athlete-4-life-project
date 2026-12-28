@@ -6,9 +6,11 @@
 //
 // Rules:
 //   - No opt-in (marketing_optin is not exactly true): nothing is sent to Sender.
-//   - Looks the address up first. Anyone unsubscribed, bounced, marked as spam or
-//     otherwise not active is left alone. This never sends a subscriber status, so
-//     it can't resubscribe anyone.
+//   - Looks the address up first. Anyone unsubscribed, bounced or marked as spam is
+//     left alone, even if they tick the box again.
+//   - The results email makes Sender save the person as "non subscribed", which means
+//     they never opted in, not that they opted out. Ticking the box makes them active.
+//     That is the only case where this changes a subscriber status.
 //   - Already in the group: score, tier and so on are refreshed, but they are not
 //     added again and automations are not triggered.
 //   - If the lookup fails or looks wrong, it stops instead of guessing.
@@ -82,21 +84,27 @@ async function enroll(token, lead) {
   if (lead.name) profile.firstname = lead.name;
 
   const who = "/subscribers/" + encodeURIComponent(lead.email);
-  const found = await call("GET", who);
+  let found = await call("GET", who);
 
+  // New to Sender: create the bare contact, then look again. The results email goes out
+  // at the same moment and may create the same contact first as "non subscribed", so
+  // the second look, not the create reply, decides what happens next.
   if (found.status === 404) {
-    await must("create", call("POST", "/subscribers",
-      Object.assign({ email: lead.email, groups: [GROUP_ID], trigger_automation: true }, profile)));
-    return "added";
+    const made = await call("POST", "/subscribers", { email: lead.email, trigger_automation: false });
+    found = await call("GET", who);
+    if (found.status === 404) throw new Error("create " + made.status);
   }
 
   const sub = (await must("lookup", Promise.resolve(found))).data;
   if (!sub || String(sub.email || "").toLowerCase() !== lead.email || !sub.status || !Array.isArray(sub.subscriber_tags)) {
     throw new Error("lookup unexpected");
   }
-  if (String(sub.status.email).toLowerCase() !== "active" || OPTED_OUT_RE.test(sub.status.temail || "")) return "existing";
+  const status = String(sub.status.email).toLowerCase().replace(/[^a-z]/g, "");
+  const neverOptedIn = status === "nonsubscribed";
+  if ((status !== "active" && !neverOptedIn) || OPTED_OUT_RE.test(sub.status.temail || "")) return "existing";
+  if (neverOptedIn) profile.subscriber_status = "ACTIVE";
 
-  // Known, active contact: refresh their details without triggering automations.
+  // Set their details (and make a first opt-in active) without triggering automations.
   // This runs before joining the group, so an automation that starts on joining
   // already sees the new values.
   await must("update", call("PATCH", who, Object.assign({ trigger_automation: false }, profile)));

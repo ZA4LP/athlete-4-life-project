@@ -28,13 +28,17 @@ function setup(t, contacts = {}, opts = {}) {
       return json(200, { success: true, message: { non_existing_subscribers: [] } });
     }
     if (path === "/subscribers") {
-      contacts[body.email] = { email: body.email, status: { email: "active", temail: "active" },
-        subscriber_tags: body.groups.map((id) => ({ id })) };
+      // opts.race: the results email created the contact first, so Sender rejects this one.
+      contacts[body.email] = { email: body.email, status: { email: opts.race ? "non subscribed" : "active", temail: "active" },
+        subscriber_tags: [] };
+      if (opts.race) return json(422, { success: false });
       return json(200, { success: true, data: contacts[body.email] });
     }
     const c = contacts[decodeURIComponent(path.split("/").pop())];
     if (!c) return json(404, { success: false });
-    return json(200, o.method === "GET" ? { data: c } : { success: true, data: [] });
+    if (o.method === "GET") return json(200, { data: c });
+    if (body.subscriber_status) c.status.email = body.subscriber_status.toLowerCase();
+    return json(200, { success: true, data: [] });
   };
   const load = (f) => { delete require.cache[require.resolve(f)]; return require(f); };
   const run = (handler) => async (body, headers = {}) => {
@@ -47,13 +51,16 @@ function setup(t, contacts = {}, opts = {}) {
 }
 const contact = (email, temail, tags = []) =>
   ({ "sam@example.com": { email: "sam@example.com", status: { email, temail }, subscriber_tags: tags.map((id) => ({ id })) } });
+const JOIN = ["POST /subscribers", "PATCH /subscribers/sam%40example.com", "POST /subscribers/groups/" + GROUP];
 const writes = (s) => s.calls.filter((c) => !c.key.startsWith("GET"));
 
 test("checked: new lead is created in the group with every field", async (t) => {
   const s = setup(t);
   assert.deepEqual((await s.subscribe(LEAD)).body, { ok: true, result: "added" });
-  assert.deepEqual(writes(s).map((c) => c.key), ["POST /subscribers"]);
-  assert.deepEqual(writes(s)[0].body, { email: "sam@example.com", firstname: "Sam", groups: [GROUP], trigger_automation: true,
+  assert.deepEqual(writes(s).map((c) => c.key), JOIN);
+  assert.deepEqual(writes(s)[0].body, { email: "sam@example.com", trigger_automation: false });
+  assert.deepEqual(writes(s)[2].body, { subscribers: ["sam@example.com"], trigger_automation: true });
+  assert.deepEqual(writes(s)[1].body, { firstname: "Sam", trigger_automation: false,
     fields: { "{$athlete_score}": 57, "{$tier}": "On the bench", "{$limiter}": "Power", "{$sport}": "Basketball", "{$lead_source}": "ig" } });
   assert.equal(writes(s)[0].auth, "Bearer test-token");
 });
@@ -69,23 +76,39 @@ test("unchecked: Sender is never contacted, even if the flag is only truthy", as
 test("repeat: simultaneous submissions enroll once; a retake only refreshes details", async (t) => {
   const s = setup(t);
   await Promise.all([s.subscribe(LEAD), s.subscribe(LEAD)]);
-  assert.equal(writes(s).length, 1);
+  assert.deepEqual(writes(s).map((c) => c.key), JOIN);
   assert.equal((await s.subscribe(Object.assign({}, LEAD, { score: 80, tier: "Starter" }))).body.result, "existing");
-  assert.deepEqual(writes(s).map((c) => c.key), ["POST /subscribers", "PATCH /subscribers/sam%40example.com"]);
-  assert.equal(writes(s)[1].body.trigger_automation, false);
-  assert.equal(writes(s)[1].body.fields["{$athlete_score}"], 80);
-  assert.ok(!("groups" in writes(s)[1].body));
+  assert.deepEqual(writes(s).map((c) => c.key), [...JOIN, "PATCH /subscribers/sam%40example.com"]);
+  assert.equal(writes(s)[3].body.trigger_automation, false);
+  assert.equal(writes(s)[3].body.fields["{$athlete_score}"], 80);
+  assert.ok(!("subscriber_status" in writes(s)[3].body));
 });
 
-test("previously unsubscribed, bounced, spam or not subscribed: nothing is written", async (t) => {
+test("previously unsubscribed, bounced, spam or unknown status: nothing is written", async (t) => {
   for (const [email, temail] of [["unsubscribed", "active"], ["active", "unsubscribed"], ["bounced", "active"],
-    ["spam_reported", "active"], ["non_subscribed", "active"], [undefined, "active"]]) {
+    ["spam_reported", "active"], ["non subscribed", "unsubscribed"], ["paused", "active"], [undefined, "active"]]) {
     for (const tags of [[], [GROUP]]) {
       const s = setup(t, contact(email, temail, tags));
       assert.equal((await s.subscribe(LEAD)).body.result, "existing");
       assert.equal(writes(s).length, 0);
     }
   }
+});
+
+test("never opted in (saved by the results email): ticking the box makes them active", async (t) => {
+  for (const label of ["non subscribed", "non_subscribed", "NON-SUBSCRIBED"]) {
+    const s = setup(t, contact(label, "active"));
+    assert.equal((await s.subscribe(LEAD)).body.result, "added");
+    assert.deepEqual(writes(s).map((c) => c.key), JOIN.slice(1));
+    assert.equal(writes(s)[0].body.subscriber_status, "ACTIVE");
+  }
+});
+
+test("results email creates the contact at the same moment: still enrolled and active", async (t) => {
+  const s = setup(t, {}, { race: true });
+  assert.equal((await s.subscribe(LEAD)).body.result, "added");
+  assert.equal(s.contacts["sam@example.com"].status.email, "active");
+  assert.deepEqual(writes(s).map((c) => c.key), JOIN);
 });
 
 test("active contact in another group: fields first, then joins; status never sent", async (t) => {
