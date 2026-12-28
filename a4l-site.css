@@ -247,6 +247,11 @@ html.hv-book nav.a4l-hdr .nav-score{color:#fff!important;border-color:#fff!impor
 .tick.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.tick.cols li:nth-child(2){border-top:0}
 }
 
+/* Whole body in frame. --ar is the photo's own shape, so nothing gets cut off. */
+.a4l-page main .split .shot.full,.a4l-page .shot.full{aspect-ratio:var(--ar,3/4);width:100%;min-height:0}
+.a4l-page .violet .split.even .shot.full{aspect-ratio:var(--ar)}
+@media(min-width:900px){.a4l-page .shot.full{max-width:440px;justify-self:end;align-self:center}.a4l-page #need .shot.full{max-width:none}#need .stack .card{flex:1;justify-content:center}}
+
 /* Animated logo in the header. a4l-logo.js replays it by toggling .replay. The base rules are the
    finished logo, so it stays still and complete with reduced motion or without animation support. */
 .hdr-brand:has(.hdr-logo-anim){overflow:hidden}
