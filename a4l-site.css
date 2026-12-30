@@ -1,6 +1,6 @@
 /* A4L page layouts: home, /online/, /method/, /pricing/ (Dec 27 "explain the coaching" redesign).
    Colors, type and logo rules live in a4l-brand.css (Sara's kit). Load this file last.
-   Sections: .noir (black), .paper (white), .violet (purple). Lime = last words of a headline on noir/violet only. */
+   Sections: .noir (black), .paper (white), .violet (purple). Lime = last words of a headline on noir only, never on purple. */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body.a4l-page{margin:0;background:var(--a4l-noir);color:var(--a4l-noir);font-family:var(--a4l-font-body);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
@@ -19,9 +19,10 @@ body.a4l-page{margin:0;background:var(--a4l-noir);color:var(--a4l-noir);font-fam
 .noir .lead{color:var(--a4l-text-2)}.violet .lead{color:#fff}
 .label{font-family:var(--a4l-font-mono);font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--a4l-vivid-purple)}
 .noir .label{color:var(--a4l-vapor)}.violet .label{color:#fff}
-.h{font-family:var(--a4l-font-head);font-weight:800;font-stretch:112%;text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(30px,4.6vw,54px);line-height:1.04;text-wrap:balance}
+.h{font-family:var(--a4l-font-head);font-weight:900!important;font-stretch:118%;text-transform:uppercase;letter-spacing:-.015em;font-size:clamp(28px,4.6vw,54px);line-height:1.02;text-wrap:balance}
 .pay{display:block}
-.paper .pay{color:var(--a4l-vivid-purple)}.noir .pay,.violet .pay{color:var(--a4l-cyber-lime)}
+.paper .pay{color:var(--a4l-vivid-purple)}.noir .pay{color:var(--a4l-cyber-lime)}.violet .pay{color:#fff}
+.pay.in{display:inline}
 .a4l-page h3{font-family:var(--a4l-font-head);font-weight:800;font-stretch:112%;font-size:21px;line-height:1.15}
 .small{font-size:15px;color:var(--a4l-graphite)}
 .noir .small{color:var(--a4l-text-3)}.violet .small{color:#fff}
@@ -69,13 +70,12 @@ html.hv-book .hero-ctas .cta-book{background:var(--a4l-vivid-purple)!important;b
 .zac-id{background:var(--a4l-noir);color:#fff;border-top:4px solid var(--a4l-vivid-purple);padding:clamp(28px,4vw,48px) clamp(22px,3vw,40px)}
 .zac-id p{font-family:var(--a4l-font-display);text-transform:uppercase;font-size:clamp(27px,3.5vw,42px);line-height:1.14;letter-spacing:.01em}
 .zac-id p span{display:block}.zac-id p span:last-child{color:var(--a4l-cyber-lime)}
-.zac-id img{width:100%;height:auto;display:block;filter:grayscale(1) contrast(1.15)}
 .zac-txt{display:flex;flex-direction:column;gap:18px;font-size:19px;color:var(--a4l-graphite)}
 .zac-txt strong{color:var(--a4l-noir)}
-.creds{display:flex;flex-wrap:wrap;gap:8px}
-.creds li{font-family:var(--a4l-font-mono);font-size:13px;line-height:1.35;border:1px solid rgba(26,26,26,.28);padding:7px 10px}
+.creds{display:grid;grid-template-columns:1fr;gap:10px}
+.creds li{display:flex;align-items:center;font-family:var(--a4l-font-head);font-weight:800;font-stretch:108%;font-size:17px;line-height:1.25;color:var(--a4l-noir);background:rgba(115,4,195,.07);border-left:5px solid var(--a4l-vivid-purple);padding:15px 16px}
+@media(min-width:560px){.creds{grid-template-columns:1fr 1fr}}
 @media(min-width:900px){.zac{grid-template-columns:.95fr 1.05fr;gap:56px}}
-@media(min-width:1140px){.creds{display:grid;grid-template-columns:auto auto;justify-content:start}.creds li{white-space:nowrap}}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--a4l-noir)}
 .nums div{padding:16px 10px 4px 0}
 .nums div+div{border-left:1px solid var(--a4l-line-light);padding-left:14px}
@@ -202,11 +202,6 @@ html.hv-book .hero-ctas .cta-book{background:var(--a4l-vivid-purple)!important;b
 .noir .qa details{border-color:var(--a4l-line-dark)}.noir .qa summary:after{color:var(--a4l-vapor)}.noir .qa details p{color:var(--a4l-text-2)}
 .price{font-family:var(--a4l-font-head);font-weight:800;font-stretch:112%;font-size:46px;line-height:1}
 .price small{font-size:18px}
-.loc-toggle{display:flex;flex-wrap:wrap;gap:12px}
-.loc-toggle button{flex:1 1 150px;max-width:260px;min-height:52px;cursor:pointer;font:inherit;font-weight:700;font-size:16px;border:2px solid var(--a4l-noir);background:transparent;color:var(--a4l-noir)}
-.loc-toggle button[aria-pressed=true]{background:var(--a4l-noir);color:#fff}
-.offer-set[hidden]{display:none!important}
-.offer-set{display:contents}
 .rows li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--a4l-line-dark);font-size:17px}
 .rows strong{white-space:nowrap;font-family:var(--a4l-font-mono);font-size:15px}
 .setup{width:100%;height:auto;display:block}
@@ -222,12 +217,16 @@ html.hv-book .hero-ctas .cta-book{background:var(--a4l-vivid-purple)!important;b
 /* Alignment details */
 .a4l-page .hero-by{padding-left:14px}
 @media(min-width:1000px){.a4l-page .hero-ctas .cta-p,.a4l-page .hero-ctas .cta-s{font-size:15px;padding-left:12px;padding-right:12px;white-space:nowrap}}
-@media(min-width:900px){.a4l-page .zac-id{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:36px;align-items:flex-start}.a4l-page .zac-id p{font-size:clamp(26px,3vw,38px);white-space:nowrap}}
-body.a4l-page .a4l-statement p{max-width:1140px;margin:0 auto}
 .a4l-page .get svg.setup{width:100%;height:auto;max-width:none;fill:initial;stroke:none}
-.a4l-page .zac-id .zac-mark{display:none}
-@media(min-width:900px){.a4l-page .zac-id .zac-mark{display:block;width:min(80%,320px);height:auto;position:static;filter:none;aspect-ratio:auto;object-fit:contain}}
 html.hv-book nav.a4l-hdr .nav-score{color:#fff!important;border-color:#fff!important}
+
+/* Meet Zac: portrait first, the four lines in the black panel beside or under it, never over his face */
+.a4l-page .zac-id{padding:0;overflow:hidden}
+.zac-photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 0}
+.a4l-page .zac-id p{padding:12px 6px 12px 14px;font-size:clamp(12.5px,4.1vw,30px);white-space:nowrap}
+@media(max-width:899px){.a4l-page .zac-id{display:grid;grid-template-columns:min(40%,230px) 1fr;align-items:center}}
+@media(min-width:600px) and (max-width:899px){.a4l-page .zac-id p{padding-left:32px}}
+@media(min-width:900px){.a4l-page .zac{grid-template-columns:320px 1fr;gap:52px}.zac-photo{aspect-ratio:1}.a4l-page .zac-id p{padding:20px 22px 22px;font-size:24px;white-space:nowrap}}
 
 /* Photos (approved site set, black and white) */
 .shot{overflow:hidden;background:var(--a4l-surface);aspect-ratio:3/2}
@@ -277,3 +276,26 @@ html.hv-book nav.a4l-hdr .nav-score{color:#fff!important;border-color:#fff!impor
 @keyframes hl-show{from{opacity:0}to{opacity:1}}
 @keyframes hl-l{from{transform:translate(237px,-600px)}to{transform:none}}
 @keyframes hl-name{from{opacity:0;transform:translate(-90px,0)}to{opacity:1;transform:none}}
+
+/* In-person inquiry form */
+.ask{display:grid;grid-template-columns:1fr;gap:20px;max-width:760px}
+.ask .full{grid-column:1/-1}
+@media(min-width:700px){.ask{grid-template-columns:1fr 1fr}}
+.ask label{display:block;font-weight:700;margin-bottom:8px}
+.ask input[type=text],.ask input[type=email],.ask select,.ask textarea{width:100%;min-height:52px;padding:12px 14px;border:2px solid var(--a4l-vapor);border-radius:0;background:#fff;color:var(--a4l-noir);font:inherit;font-size:17px}
+.ask select:focus-visible,.ask textarea:focus-visible{outline:3px solid var(--a4l-vapor);outline-offset:3px}
+.ask .check{display:flex;gap:12px;align-items:flex-start;font-weight:400;margin:0}
+.ask .check input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--a4l-vivid-purple)}
+.ask [hidden]{display:none}
+.ask .hp{position:absolute;left:-9999px}
+.ask button{cursor:pointer;color:#fff;background:var(--a4l-vivid-purple)}
+.ask button:disabled{opacity:.6}
+.ask.sent>:not(#ask-status){display:none}
+#ask-status{font-weight:700;font-size:20px;outline:0}
+#ask-status:empty{display:none}
+.a4l-page .noir .build a{display:block;color:#fff;text-underline-offset:4px;text-decoration-color:var(--a4l-vapor)}
+.opts .card p strong{color:#fff}
+/* Five header links on one line each */
+.a4l-page .hdr-links{gap:clamp(12px,1.35vw,18px)}
+.a4l-page .hdr-links a{white-space:nowrap;letter-spacing:.03em;font-size:13.5px}
+@media (max-width:1199px){.a4l-page .hdr-links{gap:10px}.a4l-page .hdr-links a{font-size:12.5px;letter-spacing:.01em}.a4l-page .hdr-ctas a{padding-left:11px;padding-right:11px}}

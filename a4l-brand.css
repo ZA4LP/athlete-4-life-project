@@ -7,11 +7,11 @@
    Rules this file follows
    - Noir = main background and text. Vivid Purple = primary, never as text or logo on Noir (2.1:1).
    - Vapor = the mark, labels and data on Noir. Graphite = rules, grids, secondary text.
-   - Cyber Lime = the payoff (last) line of a headline ONLY, on Noir or purple. Never buttons,
-     data, icons or hovers. On white the payoff line is Vivid Purple.
-   - Spot Light = statements and headlines. Its G reads as a 6 and its 5 as an S, so any headline
-     containing G or 5 stays in Mona Sans (do not add .a4l-display to it).
-   - Mona Sans = text, buttons, prices. JetBrains Mono = data, measurements, labels.
+   - Cyber Lime = the payoff (last) line of a headline ONLY, and only on Noir. Never on purple (Sara, Dec 30).
+     Never buttons, data, icons or hovers. On white the payoff line is Vivid Purple; on purple it is white.
+   - Headlines = Mona Sans Black, wide (Sara, Dec 30). Spot Light = the logo artwork and a few special
+     spots only, such as the lines over Zac's photo. Its G reads as a 6 and its 5 as an S.
+   - Archivo = body copy. Mona Sans = headlines, buttons, prices. JetBrains Mono = data, measurements, labels.
    - Logos: official files in /images/brand/A4L-*.svg. Horizontal lockup 180px wide minimum, mark 24px tall minimum.
    ===================================================================== */
 :root{
@@ -34,7 +34,7 @@
   /* type */
   --a4l-font-display:"Spot Light","Mona Sans","Arial Black",sans-serif;
   --a4l-font-head:"Mona Sans","Helvetica Neue",Arial,sans-serif;
-  --a4l-font-body:"Mona Sans","Helvetica Neue",Arial,sans-serif;
+  --a4l-font-body:"Archivo","Helvetica Neue",Arial,sans-serif;
   --a4l-font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   --a4l-rule:4px;
 }
@@ -48,9 +48,9 @@ h1:not(.a4l-display),h2:not(.a4l-display),.a4l-sec-h2{font-weight:800!important}
 
 
 /* ---------- Shared patterns ---------- */
-/* Spot Light display headline: last highlighted word/line = lime on dark, purple on white */
-.a4l-display{font-family:var(--a4l-font-display)!important;font-weight:400!important;font-stretch:normal!important;font-synthesis:none;letter-spacing:.01em!important;line-height:1!important;text-transform:uppercase;text-wrap:balance;font-size:clamp(28px,4.8vw,56px)!important}
-.a4l-display>span,.a4l-display>em{display:block;font-style:normal}
+/* Headline: same wide, black Mona Sans cut as the home hero (Sara, Dec 30). Last highlighted line = lime on black, purple on white, white on purple */
+.a4l-display{font-family:var(--a4l-font-head)!important;font-weight:900!important;font-stretch:118%!important;letter-spacing:-.015em!important;line-height:1.02!important;text-transform:uppercase;text-wrap:balance;font-size:clamp(28px,4.6vw,54px)!important}
+.a4l-display>span:not(.in),.a4l-display>em{display:block;font-style:normal}
 /* Mono eyebrow labels like the kit's "POST 1 · STATEMENT" */
 .a4l-sec-eyebrow,.dual-tag{font-family:var(--a4l-font-mono)!important;font-weight:600!important;font-size:13px!important;letter-spacing:.12em!important}
 
@@ -72,11 +72,6 @@ nav.a4l-hdr .hdr-btn.line:hover{background:rgba(255,255,255,.1)!important}
 .a4l-tag,.a4l-label{display:inline-block;font-family:var(--a4l-font-mono);font-weight:700;font-size:12px;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;white-space:nowrap}
 .a4l-tag{background:#fff;color:var(--a4l-noir)}
 .a4l-label{background:var(--a4l-vivid-purple);color:#fff}
-
-/* ---------- Statement band (kit Post 4 purple panel) ---------- */
-.a4l-statement{background:var(--a4l-purple);color:var(--a4l-white);padding:clamp(26px,4vw,48px) 20px;overflow:hidden}
-.a4l-statement p{margin:0 auto;max-width:1180px;font-family:var(--a4l-font-display);font-weight:400;font-synthesis:none;font-size:clamp(26px,4.8vw,62px);line-height:1.02;letter-spacing:.02em}
-.a4l-statement p .lime{display:block;color:var(--a4l-payoff)}
 
 /* ---------- Buttons ---------- */
 .cta-p{background:var(--a4l-purple)!important;color:var(--a4l-white)!important;border:2px solid var(--a4l-purple)!important}

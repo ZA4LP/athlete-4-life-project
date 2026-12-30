@@ -14,6 +14,7 @@
  * Read them in Vercel > Analytics > Pages, filtered to "/funnel/".
  *  /funnel/book-click/<page>/<section>   any cal.com booking click
  *  /funnel/score-click/<page>/<section>  any click to the free Athlete Score
+ *  /funnel/inquiry-sent/<interest>       in-person inquiry form sent (no personal details)
  *  /funnel/quiz-start, /funnel/quiz-complete, /funnel/quiz-lead  (sent by /score/)
  *  Real pages /booked/ and /welcome/ count test bookings and enrollments once
  *  Cal.com and Stripe redirect there after payment.
@@ -26,7 +27,7 @@
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 
   var path = location.pathname;
-  var page = path.indexOf('/online') === 0 ? 'online' : path.indexOf('/55-plus') === 0 ? '55plus' : path.indexOf('/score') === 0 ? 'score' : path.indexOf('/method') === 0 ? 'method' : path.indexOf('/pricing') === 0 ? 'pricing' : 'home';
+  var page = path.indexOf('/online') === 0 ? 'online' : path.indexOf('/55-plus') === 0 ? '55plus' : path.indexOf('/score') === 0 ? 'score' : path.indexOf('/method') === 0 ? 'method' : path.indexOf('/pricing') === 0 ? 'pricing' : path.indexOf('/in-person') === 0 ? 'in-person' : 'home';
   var hero = window.A4L_HERO || (function () { try { return localStorage.getItem('a4l_hero_v') || 'none'; } catch (e) { return 'none'; } })();
 
   function track(name, data) {
@@ -80,9 +81,10 @@
 
   // Key sections: count once per page load when the section reaches the middle of the screen.
   var KEY = ({
-    home: ['about', 'who', 'how', 'online', 'why', 'community', 'start'],
+    home: ['options', 'about', 'who', 'how', 'online', 'in-person-training', 'why', 'community', 'start'],
     method: ['test', 'phases', 'proof', 'start'],
     pricing: ['offers', 'planned', 'faq'],
+    'in-person': ['formats', 'programming', 'youth', 'ask'],
     score: [],
     online: ['how', 'need', 'faq', 'pricing'],
     '55plus': ['goals', 'test', 'where', 'pricing', 'faq']

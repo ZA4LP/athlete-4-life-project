@@ -1,6 +1,24 @@
 {
   "redirects": [
-    { "source": "/55-plus", "destination": "/", "permanent": false },
-    { "source": "/55-plus/", "destination": "/", "permanent": false }
+    {
+      "source": "/55-plus",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/55-plus/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/uploads/:file*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/Athlete:rest(.*)",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }
