@@ -16,12 +16,7 @@
       "permanent": false
     },
     {
-      "source": "/Athlete for Life Project/:file*",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/Athlete for Life.dc.html",
+      "source": "/Athlete:rest(.*)",
       "destination": "/",
       "permanent": false
     }
