@@ -231,7 +231,6 @@ html.hv-book nav.a4l-hdr .nav-score{color:#fff!important;border-color:#fff!impor
 /* Meet Zac: portrait first, the four lines in the black panel beside or under it, never over his face */
 .a4l-page .zac-id{padding:0;overflow:hidden}
 .zac-photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 0}
-html.zac-bw .zac-photo{filter:grayscale(1) contrast(1.08)}
 .a4l-page .zac-id p{padding:12px 6px 12px 14px;font-size:clamp(12.5px,4.1vw,30px);white-space:nowrap}
 @media(max-width:899px){.a4l-page .zac-id{display:grid;grid-template-columns:min(40%,230px) 1fr;align-items:center}}
 @media(min-width:600px) and (max-width:899px){.a4l-page .zac-id p{padding-left:32px}}
