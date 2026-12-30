@@ -73,7 +73,6 @@ html.hv-book .hero-ctas .cta-book{background:var(--a4l-vivid-purple)!important;b
 .zac-id{background:var(--a4l-noir);color:#fff;border-top:4px solid var(--a4l-vivid-purple);padding:clamp(28px,4vw,48px) clamp(22px,3vw,40px)}
 .zac-id p{font-family:var(--a4l-font-display);text-transform:uppercase;font-size:clamp(27px,3.5vw,42px);line-height:1.14;letter-spacing:.01em}
 .zac-id p span{display:block}.zac-id p span:last-child{color:var(--a4l-cyber-lime)}
-.zac-id img{width:100%;height:auto;display:block;filter:grayscale(1) contrast(1.15)}
 .zac-txt{display:flex;flex-direction:column;gap:18px;font-size:19px;color:var(--a4l-graphite)}
 .zac-txt strong{color:var(--a4l-noir)}
 .creds{display:grid;grid-template-columns:1fr;gap:10px}
@@ -226,18 +225,16 @@ html.hv-book .hero-ctas .cta-book{background:var(--a4l-vivid-purple)!important;b
 /* Alignment details */
 .a4l-page .hero-by{padding-left:14px}
 @media(min-width:1000px){.a4l-page .hero-ctas .cta-p,.a4l-page .hero-ctas .cta-s{font-size:15px;padding-left:12px;padding-right:12px;white-space:nowrap}}
-@media(min-width:900px){.a4l-page .zac-id{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:36px;align-items:flex-start}.a4l-page .zac-id p{font-size:clamp(26px,3vw,38px);white-space:nowrap}}
 .a4l-page .get svg.setup{width:100%;height:auto;max-width:none;fill:initial;stroke:none}
-.a4l-page .zac-id .zac-mark{display:none}
-@media(min-width:900px){.a4l-page .zac-id .zac-mark{display:block;width:min(80%,320px);height:auto;position:static;filter:none;aspect-ratio:auto;object-fit:contain}}
 html.hv-book nav.a4l-hdr .nav-score{color:#fff!important;border-color:#fff!important}
 
-/* Meet Zac photo: the four lines sit over the bottom of the picture */
-.a4l-page .zac-id:has(.zac-photo){position:relative;overflow:hidden;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:flex-end}
-.a4l-page .zac-id .zac-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.a4l-page .zac-id:has(.zac-photo):after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(26,26,26,.88) 60%)}
-.a4l-page .zac-id:has(.zac-photo) p{position:relative;z-index:1}
-@media(min-width:900px){.a4l-page .zac-id:has(.zac-photo){aspect-ratio:auto;min-height:600px}}
+/* Meet Zac: portrait first, the four lines in the black panel beside or under it, never over his face */
+.a4l-page .zac-id{padding:0;overflow:hidden}
+.zac-photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 0}
+html.zac-bw .zac-photo{filter:grayscale(1) contrast(1.08)}
+.a4l-page .zac-id p{padding:22px 22px 24px;font-size:clamp(24px,7vw,30px)}
+@media(min-width:600px) and (max-width:899px){.a4l-page .zac-id{display:grid;grid-template-columns:1fr 1fr;align-items:center}}
+@media(min-width:900px){.zac-photo{aspect-ratio:1}.a4l-page .zac-id p{padding:24px 28px 26px;font-size:clamp(24px,2.3vw,30px);white-space:nowrap}}
 
 /* Photos (approved site set, black and white) */
 .shot{overflow:hidden;background:var(--a4l-surface);aspect-ratio:3/2}
