@@ -330,11 +330,11 @@ if(q==='book'||q==='score'){v=q;}else{v=localStorage.getItem(k);if(v!=='book'&&v
 localStorage.setItem(k,v);}catch(e){v=v||'score';}
 window.A4L_HERO=v;document.documentElement.classList.add('hv-'+v);})();
 </script>
-<link rel="preload" href="/fonts/spotlight.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a4l-chrome.css?v=2">
-<link rel="stylesheet" href="/a4l-fonts.css?v=1">
-<link rel="stylesheet" href="/a4l-brand.css?v=6">
-<link rel="stylesheet" href="/a4l-site.css?v=11">
+<link rel="stylesheet" href="/a4l-fonts.css?v=2">
+<link rel="stylesheet" href="/a4l-brand.css?v=7">
+<link rel="stylesheet" href="/a4l-site.css?v=12">
 <script src="/a4l-menu.js?v=1" defer></script>
 <script src="/a4l-logo.js?v=1" defer></script>
 </head>
@@ -371,7 +371,7 @@ window.A4L_HERO=v;document.documentElement.classList.add('hv-'+v);})();
       <p class="label">Online coaching · Also in person in Cary, IL</p>
       <h1>Feel athletic again. <span class="pay">Not just fit.</span></h1>
       <p class="lead">Athletic performance coaching for former athletes reclaiming their athleticism and younger athletes developing theirs.</p>
-      <p class="hero-by"><strong>Zac Beachler.</strong> Dad of three, PE teacher and certified sports performance coach.</p>
+      <p class="hero-by"><strong>Your coach, Zac Beachler.</strong> Dad of three, PE teacher and certified sports performance coach.</p>
       <div class="hero-ctas">
         <div class="pair"><a href="/score/?src=home-hero" class="cta-p cta-score">Get My Free Athlete Score</a><p class="cta-note">2-minute quiz</p></div>
         <div class="pair"><a href="https://cal.com/athlete4lifeproject" target="_blank" rel="noopener" class="cta-s cta-book">Book Your Comeback Test</a><p class="cta-note">$49 online · $99 in person</p></div>
@@ -389,7 +389,6 @@ window.A4L_HERO=v;document.documentElement.classList.add('hv-'+v);})();
     </div>
   </div>
 </header>
-<div class="a4l-statement"><p>Still an athlete. <span class="lime">For life.</span></p></div>
 
 <!-- 2. MEET ZAC -->
 <section id="about" class="sec paper">
@@ -397,13 +396,15 @@ window.A4L_HERO=v;document.documentElement.classList.add('hv-'+v);})();
     <h2 class="a4l-display">Meet Zac.</h2>
     <div class="zac">
       <div class="zac-id">
-        <!-- PHOTO SLOT 1 (real photo of Zac coaching or training, portrait, 1200x1500+): <img src="/images/zac-portrait.jpg" alt="Zac Beachler coaching" width="1200" height="1500"> -->
+        <!-- PHOTO SLOT 1: a real photo of Zac, portrait, 1200x1500+. Replace the mark below with
+             <img class="zac-photo" src="/images/zac-portrait.jpg" alt="Zac Beachler coaching" width="1200" height="1500">
+             The text then sits over the bottom of the photo. Never use an AI or stock photo here. -->
         <img class="zac-mark" src="/images/brand/A4L-Mark-Vapor.svg" alt="" width="120" height="50">
         <p><span>A dad.</span><span>A fitness coach.</span><span>A PE teacher.</span><span>A former athlete.</span></p>
       </div>
       <div class="zac-txt">
         <p>I started coaching my senior year of high school and never really stopped. Then came three boys and a career, and my own training slid. A half marathon I used to run in the 1:40s became one I had to walk parts of.</p>
-        <p><strong>I got fit again. I still didn’t feel like an athlete.</strong> I hadn’t sprinted, cut hard or competed in years, and I missed having a team and a coach who expected me to show up.</p>
+        <p><strong>I got fit again, but still didn’t feel like an athlete.</strong> I hadn’t sprinted, cut hard or competed in years, and I missed having a team and a coach who expected me to show up.</p>
         <p>So I built the coaching I couldn’t find. I love helping people discover what their body can do, whether it’s coming back or brand new.</p>
         <ul class="creds" aria-label="Credentials"><li>ACE Sports Performance Specialist</li><li>ISSA Certified Personal Trainer</li><li>15+ years coaching and teaching</li><li>Licensed PE and health teacher (IL)</li></ul>
         <div>
@@ -419,7 +420,7 @@ window.A4L_HERO=v;document.documentElement.classList.add('hv-'+v);})();
 <!-- 3. WHO WE HELP -->
 <section id="who" class="sec noir">
   <div class="wrap">
-    <h2 class="a4l-display">Who we <span class="pay">help.</span></h2>
+    <h2 class="a4l-display">Who we <span class="pay in">help.</span></h2>
     <div class="who-list">
       <div class="card with-shot">
         <figure class="shot"><img src="/images/agility.jpg" alt="Athlete running an agility ladder" width="1248" height="832" loading="lazy" style="object-position:50% 20%"></figure>
@@ -500,7 +501,7 @@ window.A4L_HERO=v;document.documentElement.classList.add('hv-'+v);})();
       <p class="lead">I didn’t fully get it at first either. You get a real coach, and an app on your phone keeps us connected. You train on your own time, at home or at a gym.</p>
       <p class="lead"><strong>I’m not watching every workout live.</strong></p>
     </div>
-    <figure class="shot full"><img src="/images/woman-deadlift.jpg" alt="Athlete holding a barbell at the top of a deadlift" width="832" height="1248" loading="lazy" style="object-position:50% 80%"></figure>
+    <figure class="shot full"><img src="/images/home-dumbbell-pushup.jpg" alt="Man doing push-ups on dumbbells in his living room" width="1000" height="1500" loading="lazy" style="object-position:50% 85%"></figure>
     </div>
     <div>
     <!-- MEDIA SLOTS A-E: a real app screenshot or recording replaces each icon once Zac supplies them. Never mock up an app screen. -->
@@ -582,8 +583,8 @@ window.A4L_HERO=v;document.documentElement.classList.add('hv-'+v);})();
       </tbody>
     </table>
     <div class="two">
-      <div class="ai"><h3>Do I use AI? Yes.</h3><p style="margin-top:8px">It helps behind the scenes. I review your program and I make the coaching decisions.</p></div>
-      <div class="ai"><h3>Already have a gym? Keep it.</h3><p style="margin-top:8px">A gym is a place to train. A4L is the test, the plan and Zac.</p></div>
+      <div class="ai"><h3>Do I use AI? Yes.</h3><p style="margin-top:8px">It helps with operations behind the scenes. I review your program and I make the coaching decisions.</p></div>
+      <div class="ai"><h3>Already have a gym? Keep it.</h3><p style="margin-top:8px">A gym is a place to train. A4L is the test, the plan and the trainer.</p></div>
     </div>
   </div>
 </section>
@@ -611,7 +612,7 @@ window.A4L_HERO=v;document.documentElement.classList.add('hv-'+v);})();
 </section>
 <section id="start" class="sec violet">
   <div class="wrap">
-    <h2 class="a4l-display">Start <span class="pay">here.</span></h2>
+    <h2 class="a4l-display">Start here.</h2>
     <div class="two">
       <div class="card">
         <span class="label">Step 1 · Free</span>
