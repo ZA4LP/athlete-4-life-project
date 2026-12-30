@@ -21,9 +21,6 @@ body.a4l-page{margin:0;background:var(--a4l-noir);color:var(--a4l-noir);font-fam
 .noir .label{color:var(--a4l-vapor)}.violet .label{color:#fff}
 .h{font-family:var(--a4l-font-head);font-weight:900!important;font-stretch:118%;text-transform:uppercase;letter-spacing:-.015em;font-size:clamp(28px,4.6vw,54px);line-height:1.02;text-wrap:balance}
 .pay{display:block}
-/* Official mark inside a headline: 24px tall minimum, clear space of a third of its height */
-.h-mark{display:inline-block;height:max(28px,.86em);width:auto;margin:0 0 0 .1em;vertical-align:baseline;position:relative;top:.012em}
-.h-mark~.pay{margin-top:.18em}
 .paper .pay{color:var(--a4l-vivid-purple)}.noir .pay{color:var(--a4l-cyber-lime)}.violet .pay{color:#fff}
 .pay.in{display:inline}
 .a4l-page h3{font-family:var(--a4l-font-head);font-weight:800;font-stretch:112%;font-size:21px;line-height:1.15}
