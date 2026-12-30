@@ -1,6 +1,29 @@
 {
   "redirects": [
-    { "source": "/55-plus", "destination": "/", "permanent": false },
-    { "source": "/55-plus/", "destination": "/", "permanent": false }
+    {
+      "source": "/55-plus",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/55-plus/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/uploads/:file*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/Athlete for Life Project/:file*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/Athlete for Life.dc.html",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }
