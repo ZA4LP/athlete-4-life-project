@@ -6,7 +6,7 @@
       "permanent": false
     },
     {
-      "source": "/55-plus/",
+      "source": "/55-plus/:path*",
       "destination": "/",
       "permanent": false
     },
